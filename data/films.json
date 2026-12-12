@@ -45,14 +45,31 @@
     "readcheck_ok": true
   },
   "test-time-exposure:STILLS": {
-    "key": "test|2929959",
+    "key": "test|2930045",
     "state": "success",
     "stills": 16,
-    "readcheck_ok": false
+    "readcheck_ok": true
   },
   "test-time-exposure:READY": {
-    "key": "test|2929959",
-    "state": "failed",
-    "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/test-time-exposure/build.sh']' returned non-zero exit status 1."
+    "key": "test run2|2930045",
+    "state": "success",
+    "qa": {
+      "file": "forty-years.mp4",
+      "duration": 38.0,
+      "lufs": -14.1,
+      "black_s": 0,
+      "problems": []
+    },
+    "title": "You at 25 vs You at 65",
+    "publish": {
+      "skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"
+    },
+    "mode": "render_only"
+  },
+  "2026-12-12-pay-in-four-xray:STILLS": {
+    "key": "stills review|2452060",
+    "state": "success",
+    "stills": 16,
+    "readcheck_ok": true
   }
 }
