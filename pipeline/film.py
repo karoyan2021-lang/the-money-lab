@@ -125,6 +125,9 @@ def do_ready(film: Path) -> dict:
     shutil.copy2(work / thumbs["chosen"], prev / f"{film.name}_thumbnail.jpg")
     mode = os.environ.get("MODE") or CONFIG["publish"].get("film_mode", "zernio_private_test")
     result = {}
+    if mode in ("daily", "zernio_private_test") and not os.environ.get("ZERNIO_API_KEY"):
+        result = {"skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"}
+        mode = "render_only"
     if mode == "daily":
         result = publish.zernio_schedule("main", mp4, work / thumbs["chosen"], md,
                                          publish.schedule_time(CONFIG["channel"]["publish_time_main"], date),
