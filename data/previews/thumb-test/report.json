@@ -2,11 +2,11 @@
   "cloudflare": {
     "background": "pixabay https://pixabay.com/photos/wallet-money-cash-currency-purse-2456004/",
     "errors": [
-      "cloudflare: 400 Client Error: Bad Request for url: https://api.cloudflare.com/client/v4/accounts/1eb051dc81b7cb686cd5152118541e44/ai/run/@cf/black-forest-labs/flux-1-schnell"
+      "cloudflare: Cloudflare HTTP 400: {\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties '/seed' at '/' not allowed (914be684-85e1-4f37-8ba3-2b550a5681e9)\",\"code\":5006}],\"success\":false,\"result\":{},\"messages\":[]}"
     ]
   },
   "pixabay": {
-    "background": "pixabay https://pixabay.com/photos/money-bills-calculator-to-save-256310/",
+    "background": "pixabay https://pixabay.com/photos/money-cash-coins-payment-debt-5885626/",
     "errors": []
   },
   "procedural": {
