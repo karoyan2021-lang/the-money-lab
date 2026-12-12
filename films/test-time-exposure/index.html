@@ -238,7 +238,7 @@ window.render = (t) => {
   // subtitles: quiet serif italic in the empty outside world, soft shadow, no box
   for (const s of NOSUB ? [] : cues()) {
     if (t < s.t0 || t > s.t1) continue;
-    const dark = t > T.registerA;
+    const dark = t > T.registerA || t < T.revealEnd;
     g.save(); g.font = serif(40, 500); g.shadowColor = dark ? 'rgba(0,0,0,.9)' : 'rgba(255,255,255,.95)'; g.shadowBlur = 18 * U;
     g.fillStyle = dark ? 'rgba(248,244,236,1)' : 'rgba(22,20,18,1)';
     g.globalAlpha = seg(t, s.t0, s.t0 + .2) * (1 - seg(t, s.t1 - .2, s.t1));
