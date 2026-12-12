@@ -37,5 +37,16 @@
       "skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"
     },
     "mode": "render_only"
+  },
+  "test-time-exposure:STILLS": {
+    "key": "test|2929959",
+    "state": "success",
+    "stills": 16,
+    "readcheck_ok": false
+  },
+  "test-time-exposure:READY": {
+    "key": "test|2929959",
+    "state": "failed",
+    "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/test-time-exposure/build.sh']' returned non-zero exit status 1."
   }
 }
