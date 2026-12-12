@@ -15,5 +15,16 @@
       "black_s": 0,
       "problems": []
     }
+  },
+  "test-fee-scan:STILLS": {
+    "key": "test|2931351",
+    "state": "success",
+    "stills": 14,
+    "readcheck_ok": true
+  },
+  "test-fee-scan:READY": {
+    "key": "test|2931351",
+    "state": "failed",
+    "error": "string indices must be integers, not 'str'"
   }
 }
