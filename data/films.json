@@ -5,7 +5,7 @@
     "error": "Command '['sh', 'styles/dataviz/demo/build.sh']' returned non-zero exit status 1."
   },
   "smoke-mini:SMOKE": {
-    "key": "local film|2496414",
+    "key": "local film|2900062",
     "state": "success",
     "smoke": "local",
     "qa": {
