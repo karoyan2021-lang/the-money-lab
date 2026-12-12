@@ -39,7 +39,7 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:STILLS": {
-    "key": "stills review|2452066",
+    "key": "stills review|2452108",
     "state": "success",
     "stills": 16,
     "readcheck_ok": true
@@ -51,7 +51,7 @@
     "readcheck_ok": true
   },
   "test-time-exposure:READY": {
-    "key": "test run3|2930045",
+    "key": "test run4|2930045",
     "state": "success",
     "qa": {
       "file": "forty-years.mp4",
@@ -67,7 +67,7 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:READY": {
-    "key": "ready|2452066",
+    "key": "ready run3|2452108",
     "state": "failed",
     "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray/build.sh']' returned non-zero exit status 1."
   }

@@ -1,0 +1,84 @@
+2026-12-12 07:06:26,300 INFO moneylab: === 2026-12-12-pay-in-four-xray STILLS
+2026-12-12 07:06:26,302 INFO moneylab: $ node core/render/still.mjs /home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray 1.5 6 11 16 34 50 56 80 92 106 113 121 133 141 160 178 --out /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray
+2026-12-12 07:06:28,517 INFO moneylab: $ /home/runner/lemo-opuscar/.venv/bin/python core/render/sheet.py /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/contact_sheet.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_1.5.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_106.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_11.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_113.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_121.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_133.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_141.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_16.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_160.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_178.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_34.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_50.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_56.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_6.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_80.jpg /home/runner/work/the-money-lab/the-money-lab/data/previews/2026-12-12-pay-in-four-xray/t_92.jpg --cols 4 --w 480
+2026-12-12 07:06:29,148 INFO moneylab: $ node core/render/readcheck.mjs /home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray
+2026-12-12 07:18:16,731 INFO moneylab: Telegram not configured; message: ✅ The Money Lab – STILLS 2026-12-12-pay-in-four-xray: {"stills": 16, "readcheck_ok": true}
+2026-12-12 07:18:16,731 INFO moneylab: === 2026-12-12-pay-in-four-xray READY
+2026-12-12 07:18:16,732 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray/build.sh
+2026-12-12 07:19:29,227 ERROR moneylab: command failed, last output:
+✓ sample libraries ready: vcsl, vsco2ce
+[0;93m2026-12-12 07:18:22.624204370 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+L1 8.034 You found the perfect headphones for your little brother, and the store only asked you for a quarter of the price. So where did the rest go?
+L2 3.411 It's right there, as four coins tucked inside the box.
+L3 7.518 Hey, I'm the Money Professor. I work the night shift on this lane, scanning holiday gifts for what the receipt doesn't show you.
+L4 4.929 Every one of those coins is a payment you still owe on a buy now, pay later plan.
+L5 10.775 The Consumer Financial Protection Bureau describes it pretty plainly. You split the price into a few payments, usually every two weeks, and often with no interest.
+L6 3.665 Miss one, though, and most plans will hit you with a late fee.
+L7 3.612 And this year, a whole lot of carts come through looking like this.
+L8 6.42 In a big national survey this fall, nearly two out of five holiday shoppers said they planned to use it.
+L9 6.435 And nearly two out of five of those people already figured they couldn't pay every bill in full and on time.
+L10 6.293 So let's scan one shopping bag. Say it's yours, with five gifts you bought on five different days.
+L11 1.819 You split each one into four.
+L12 5.899 One plan feels tiny, but five plans add up to twenty payments on schedules that overlap.
+L13 9.912 Plenty of people end up there. In the bureau's data, almost two thirds of these borrowers had more than one loan open at the same time at some point in the year.
+L14 4.045 Now I'll strip the gifts out of the picture and keep only what you owe.
+L15 4.758 December feels fine while the payments are spread out, and then the holidays end.
+L16 4.147 Nine of your payments land in January, right after the holidays.
+L17 4.81 Say you've got a few hundred bucks to spare that month, and the payments still don't fit.
+L18 5.286 That gap is where late fees start, and it's usually when people reach for a credit card.
+L19 4.34 And credit card balances across the country went up again last quarter.
+L20 3.813 So before you tap pay in four again, ask yourself three things.
+L21 4.191 First, can you afford all four payments, and not just the one today?
+L22 5.261 Second, how many plans do you have open right now? If you can't name them all, hold off.
+L23 5.146 And third, put every due date into one calendar, right next to the day you get paid.
+L24 5.506 I scanned the same shopping bag again with two fewer plans, and now January fits.
+L25 7.023 A buy now, pay later plan can be fine on its own. The trouble starts when you can't see every payment at once.
+L26 4.332 Now you can see them. This is the Money Lab, and I'll see you next time.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+OK   L1 | You found the perfect headphones for your little brother, and the store only asked you for a quarter of the price. So where did the rest go? → You found the perfect headphones for your little brother, and the store only asked you for a quarter of the price. So where did the rest go?
+OK   L2 | It's right there, as four coins tucked inside the box. → It's right there, as four coins tucked inside the box.
+OK   L3 | Hey, I'm the Money Professor. I work the night shift on this lane, scanning holiday gifts for what the receipt doesn't show you. → Hey, I'm the money professor. I work the night shift on this lane, scanning holiday gifts for what the receipt doesn't show you.
+OK   L4 | Every one of those coins is a payment you still owe on a buy now, pay later plan. → Every one of those coins is a payment you still owe on a buy now. Pay later plan.
+OK   L5 | The Consumer Financial Protection Bureau describes it pretty plainly. You split the price into a few payments, usually every two weeks, and often with no interest. → The Consumer Financial Protection Bureau describes it pretty plainly. You split the price into a few payments, usually every two weeks, and often with no interest.
+OK   L6 | Miss one, though, and most plans will hit you with a late fee. → Miss one though, and most plans will hit you with a late fee.
+DIFF L7 | And this year, a whole lot of carts come through looking like this. → And this year, a whole lot of cards come through looking like this.
+DIFF L8 | In a big national survey this fall, nearly two out of five holiday shoppers said they planned to use it. → In a big national survey this fall, nearly two out of five holiday shoppers said they plan to use it.
+OK   L9 | And nearly two out of five of those people already figured they couldn't pay every bill in full and on time. → And nearly two out of five of those people already figured they couldn't pay every bill in full and on time.
+OK   L10 | So let's scan one shopping bag. Say it's yours, with five gifts you bought on five different days. → So let's scan one shopping bag. Say it's yours with five gifts you bought on five different days.
+OK   L11 | You split each one into four. → You split each one into four.
+OK   L12 | One plan feels tiny, but five plans add up to twenty payments on schedules that overlap. → One plan feels tiny, but five plans add up to 20 payments on schedules that overlap.
+OK   L13 | Plenty of people end up there. In the bureau's data, almost two thirds of these borrowers had more than one loan open at the same time at some point in the year. → Plenty of people end up there. In the Bureau's data, almost two-thirds of these borrowers had more than one loan open at the same time at some point in the year.
+OK   L14 | Now I'll strip the gifts out of the picture and keep only what you owe. → Now, I'll strip the gifts out of the picture and keep only what you owe.
+OK   L15 | December feels fine while the payments are spread out, and then the holidays end. → December feels fine while the payments are spread out, and then the holidays end.
+OK   L16 | Nine of your payments land in January, right after the holidays. → 9 of your payments land in January, right after the holidays.
+OK   L17 | Say you've got a few hundred bucks to spare that month, and the payments still don't fit. → Say you've got a few hundred bucks to spare that month, and the payments still don't fit.
+OK   L18 | That gap is where late fees start, and it's usually when people reach for a credit card. → That gap is where late fees start, and it's usually when people reach for a credit card.
+DIFF L19 | And credit card balances across the country went up again last quarter. → credit card balances across the country went up again last quarter.
+OK   L20 | So before you tap pay in four again, ask yourself three things. → So, before you tap Pay in 4 again, ask yourself three things.
+OK   L21 | First, can you afford all four payments, and not just the one today? → First, can you afford all four payments, and not just the one today?
+OK   L22 | Second, how many plans do you have open right now? If you can't name them all, hold off. → Second, how many plans do you have open right now? If you can't name them all, hold off.
+OK   L23 | And third, put every due date into one calendar, right next to the day you get paid. → And third, put every due date into one calendar, right next to the day you get paid.
+OK   L24 | I scanned the same shopping bag again with two fewer plans, and now January fits. → I scanned the same shopping bag again with two fewer plans, and now January fits.
+OK   L25 | A buy now, pay later plan can be fine on its own. The trouble starts when you can't see every payment at once. → A buy now, pay later plan can be fine on its own. The trouble starts when you can't see every payment at once.
+OK   L26 | Now you can see them. This is the Money Lab, and I'll see you next time. → Now you can see them. This is the money lab and I'll see you next time.
+mismatches: 3 (lang=en, model=small.en)
+
+ACCEPTED L7: one same-sounding word differs ('And this year, a whole lot of carts come through looking like this.' vs 'And this year, a whole lot of cards come through looking like this. ')
+asr_gate: lines that do not transcribe back correctly: L8, L19
+2026-12-12 07:19:29,227 ERROR moneylab: film job failed
+Traceback (most recent call last):
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 168, in main
+    res = {"SMOKE": do_smoke, "STILLS": do_stills, "READY": do_ready}[marker](film)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 107, in do_ready
+    sh(["sh", str(film / "build.sh")], cwd=film)
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 51, in sh
+    raise subprocess.CalledProcessError(p.returncode, cmd)
+subprocess.CalledProcessError: Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray/build.sh']' returned non-zero exit status 1.
+2026-12-12 07:19:29,228 INFO moneylab: Telegram not configured; message: ❌ The Money Lab – 2026-12-12-pay-in-four-xray (READY) fehlgeschlagen: Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray/build.sh']' returned non-zero exi
+2026-12-12 07:19:29,228 INFO moneylab: === test-time-exposure READY
+2026-12-12 07:19:29,228 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/test-time-exposure/build.sh
+2026-12-12 07:22:18,685 INFO moneylab: QA any: {'file': 'forty-years.mp4', 'duration': 38.0, 'lufs': -14.1, 'black_s': 0, 'problems': []}
+2026-12-12 07:22:18,801 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 7.03)] -> chose thumb_1.jpg
+2026-12-12 07:22:22,863 INFO moneylab: Telegram not configured; message: ✅ The Money Lab – READY test-time-exposure: {"qa": {"file": "forty-years.mp4", "duration": 38.0, "lufs": -14.1, "black_s": 0, "problems": []}, "title": "You at 25 vs You at 65", "publish": {"skipped":
