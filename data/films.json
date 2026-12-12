@@ -17,14 +17,14 @@
     }
   },
   "test-fee-scan:STILLS": {
-    "key": "test|2931351",
+    "key": "test|2931356",
     "state": "success",
     "stills": 14,
     "readcheck_ok": true
   },
   "test-fee-scan:READY": {
-    "key": "test|2931351",
-    "state": "failed",
-    "error": "string indices must be integers, not 'str'"
+    "key": "test run2|2931356",
+    "state": "quality_stop",
+    "reason": "QA failed: the-hidden-1-percent.mp4: 3.8s of black frames"
   }
 }
