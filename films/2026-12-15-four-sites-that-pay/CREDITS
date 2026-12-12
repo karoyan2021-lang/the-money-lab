@@ -1,0 +1,8 @@
+The Money Lab — "4 Websites That Actually Pay You" (2026-12-15)
+Host: the Money Professor (brand/avatar.png, the channel's own artwork, unchanged; downscaled copy avatar.png)
+Picture: made entirely in code (HTML/CSS), screencast grammar after the Lemo-Opuscar library's Mascot Screencast style (github.com/lemomo-ai/lemo-opuscar).
+  Every page is redrawn for the film: no screenshots, no logos. Site names are used only to name the services discussed.
+Fonts: Inter (Rasmus Andersson) and JetBrains Mono (JetBrains) — SIL Open Font License 1.1, fetched by prepare.sh
+Voice: Kokoro-82M (kokoro-onnx), voice am_michael — Apache License 2.0 (synthetic voice). Speech check: faster-whisper (MIT)
+Music and sound effects: original, synthesised in mix.py and core/audio/sfx.py — no third-party recordings
+Facts: see FACTS.md. All orders, jobs and listings shown are hypothetical examples.

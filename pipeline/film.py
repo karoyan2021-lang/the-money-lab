@@ -59,6 +59,7 @@ def do_smoke(film: Path) -> dict:
     slug = ((film / "SMOKE").read_text().split() or ["dataviz"])[0]
     if (film / "build.sh").exists():          # our own test film in the film-folder format
         sh(["sh", str(film / "build.sh")], cwd=film)
+    meta = json.loads((film / "meta.json").read_text())   # a build may write measured values (chapter times) into meta.json
         out = next(film.glob("*.mp4"))
     else:                                       # a library demo
         sh(["sh", str(ROOT / "tools/lemo-setup.sh"), "demo", slug])
@@ -105,6 +106,7 @@ def do_ready(film: Path) -> dict:
     if not meta.get("test") and (history_for(date) or {}).get("main_post_id"):
         return {"skipped": "already scheduled", "date": date}
     sh(["sh", str(film / "build.sh")], cwd=film)
+    meta = json.loads((film / "meta.json").read_text())   # a build may write measured values (chapter times) into meta.json
     mp4 = next((p for p in film.glob("*.mp4")), None)
     if not mp4:
         raise QualityStop("build.sh produced no <name>.mp4 in the film folder")
@@ -128,6 +130,8 @@ def do_ready(film: Path) -> dict:
     prev.mkdir(exist_ok=True)
     shutil.copy2(work / thumbs["chosen"], prev / f"{film.name}_thumbnail.jpg")
     mode = os.environ.get("MODE") or CONFIG["publish"].get("film_mode", "zernio_private_test")
+    if meta.get("upload") is False:   # a film marked as preview-only is rendered and checked, never uploaded
+        mode = "render_only"
     result = {}
     if mode in ("daily", "zernio_private_test") and not os.environ.get("ZERNIO_API_KEY"):
         result = {"skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"}

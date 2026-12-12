@@ -1,0 +1,453 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter";src:url("fonts/Inter.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"JBM";src:url("fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f1f17;overflow:hidden;font-family:Inter,sans-serif;color:#1c2530}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0}
+#world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+#wall{position:absolute;inset:0;background:radial-gradient(1200px 800px at 30% 20%,#2b5440 0%,#1b3828 55%,#11251a 100%)}
+#wall:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px);background-size:36px 36px}
+#win{position:absolute;left:110px;top:50px;width:1700px;height:880px;background:#fff;border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.25);overflow:hidden}
+#tabs{height:48px;background:#dfe3e8;display:flex;align-items:flex-end;padding:0 14px 0 86px;gap:6px;position:relative}
+#tabs:before{content:"";position:absolute;left:20px;top:17px;width:14px;height:14px;border-radius:50%;background:#ec6a5e;box-shadow:22px 0 0 #f4bf4f,44px 0 0 #61c554}
+.tab{height:40px;width:200px;padding:0 16px;border-radius:10px 10px 0 0;font-size:20px;font-weight:600;color:#55606e;display:flex;align-items:center;gap:9px;transform-origin:50% 100%}
+.tab i{width:12px;height:12px;border-radius:3px;display:block;flex:none}
+.tab.on{background:#fff;color:#1c2530}
+#bar{height:52px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #e3e6ea}
+#url{flex:1;height:36px;border-radius:18px;background:#f0f2f5;display:flex;align-items:center;padding:0 18px;font:600 20px JBM,monospace;color:#55606e}
+#me{width:36px;height:36px;border-radius:50%;background:url(avatar.png) center/cover;box-shadow:0 0 0 2px #d9a521}
+#content{position:absolute;left:0;top:100px;width:1700px;height:780px;background:#f7f8fa}
+.scene{position:absolute;left:0;top:0;width:1260px;height:780px;padding:34px 44px;visibility:hidden}
+#notes{position:absolute;right:28px;top:28px;width:390px;height:724px;background:#fff7d6;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:22px 24px;transform-origin:50% 0}
+#notes h3{margin:0;font-size:22px;font-weight:800;display:flex;align-items:center;gap:12px}
+#notes h3 b{width:52px;height:52px;border-radius:50%;background:url(avatar.png) center/cover;box-shadow:0 0 0 3px #d9a521;display:block}
+#notes small{display:block;font:600 13px JBM,monospace;letter-spacing:.12em;color:#8a7a3b;margin:14px 0 6px}
+.nrow{padding:14px 0;border-top:2px dashed #e3d28f}
+.nrow b{display:block;font-size:21px;font-weight:800}
+.nrow span{display:block;font-size:30px;font-weight:900;color:#b8322a;margin-top:2px;letter-spacing:-.01em}
+.nrow em{display:block;font:500 15px Inter;font-style:normal;color:#6b6240;margin-top:2px}
+#stamp{margin-top:10px;padding:12px 8px;border:5px solid #2e9e6b;border-radius:10px;color:#2e9e6b;font-size:24px;font-weight:900;text-align:center;letter-spacing:.04em;line-height:1.2;background:rgba(255,247,214,.9)}
+h1.pg{margin:0 0 4px;font-size:40px;font-weight:900;letter-spacing:-.02em}
+p.sub{margin:0 0 20px;font-size:19px;color:#66707d;font-weight:500}
+.hyp{font:600 13px JBM,monospace;letter-spacing:.1em;color:#8b95a1;text-transform:uppercase}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:14px;box-shadow:0 2px 6px rgba(20,30,40,.05)}
+.chip{display:inline-block;padding:9px 16px;border-radius:999px;font-size:19px;font-weight:700;margin-right:10px}
+.big{font-weight:900;letter-spacing:-.02em}
+.mono{font-family:JBM,monospace}
+/* search */
+#sbox{width:900px;height:66px;border-radius:33px;border:2px solid #cfd5dc;background:#fff;display:flex;align-items:center;padding:0 28px;font-size:27px;font-weight:500;margin:6px 0 22px}
+#sbox u{display:inline-block;width:2px;height:32px;background:#1c2530;margin-left:3px;text-decoration:none}
+.res{position:relative;width:1020px;padding:9px 18px;margin-bottom:5px;border-radius:10px}
+.res b{font-size:30px;color:#2a55c7;font-weight:700;display:block}
+.res span{font-size:19px;color:#66707d}
+.res s{position:absolute;left:10px;right:10px;top:50%;height:4px;background:#8b95a1;transform-origin:0 50%;text-decoration:none}
+.res q{position:absolute;right:-120px;top:14px;font:800 15px JBM,monospace;letter-spacing:.14em;color:#fff;background:#8b95a1;padding:6px 12px;border-radius:6px;quotes:none}
+/* prolific */
+.study{display:flex;align-items:center;gap:20px;padding:16px 22px;margin-bottom:12px;width:760px}
+.study b{flex:1;font-size:21px;font-weight:700}
+.study span{font:600 18px JBM,monospace;color:#55606e;width:96px}
+.study i{font-style:normal;font-size:22px;font-weight:800;color:#2e9e6b;width:80px;text-align:right}
+#pmin{position:absolute;left:44px;top:440px;width:760px;padding:22px 26px;border-left:8px solid #3b6fe0}
+#pmin .big{font-size:58px;line-height:1.05}
+#pcalc{position:absolute;left:834px;top:150px;width:390px;padding:24px;text-align:center}
+#pcalc .big{font-size:96px;color:#2e9e6b;line-height:1}
+/* fiverr */
+.gigs{display:flex;gap:18px;margin-bottom:22px}
+.gig{width:270px;padding:0 0 14px;overflow:hidden}
+.gig div{height:120px;margin-bottom:12px}
+.gig b{display:block;font-size:19px;padding:0 16px;font-weight:700;line-height:1.25}
+.gig span{display:block;padding:6px 16px 0;font-size:17px;color:#66707d;font-weight:600}
+#rcpt{width:1170px;padding:24px 28px}
+#split{height:74px;border-radius:12px;overflow:hidden;display:flex;margin:14px 0 16px;background:#e3e6ea}
+#split div{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:800;white-space:nowrap;overflow:hidden}
+.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:26px;font-weight:700;padding:5px 0}
+.kv .big{font-size:64px}
+/* upwork */
+#job{width:1170px;padding:22px 28px;margin-bottom:16px}
+#job b{font-size:27px;font-weight:800}
+#prop{margin-top:14px;height:74px;border:2px solid #cfd5dc;border-radius:10px;padding:12px 16px;font-size:20px;color:#3a4552;font-weight:500}
+#meter{width:1170px;padding:22px 28px}
+#track{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#2e9e6b,#e8b10c 60%,#d64545);margin:70px 20px 40px}
+#knob{position:absolute;top:-17px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#fff;border:5px solid #1c2530;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+#kval{position:absolute;top:-58px;transform:translateX(-50%);font-size:28px;font-weight:900}
+#track em{position:absolute;top:28px;font:700 17px JBM,monospace;font-style:normal;color:#66707d}
+#conn{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:21px;font-weight:700}
+#conn i{width:26px;height:26px;border-radius:50%;background:#14786b;display:block;box-shadow:inset 0 0 0 4px #5fc7b5}
+/* etsy */
+#list{display:flex;gap:26px;width:1170px;padding:22px}
+#candle{width:230px;height:230px;border-radius:12px;background:#f3e6d3;position:relative;flex:none}
+#candle:before{content:"";position:absolute;left:65px;top:86px;width:100px;height:112px;border-radius:10px 10px 16px 16px;background:linear-gradient(#fffdf6,#efe2c6);box-shadow:inset 0 -34px 0 #d9a521,0 6px 10px rgba(0,0,0,.12)}
+#candle:after{content:"";position:absolute;left:107px;top:48px;width:16px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3b0,#f39a2b 60%,#e2622b)}
+table.fee{border-collapse:collapse;width:1170px;margin-top:16px;font-size:24px;font-weight:600}
+table.fee td{padding:11px 22px;border-bottom:1px solid #e3e6ea}
+table.fee td:last-child{text-align:right;font-family:JBM,monospace;font-weight:800}
+table.fee tr.tot td{font-size:30px;font-weight:900;border-bottom:none}
+/* scam + ftc */
+#ad{position:absolute;left:150px;top:90px;width:820px;padding:40px;border-radius:18px;background:linear-gradient(135deg,#ffe24a,#ff9a3c);box-shadow:0 20px 40px rgba(0,0,0,.2);text-align:center}
+#ad .big{font-size:76px;line-height:1}
+#ad p{font-size:28px;font-weight:700;margin:14px 0 22px}
+#ad button{font:900 30px Inter;padding:18px 36px;border:none;border-radius:12px;background:#1c2530;color:#fff}
+#ring{position:absolute;left:300px;top:268px;width:520px;height:190px;border:8px solid #d64545;border-radius:50%;transform:rotate(-3deg)}
+#flag{position:absolute;left:760px;top:440px;background:#d64545;color:#fff;font-size:30px;font-weight:900;padding:12px 22px;border-radius:10px;transform:rotate(-6deg)}
+#gone{position:absolute;left:150px;top:90px;width:820px;height:376px;border-radius:18px;border:4px dashed #b9c0c9;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 44px JBM,monospace;color:#8b95a1}
+#gone small{font:600 20px Inter;margin-top:10px}
+#gov{height:64px;background:#1b3a5c;color:#fff;margin:-34px -44px 30px;padding:0 44px;display:flex;align-items:center;font-size:21px;font-weight:700;letter-spacing:.02em;width:1260px}
+#rule{font-size:88px;line-height:1.02;margin:6px 0 26px;width:1100px}
+#rule2{width:1120px;padding:22px 28px;border-left:8px solid #d64545;font-size:30px;font-weight:700;line-height:1.3}
+/* outro */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:1170px}
+.tile{padding:22px 26px;transform-origin:50% 50%}
+.tile b{font-size:30px;font-weight:900}
+.tile span{display:block;font-size:24px;font-weight:700;color:#b8322a;margin-top:4px}
+.tile em{display:block;font-style:normal;font-size:18px;color:#66707d;margin-top:4px;font-weight:500}
+#todo{margin-top:22px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800}
+#todo i{width:40px;height:40px;border-radius:9px;border:4px solid #1c2530;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;color:#fff;background:#fff}
+/* overlays */
+#cur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:20;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#rip{position:absolute;width:70px;height:70px;margin:-35px;border-radius:50%;border:4px solid #d9a521;z-index:19;opacity:0}
+#hook,#endc{position:absolute;inset:0;background:radial-gradient(1200px 800px at 50% 40%,#2b5440 0%,#1b3828 55%,#0f1f17 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+#hook .w{display:inline-block;font-size:150px;font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:0 18px}
+#hook .gold,#endc .gold{color:#f2c84b}
+#h2t{margin-top:38px;font-size:54px;font-weight:800;color:#fff}
+#h2t b{color:#ff7b5c}
+#pie{width:120px;height:120px;border-radius:50%;background:conic-gradient(#ff7b5c 0 20%,#f2c84b 20% 100%);display:inline-block;vertical-align:middle;margin-left:26px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#endc b{width:250px;height:250px;border-radius:50%;background:url(avatar.png) center/cover;box-shadow:0 0 0 8px #f2c84b,0 20px 50px rgba(0,0,0,.5);display:block;margin-bottom:34px}
+#endc h2{font-size:110px;font-weight:900;margin:0;letter-spacing:-.02em}
+#endc p{font:700 30px JBM,monospace;letter-spacing:.3em;margin:18px 0 0}
+#subw{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;z-index:30}
+#sub{max-width:1560px;padding:14px 30px;border-radius:16px;background:rgba(12,20,16,.86);color:#fff;font-size:35px;font-weight:600;line-height:1.28;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+</style></head>
+<body><div id="stage">
+<div id="world">
+ <div id="wall"></div>
+ <div id="win">
+  <div id="tabs"></div>
+  <div id="bar"><span style="font-size:22px;color:#8b95a1;font-weight:700">&#8592; &#8594;</span><div id="url"></div><div id="me"></div></div>
+  <div id="content">
+   <!-- search -->
+   <div class="scene" id="sc-search">
+    <h1 class="pg" style="font-size:34px;color:#55606e">Search</h1>
+    <div id="sbox"><span id="q"></span><u id="caret"></u></div>
+    <div id="results"></div>
+   </div>
+   <!-- prolific -->
+   <div class="scene" id="sc-prolific">
+    <h1 class="pg">Prolific</h1><p class="sub">Paid research studies &middot; for participants</p>
+    <div class="hyp" style="margin-bottom:10px">Example listings &middot; hypothetical</div>
+    <div class="card study" id="st1"><b>Decision-making survey</b><span>30 min</span><i>$4.00</i></div>
+    <div class="card study" id="st2"><b>App feedback interview</b><span>15 min</span><i>$3.00</i></div>
+    <div class="card study" id="st3"><b>Reading and memory task</b><span>45 min</span><i>$9.00</i></div>
+    <div class="card" id="pmin"><div class="hyp">Prolific's rule for researchers</div>
+      <div class="big" data-read="pmin">Minimum $8 an hour</div><div style="font-size:26px;font-weight:700;color:#3b6fe0;margin-top:6px">Recommended: $12 an hour or more</div></div>
+    <div class="card" id="pcalc"><div class="hyp">30 min at the minimum</div><div class="mono" style="font-size:24px;font-weight:700;margin:12px 0">0.5 h &times; $8</div><div class="big" id="pval" data-read="pval">$4.00</div>
+      <div style="margin-top:16px"><span class="chip" id="pc1" style="background:#e3f5ec;color:#1f7a50">Free to join</span></div><div style="margin-top:10px"><span class="chip" id="pc2" style="background:#fdebd3;color:#a85a00;margin-right:0">Studies come and go</span></div></div>
+   </div>
+   <!-- fiverr -->
+   <div class="scene" id="sc-fiverr">
+    <h1 class="pg">Fiverr</h1><p class="sub">You post a service &middot; buyers come to you</p>
+    <div class="gigs">
+     <div class="card gig" id="g1"><div style="background:linear-gradient(135deg,#1fa67a,#b5efc9)"></div><b>I will design a clean logo for your brand</b><span>From $100</span></div>
+     <div class="card gig" id="g2"><div style="background:linear-gradient(135deg,#3b6fe0,#b9d0ff)"></div><b>I will edit your short video</b><span>From $60</span></div>
+     <div class="card gig" id="g3"><div style="background:linear-gradient(135deg,#e2622b,#ffd3b8)"></div><b>I will write your product descriptions</b><span>From $45</span></div>
+     <div class="card gig" id="g4"><div style="background:linear-gradient(135deg,#8a5a9e,#e4cdf0)"></div><b>I will build a simple landing page</b><span>From $150</span></div>
+    </div>
+    <div class="card" id="rcpt"><div class="hyp">Example order &middot; hypothetical</div>
+     <div id="split"><div id="sp1" style="background:#2e9e6b"></div><div id="sp2" style="background:#d64545"></div></div>
+     <div class="kv"><span>Buyer pays</span><span class="mono">$100.00</span></div>
+     <div class="kv" id="fk"><span style="color:#d64545" data-read="fk">Fiverr keeps 20%</span><span class="mono" style="color:#d64545">&minus; $20.00</span></div>
+     <div class="kv" id="fy"><span>You get</span><span class="big" id="fval" style="color:#2e9e6b" data-read="fval">$80.00</span></div>
+    </div>
+   </div>
+   <!-- upwork -->
+   <div class="scene" id="sc-upwork">
+    <h1 class="pg">Upwork</h1><p class="sub">Clients post the job &middot; you send the pitch</p>
+    <div class="card" id="job"><div class="hyp">Example job post &middot; hypothetical</div><b>Edit a 5-minute product video</b> <span class="chip" style="background:#e3f5ec;color:#1f7a50;margin-left:14px">Fixed price $100</span>
+     <div id="prop"><span id="ptxt"></span></div></div>
+    <div class="card" id="meter"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:26px" data-read="ufee">Freelancer service fee: 0% to 15%</b><span class="chip" id="ushown" style="background:#e6edfc;color:#2a55c7;margin:0">Shown before you accept</span></div>
+     <div id="track"><div id="knob"></div><div id="kval">0%</div><em style="left:0">0%</em><em style="right:0">15%</em></div>
+     <div class="kv" id="uy"><span>$100 job at 10%: you get</span><span class="big" id="uval" style="color:#2e9e6b" data-read="uval">$90.00</span></div>
+     <div id="conn"><span style="margin-right:8px">Connects to pitch:</span></div>
+    </div>
+   </div>
+   <!-- etsy -->
+   <div class="scene" id="sc-etsy">
+    <h1 class="pg">Etsy</h1><p class="sub">A marketplace for things people make</p>
+    <div class="card" id="list"><div id="candle"></div><div><div class="hyp">Example listing &middot; hypothetical &middot; US seller</div><b style="font-size:32px;font-weight:800;display:block;margin:8px 0">Hand-poured soy candle</b>
+      <div style="font-size:40px;font-weight:900">$30.00 <span style="font-size:22px;color:#66707d;font-weight:600">+ $5.00 shipping</span></div>
+      <div style="margin-top:14px"><span class="chip" style="background:#fdebd3;color:#a85a00">Stickers</span><span class="chip" style="background:#fdebd3;color:#a85a00">Candles</span><span class="chip" style="background:#fdebd3;color:#a85a00">Printable planners</span></div></div></div>
+    <table class="fee">
+     <tr id="e1r"><td>Listing fee</td><td>$0.20</td></tr>
+     <tr id="e2r"><td>Transaction fee &middot; 6.5% of $35.00</td><td>$2.28</td></tr>
+     <tr id="e3r"><td>Payment processing &middot; 3% + $0.25</td><td>$1.30</td></tr>
+     <tr class="tot" id="e4r"><td style="color:#d64545" data-read="etot">Fees on this sale: $3.78</td><td style="color:#2e9e6b"><span style="font-family:Inter;font-size:22px;color:#55606e;font-weight:700">you keep </span><span id="ekeep">$31.22</span></td></tr>
+    </table>
+    <div style="margin-top:6px;padding-left:22px"><span class="chip" id="em1" style="background:#eceff3;color:#3a4552">&minus; materials</span><span class="chip" id="em2" style="background:#eceff3;color:#3a4552">&minus; postage</span></div>
+   </div>
+   <!-- scam -->
+   <div class="scene" id="sc-scam">
+    <div id="gone">404<small>This job no longer exists</small></div>
+    <div id="ad"><div class="big">$500 A DAY</div><p>Work from home &middot; no experience needed</p><button>Pay $49 for your starter kit</button></div>
+    <div id="ring"></div><div id="flag" data-read="flag">PAY FIRST = RED FLAG</div>
+   </div>
+   <!-- ftc -->
+   <div class="scene" id="sc-ftc">
+    <div id="gov">Federal Trade Commission &nbsp;&middot;&nbsp; Consumer Advice &nbsp;&middot;&nbsp; Job scams</div>
+    <div class="hyp" style="margin-bottom:8px">The FTC's rule</div>
+    <div class="big" id="rule" data-read="rule">Never pay to get a job.</div>
+    <div class="card" id="rule2" data-read="rule2">A lot of money, fast, for very little work? The FTC calls that almost certainly a scam.</div>
+   </div>
+   <!-- outro -->
+   <div class="scene" id="sc-outro">
+    <h1 class="pg">Four sites that pay</h1><p class="sub">and what each one keeps</p>
+    <div class="tiles">
+     <div class="card tile" id="t1"><b>Prolific</b><span>Floor: $8 an hour</span><em>Paid studies, when they show up</em></div>
+     <div class="card tile" id="t2"><b>Fiverr</b><span>Keeps 20% of every order</span><em>You post a service</em></div>
+     <div class="card tile" id="t3"><b>Upwork</b><span>0% to 15% per contract</span><em>You pitch for posted jobs</em></div>
+     <div class="card tile" id="t4"><b>Etsy</b><span>$0.20 + 6.5% + processing</span><em>You sell what you make</em></div>
+    </div>
+    <div id="todo"><i id="tick">&#10003;</i><span data-read="todo">Read the fee page first</span></div>
+   </div>
+   <div id="notes"><h3><b></b>The Professor's notes</h3><small>WHAT EACH SITE KEEPS</small>
+     <div class="nrow" id="n1"><b>Prolific</b><span>$8/hr floor</span><em>researchers must pay at least this</em></div>
+     <div class="nrow" id="n2"><b>Fiverr</b><span>20%</span><em>of every order</em></div>
+     <div class="nrow" id="n3"><b>Upwork</b><span>0&ndash;15%</span><em>per contract, shown up front</em></div>
+     <div class="nrow" id="n4"><b>Etsy</b><span>$0.20 + 6.5%</span><em>plus payment processing</em></div>
+     <div id="stamp" data-read="stamp">IN WRITING,<br>BEFORE YOU START</div>
+   </div>
+  </div>
+ </div>
+ <div id="rip"></div>
+ <svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1.2 4 7.3-2.7 1.4-4-7.4L4 20z" fill="#fff" stroke="#1c2530" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div>
+<div id="hook"><div><span class="w" id="hw1">4</span><span class="w" id="hw2">WEBSITES</span></div><div><span class="w gold" id="hw3">THAT</span><span class="w gold" id="hw4">ACTUALLY</span></div><div><span class="w gold" id="hw5">PAY</span><span class="w gold" id="hw6">YOU</span></div>
+ <div id="h2t">&hellip;and the <b>slice</b> each one keeps<span id="pie"></span></div></div>
+<div id="endc"><b></b><h2>The <span class="gold">Money</span> Lab</h2><p class="gold">EARN &middot; INVEST &middot; GROW</p></div>
+<div id="subw"><div id="sub"></div></div>
+</div>
+<script type="module">
+// "Four Websites That Actually Pay You" — a redrawn-screen walkthrough (screencast grammar): every page is HTML drawn for the film,
+// no screenshots or logos. The whole picture is a pure function of t; every beat hangs on the start of a narration line.
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const money = v => '$' + v.toFixed(2);
+
+// hypothetical examples, computed (shown on screen as "hypothetical")
+const ETSY = (() => { const order = 30 + 5, list = .20, tx = Math.round(order * .065 * 100) / 100, pp = Math.round((order * .03 + .25) * 100) / 100; return { list, tx, pp, fees: list + tx + pp, keep: order - list - tx - pp }; })();
+$('ekeep').textContent = money(ETSY.keep);
+
+let LINES = [], S = {}, A = {}, E = {};
+const QUERY = 'how to make money online';
+const RES = [['$500 A DAY from your couch (no experience!!)', 'secret-income-method.biz'], ['I made $10,000 in ONE WEEK doing this', 'get-rich-fast.example'],
+  ['Banks HATE this one money trick', 'easy-cash-now.example'], ['Get paid instantly: just pay $49 to start', 'starter-kit-jobs.example'], ['Copy my system and quit your job by Friday', 'passive-millions.example']];
+$('results').innerHTML = RES.map((r, i) => `<div class="res" id="r${i}"><b>${r[0]}</b><span>${r[1]}</span><s id="rs${i}"></s><q id="rq${i}">NOISE</q></div>`).join('');
+const TABS = [['search', 'Search', '#8b95a1'], ['prolific', 'Prolific', '#3b6fe0'], ['fiverr', 'Fiverr', '#1fa67a'], ['upwork', 'Upwork', '#14786b'], ['etsy', 'Etsy', '#e2622b'], ['ftc', 'FTC.gov', '#1b3a5c']];
+$('tabs').innerHTML = TABS.map(x => `<div class="tab" id="tab-${x[0]}"><i style="background:${x[2]}"></i>${x[1]}</div>`).join('');
+$('conn').insertAdjacentHTML('beforeend', Array.from({ length: 8 }, (_, i) => `<i id="cn${i}"></i>`).join(''));
+const URLS = { search: 'search', prolific: 'prolific.com', fiverr: 'fiverr.com', upwork: 'upwork.com', etsy: 'etsy.com', scam: 'too-good-to-be-true.example', ftc: 'consumer.ftc.gov', outro: 'new tab' };
+const PITCH = 'Hi! I can deliver this edit by Friday. Here are two samples of my work.';
+
+const R = {};   // element boxes in stage pixels, measured once with the camera at rest
+const box = id => R[id];
+let SC = [], CAM = [], CUR = [], CLICKS = [], TABOPEN = {};
+
+function plan() {
+  for (const L of LINES) { A[L.id] = S[L.id].t0; E[L.id] = S[L.id].t1; }
+  window.DUR = +(E.o3 + 6.5).toFixed(2);
+  const D = window.DUR;
+  T.hookOut = A.s1 - .7; T.end = E.o3 + .9;
+  T.type0 = lerp(A.s1, E.s1, .52); T.type1 = E.s1 + .1;
+  SC = [['search', 0, A.p1 - .35], ['prolific', A.p1 - .35, A.f1 - .35], ['fiverr', A.f1 - .35, A.u1 - .35], ['upwork', A.u1 - .35, A.e1 - .35],
+        ['etsy', A.e1 - .35, A.c2 - .3], ['scam', A.c2 - .3, A.c3 - .5], ['ftc', A.c3 - .5, A.o1 - .4], ['outro', A.o1 - .4, D + 1]];
+  TABOPEN = { search: 0, prolific: A.s3 + 2.6, fiverr: A.s3 + 3.1, upwork: A.s3 + 3.6, etsy: A.s3 + 4.1, ftc: A.c3 - .5 };
+  const c = (id, dx = 0, dy = 0) => [box(id).cx + dx, box(id).cy + dy];
+  const full = [960, 540, 1];
+  CAM = [[0, ...full], [A.s1, 760, 420, 1.25], [T.type1 + .4, 760, 420, 1.25], [A.s2 + .6, 800, 520, 1.12], [A.s3 + 2.2, 800, 520, 1.12], [A.s3 + 3.2, 900, 330, 1.3], [A.p1 - .4, 900, 330, 1.3],
+    [A.p1 + .6, ...full], [A.p2 - .2, ...full], [A.p2 + .8, ...c('pmin', 60, -30), 1.45], [A.p3 - .2, ...c('pmin', 60, -30), 1.45], [A.p3 + .8, ...c('pcalc', -330, 90), 1.2], [A.f1 - .5, ...c('pcalc', -330, 90), 1.2],
+    [A.f1 + .5, ...full], [A.f2 - .2, 860, 470, 1.08], [A.f2 + .9, ...c('rcpt', 0, -10), 1.35], [A.u1 - .5, ...c('rcpt', 0, -10), 1.35],
+    [A.u1 + .5, ...full], [A.u2 - .2, 860, 480, 1.08], [A.u2 + .9, ...c('meter', 0, -20), 1.35], [A.e1 - .5, ...c('meter', 0, -20), 1.35],
+    [A.e1 + .5, ...full], [A.e2 - .2, 860, 470, 1.08], [A.e2 + .9, ...c('e2r', 0, 10), 1.35], [A.c1 - .5, ...c('e2r', 0, 30), 1.35],
+    [A.c1 + .9, ...c('notes', -60, -70), 1.42], [A.c2 - .4, ...c('notes', -60, -70), 1.42], [A.c2 + .5, 830, 500, 1.18], [A.c3 - .6, 830, 500, 1.18],
+    [A.c3 + .4, 800, 480, 1.22], [A.o1 - .5, 800, 500, 1.22], [A.o1 + .6, 780, 480, 1.22], [A.o2 - .2, 780, 480, 1.22], [A.o2 + .8, 760, 560, 1.3], [T.end, 760, 560, 1.3], [D, 760, 560, 1.3]];
+  const tabc = id => [box('tab-' + id).cx, box('tab-' + id).cy];
+  CUR = [[0, 1500, 800], [A.s1 + .3, 1500, 800], [T.type0 - .2, ...c('sbox', 120, 6)], [A.s2 + 1.5, 1180, 520], [A.s3 + 2.2, 1180, 520],
+    [A.p1 - .6, ...tabc('prolific')], [A.p1 + .8, 1100, 420], [A.p3 - .4, 1100, 420], [A.p3 + .2, ...c('st1', 120, 6)], [A.p4 + .5, ...c('pc2', 60, 30)],
+    [A.f1 - .6, ...tabc('fiverr')], [A.f1 + 1.2, ...c('g1', 0, 40)], [A.f2 - .3, ...c('g1', 0, 40)], [A.f3 + .5, ...c('fval', -260, 40)],
+    [A.u1 - .6, ...tabc('upwork')], [A.u1 + 2.2, ...c('prop', -300, 10)], [A.u2 - .1, ...c('prop', -300, 10)], [A.u2 + 1, box('track').x + box('track').w * .667, box('track').cy + 34], [A.u4 + .4, ...c('conn', 80, 34)],
+    [A.e1 - .6, ...tabc('etsy')], [A.e1 + 1.2, ...c('candle', 40, 60)], [A.e2, ...c('candle', 40, 60)], [A.e2 + 1.2, ...c('e1r', -330, 14)], [A.e3 + .8, ...c('e4r', -200, 30)],
+    [A.c1 + 1, ...c('notes', -230, 120)], [A.c2 - .2, ...c('notes', -230, 120)], [A.c2 + 2.4, 700, 600], [A.c3 - 1, 700, 600],
+    [A.c3 - .6, ...tabc('ftc')], [A.c3 + 1, 1150, 640], [A.o1, 1150, 640], [A.o2 + .4, ...c('tick', 0, 8)], [T.end, ...c('tick', 300, 80)], [D, ...c('tick', 300, 80)]];
+  CLICKS = [T.type0 - .15, A.p1 - .45, A.p3 + .25, A.f1 - .45, A.f2 - .25, A.u1 - .45, A.u2 + 1.05, A.e1 - .45, A.c3 - .5, A.o2 + .5];
+  // sound events
+  const ev = [];
+  [.45, .8, 1.15, 1.5, 1.85, 2.2].forEach((t, i) => ev.push({ t: A.h1 - .5 + t, type: 'hit', i }));
+  ev.push({ t: A.h2 + .2, type: 'pop' }, { t: T.hookOut, type: 'whoosh' });
+  const n = QUERY.length; for (let i = 0; i < n; i++) ev.push({ t: lerp(T.type0, T.type1, i / n), type: 'key' });
+  RES.forEach((_, i) => { ev.push({ t: A.s2 + .15 + i * .22, type: 'pop', v: .5 }); ev.push({ t: A.s3 + .2 + i * .28, type: 'strike' }); });
+  for (const k of ['prolific', 'fiverr', 'upwork', 'etsy']) ev.push({ t: TABOPEN[k], type: 'pop' });
+  for (const s of SC.slice(1)) ev.push({ t: s[1], type: 'tab' });
+  CLICKS.forEach(t => ev.push({ t, type: 'click' }));
+  for (let i = 0; i < PITCH.length; i += 2) ev.push({ t: A.u1 + 2.4 + i * .045, type: 'key' });
+  [A.p2 + .3, A.p4 + .2, A.p4 + 1.6, A.f2 + .4, A.u2 + .3, A.u4 + .3, A.u2 + 2.6, A.e2 + .5, A.e2 + 2.2, A.e2 + 4.0, A.e4 + .2, A.e4 + .9,
+    A.c4 + .4].forEach(t => ev.push({ t, type: 'pop' }));
+  [A.p3 + 1.0, A.f3 + 1.4, A.u3 + 1.6, A.e3 + 2.6].forEach((t, i) => ev.push({ t, type: 'ding', i }));
+  [A.p3 + 1.8, A.f3 + 2.4, A.u3 + 2.4, A.e3 + 3.4].forEach(t => ev.push({ t, type: 'note' }));
+  ev.push({ t: A.c1 + 2.6, type: 'stamp' }, { t: A.c2 + 2.2, type: 'buzz' }, { t: E.c2 - 1.3, type: 'gone' }, { t: A.c3 + 2.3, type: 'stamp' },
+    { t: A.o2 + .55, type: 'ding', i: 3 }, { t: T.end, type: 'end' });
+  [0, 1, 2, 3].forEach(i => ev.push({ t: A.o1 + .4 + i * .25, type: 'pop', v: .6 }));
+  window.EV = ev.filter(e => e.t >= 0 && e.t < D).sort((a, b) => a.t - b.t);
+}
+const T = {};
+const key = (K, t) => { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], k = eio(seg(t, a[0], b[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], k)); };
+
+// per-frame setters
+const show = (id, a) => { const e = $(id); e.style.opacity = clamp(a); e._o = clamp(a); };
+const pop = (id, t, t0, d = .38) => { const e = $(id), k = back(seg(t, t0, t0 + d)); e.style.opacity = seg(t, t0, t0 + .12); e._o = seg(t, t0, t0 + .12); e.style.transform = `scale(${.7 + .3 * k})`; };
+const rise = (id, t, t0, d = .45, dy = 26) => { const e = $(id), k = eo(seg(t, t0, t0 + d)); e.style.opacity = k; e._o = k; e.style.transform = `translateY(${(1 - k) * dy}px)`; };
+
+const scenes = {
+  search(t) {
+    const n = Math.round(QUERY.length * seg(t, T.type0, T.type1));
+    $('q').textContent = QUERY.slice(0, n); $('caret').style.opacity = t < T.type0 || (t * 2 % 1) < .55 || n < QUERY.length ? 1 : 0;
+    RES.forEach((_, i) => {
+      rise('r' + i, t, A.s2 + .15 + i * .22);
+      const k = eo(seg(t, A.s3 + .2 + i * .28, A.s3 + .55 + i * .28));
+      $('rs' + i).style.transform = `scaleX(${k})`; $('r' + i).style.filter = `grayscale(${k})`; $('r' + i).style.opacity = $('r' + i)._o * (1 - .5 * k);
+      pop('rq' + i, t, A.s3 + .45 + i * .28);
+    });
+  },
+  prolific(t) {
+    ['st1', 'st2', 'st3'].forEach((id, i) => rise(id, t, A.p1 + 1.6 + i * .35));
+    $('st1').style.boxShadow = t > A.p3 + .25 ? '0 0 0 4px #3b6fe0' : '';
+    rise('pmin', t, A.p2 + .3); rise('pcalc', t, A.p3 + .45);
+    const k = eo(seg(t, A.p3 + .7, A.p3 + 1.5)); $('pval').textContent = money(4 * k);
+    pop('pc1', t, A.p4 + .2); pop('pc2', t, A.p4 + 1.6);
+  },
+  fiverr(t) {
+    ['g1', 'g2', 'g3', 'g4'].forEach((id, i) => rise(id, t, A.f1 + 1.4 + i * .25));
+    $('g1').style.boxShadow = t > A.f2 - .25 ? '0 0 0 4px #1fa67a' : '';
+    rise('rcpt', t, A.f2 - .1);
+    const k = eio(seg(t, A.f2 + .5, A.f2 + 1.6));
+    $('sp1').style.width = (100 - 20 * k) + '%'; $('sp2').style.width = (20 * k) + '%';
+    $('sp1').textContent = k > .6 ? 'You 80%' : 'Order $100'; $('sp2').textContent = k > .8 ? 'Fiverr 20%' : '';
+    rise('fk', t, A.f2 + .9); rise('fy', t, A.f3 + .5);
+    $('fval').textContent = money(lerp(100, 80, eo(seg(t, A.f3 + .7, A.f3 + 1.6))));
+  },
+  upwork(t) {
+    rise('job', t, A.u1 + 1.3);
+    $('ptxt').textContent = PITCH.slice(0, Math.round(PITCH.length * seg(t, A.u1 + 2.4, A.u1 + 2.4 + PITCH.length * .0225)));
+    rise('meter', t, A.u2 - .1); pop('ushown', t, A.u2 + 2.6);
+    // the knob sweeps the whole range, then settles on the example's 10%
+    const sweep = seg(t, A.u2 + .5, A.u2 + 2.4), settle = eio(seg(t, A.u3 - .1, A.u3 + .8));
+    const pct = lerp(15 * (.5 - .5 * Math.cos(sweep * Math.PI * 2)), 10, settle);
+    $('knob').style.left = $('kval').style.left = (pct / 15 * 100) + '%'; $('kval').textContent = Math.round(pct) + '%';
+    rise('uy', t, A.u3 + .6); $('uval').textContent = money(lerp(100, 90, eo(seg(t, A.u3 + .8, A.u3 + 1.7))));
+    rise('conn', t, A.u4 + .2);
+    for (let i = 0; i < 8; i++) { const spent = i >= 5 && t > A.u4 + 1.0 + (7 - i) * .3; $('cn' + i).style.opacity = spent ? .2 : 1; $('cn' + i).style.transform = spent ? 'scale(.7)' : ''; }
+  },
+  etsy(t) {
+    rise('list', t, A.e1 + 1.0);
+    rise('e1r', t, A.e2 + .5); rise('e2r', t, A.e2 + 2.2); rise('e3r', t, A.e2 + 4.0); rise('e4r', t, A.e3 + 2.2);
+    pop('em1', t, A.e4 + .2); pop('em2', t, A.e4 + .9);
+  },
+  scam(t) {
+    const gone = eio(seg(t, E.c2 - 1.3, E.c2 - .6));
+    pop('ad', t, A.c2 + .3, .45); $('ad').style.opacity = $('ad')._o * (1 - gone); $('ad').style.transform += ` rotate(${-2 + gone * 10}deg) translateY(${gone * 60}px)`;
+    const k = eo(seg(t, A.c2 + 2.2, A.c2 + 2.8)); $('ring').style.opacity = k * (1 - gone); $('ring').style.clipPath = `inset(0 ${100 - 100 * k}% 0 0)`;
+    pop('flag', t, A.c2 + 2.7); show('gone', gone);
+  },
+  ftc(t) {
+    const txt = 'Never pay to get a job.', n = Math.round(txt.length * seg(t, A.c3 + 2.3, A.c3 + 3.4));
+    $('rule').innerHTML = txt.slice(0, n) + `<span style="opacity:0">${txt.slice(n)}</span>`; $('rule')._o = n > 0 ? 1 : 0;
+    rise('rule2', t, A.c4 + .4);
+  },
+  outro(t) {
+    ['t1', 't2', 't3', 't4'].forEach((id, i) => rise(id, t, A.o1 + .4 + i * .25));
+    rise('todo', t, A.o2 + .1); const k = t > A.o2 + .55; $('tick').style.background = k ? '#2e9e6b' : '#fff'; $('tick').style.borderColor = k ? '#2e9e6b' : '#1c2530';
+    $('todo').firstElementChild.nextElementSibling._o = $('todo')._o;
+  },
+};
+
+window.render = (t) => {
+  // camera
+  let [cx, cy, z] = key(CAM, t);
+  cx = clamp(cx, 960 / z, 1920 - 960 / z); cy = clamp(cy, 540 / z, 1080 - 540 / z);
+  $('world').style.transform = `translate(${960 - cx * z}px,${540 - cy * z}px) scale(${z})`;
+  // scenes, tabs, address bar
+  let cur = SC[0][0];
+  for (const [id, a, b] of SC) { const on = t >= a && t < b; $('sc-' + id).style.visibility = on ? 'visible' : 'hidden'; if (on) cur = id; }
+  $('sc-' + cur).style.opacity = seg(t, SC.find(s => s[0] === cur)[1], SC.find(s => s[0] === cur)[1] + .18);
+  scenes[cur](t);
+  const active = cur === 'scam' ? 'etsy' : cur === 'outro' ? 'search' : cur;
+  for (const [id] of TABS) {
+    const e = $('tab-' + id), k = back(seg(t, TABOPEN[id], TABOPEN[id] + .3));
+    e.style.display = t >= TABOPEN[id] ? 'flex' : 'none'; e.style.transform = `scale(${.6 + .4 * k})`; e.className = 'tab' + (id === active && cur !== 'scam' && cur !== 'outro' ? ' on' : '');
+  }
+  $('url').textContent = URLS[cur];
+  // notes panel
+  [[A.p3 + 1.8], [A.f3 + 2.4], [A.u3 + 2.4], [A.e3 + 3.4]].forEach(([t0], i) => rise('n' + (i + 1), t, t0, .4, 18));
+  pop('stamp', t, A.c1 + 2.6, .3); $('stamp').style.transform += ' rotate(-4deg)';
+  $('notes').style.opacity = cur === 'search' ? seg(t, A.s3 + 2.2, A.s3 + 2.8) : 1;
+  // cursor
+  const [mx, my] = key(CUR, t); $('cur').style.transform = `translate(${mx}px,${my}px)`;
+  let rp = 0, rk = 0; for (const c of CLICKS) if (t >= c && t < c + .45) { rk = (t - c) / .45; rp = 1 - rk; }
+  const rip = $('rip'); rip.style.opacity = rp; rip.style.left = mx + 'px'; rip.style.top = my + 'px'; rip.style.transform = `scale(${.3 + rk})`;
+  // hook: big words land one by one, then the slice line; the card lifts away onto the desktop
+  const up = eio(seg(t, T.hookOut, T.hookOut + .6));
+  $('hook').style.transform = `translateY(${-1100 * up}px)`; $('hook').style.visibility = up >= 1 ? 'hidden' : 'visible';
+  [.45, .8, 1.15, 1.5, 1.85, 2.2].forEach((d, i) => pop('hw' + (i + 1), t, A.h1 - .5 + d, .3));
+  rise('h2t', t, A.h2 + .2, .5, 40); $('pie').style.transform = `rotate(${-40 * eo(seg(t, A.h2 + .5, A.h2 + 1.6))}deg)`;
+  // end card
+  const ec = eio(seg(t, T.end, T.end + .7)); $('endc').style.opacity = ec; $('endc').style.visibility = ec > 0 ? 'visible' : 'hidden';
+  $('endc').firstElementChild.style.transform = `scale(${.8 + .2 * back(seg(t, T.end + .2, T.end + .8))})`;
+  // subtitles
+  let s = ''; for (const L of LINES) { const a = S[L.id].t0, b = L._end; if (t >= a && t <= b) s = L.sub; }
+  $('sub').textContent = s; $('subw').style.visibility = s ? 'visible' : 'hidden';
+  window._t = t; window._cur = cur;
+};
+
+// reading boxes for readcheck (subtitles are timed by the .srt)
+window.TEXTS = (t) => {
+  const out = [], hookOn = t > A.h1 + 2 && t < T.hookOut;
+  if (hookOn) out.push({ id: 'hook', text: '4 WEBSITES THAT ACTUALLY PAY YOU', x0: 200, y0: 150, x1: 1720, y1: 700 });
+  if (t > T.end + .7) out.push({ id: 'end', text: 'The Money Lab', x0: 400, y0: 560, x1: 1520, y1: 760 });
+  if (t <= T.hookOut + .6 || t >= T.end) return out;
+  const sc = $('sc-' + window._cur);
+  for (const e of document.querySelectorAll('[data-read]')) {
+    const holder = e.closest('.scene'); if (holder && holder !== sc) continue;
+    let o = 1, p = e; while (p && p.id !== 'content') { if (p._o !== undefined) o = Math.min(o, p._o); p = p.parentElement; }
+    if (o < .95) continue;
+    const r = e.getBoundingClientRect();
+    out.push({ id: e.dataset.read, text: e.dataset.text || e.textContent.trim(), x0: r.left, y0: r.top, x1: r.right, y1: r.bottom });
+  }
+  return out;
+};
+for (const [id, txt] of [['pval', '$4.00'], ['fval', '$80.00'], ['uval', '$90.00'], ['rule', 'Never pay to get a job.']]) $(id).dataset.text = txt;
+
+const est = L => L.text.split(/\s+/).length / 2.75;
+Promise.all([
+  fetch('lines.json').then(r => r.json()),
+  fetch('schedule.json').then(r => r.ok ? r.json() : null).catch(() => null),
+  document.fonts.load('900 40px Inter'), document.fonts.load('600 20px Inter'), document.fonts.load('700 20px JBM'),
+  new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'avatar.png'; }),
+]).then(([lines, sched]) => {
+  LINES = lines;
+  if (!sched) { sched = {}; let t = 0; for (const L of lines) { const t0 = t + L.gap; sched[L.id] = { t0, t1: t0 + est(L) }; t = t0 + est(L); } }   // preview without the voice
+  S = sched;
+  lines.forEach((L, i) => { const end = Math.max(S[L.id].t1 + .5, S[L.id].t0 + 1.8); L._end = i + 1 < lines.length ? Math.min(end, S[lines[i + 1].id].t0 - .05) : end; });
+  // measure the layout once (all scenes laid out, camera at rest)
+  const sr = $('stage').getBoundingClientRect(), k = 1920 / sr.width;
+  for (const e of document.querySelectorAll('[id]')) { const r = e.getBoundingClientRect(); R[e.id] = { x: (r.left - sr.left) * k, y: (r.top - sr.top) * k, w: r.width * k, h: r.height * k, cx: (r.left - sr.left + r.width / 2) * k, cy: (r.top - sr.top + r.height / 2) * k }; }
+  plan();
+  const sc = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${sc})`;
+  window.READY = true;
+  const qs = new URLSearchParams(location.search), qt = qs.get('t'); window.render(qt !== null ? +qt : 0);
+  if (qs.has('ev')) document.body.innerHTML = '<pre>EVDUMP' + JSON.stringify({ dur: window.DUR, ev: window.EV }) + 'EVDUMP</pre>';   // debugging aid
+});
+</script></body></html>
