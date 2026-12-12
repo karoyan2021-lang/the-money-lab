@@ -38,6 +38,12 @@
     },
     "mode": "render_only"
   },
+  "2026-12-12-pay-in-four-xray:STILLS": {
+    "key": "stills review|2451002",
+    "state": "success",
+    "stills": 16,
+    "readcheck_ok": true
+  },
   "test-time-exposure:STILLS": {
     "key": "test|2929959",
     "state": "success",
