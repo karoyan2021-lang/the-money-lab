@@ -1,14 +1,18 @@
 {
-  "cloudflare": {
+  "v1_schock_kassenbon": {
     "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
     "errors": []
   },
-  "pixabay": {
-    "background": "pixabay https://pixabay.com/photos/finance-money-business-receipts-8206242/",
+  "v2_lupe_kleingedrucktes": {
+    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
     "errors": []
   },
-  "procedural": {
-    "background": "procedural",
+  "v3_ki_text_karte": {
+    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
+    "errors": []
+  },
+  "v4_ki_text_sparschwein": {
+    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
     "errors": []
   }
 }
