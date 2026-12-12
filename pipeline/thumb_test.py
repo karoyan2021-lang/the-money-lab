@@ -6,11 +6,12 @@ from .common import ROOT, CONFIG
 out = ROOT / "data" / "previews" / "thumb-test"
 shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
 CONFIG["thumbnail"]["variants"] = 1
+import os
+only = os.environ.get("THUMB_MODELS")
+if only:
+    CONFIG["thumbnail"]["models"] = only.split(",")
 versions = {
-  "v1_schock_kassenbon": {"text": "THE HIDDEN FEE", "scene": "A shocked young man in a hoodie holding a ridiculously long shopping receipt that unrolls down to the floor, one line circled in red marker, warm orange light against a deep blue background."},
-  "v2_lupe_kleingedrucktes": {"text": "THEY HID THIS", "scene": "Extreme close-up of a giant magnifying glass over the fine print of a credit card contract, under the glass a tiny glowing red dollar sign, black and electric yellow colour scheme."},
-  "v3_ki_text_karte": {"text": "HIDDEN FEE?", "ai_text": True, "scene": "A credit card being cut in half by big scissors with sparks flying, bright red background, yellow headline at the top."},
-  "v4_ki_text_sparschwein": {"text": "YOU PAY THIS", "ai_text": True, "scene": "A cracked piggy bank leaking gold coins into a dark drain, teal and gold colours, white headline with a red underline at the top."},
+  "v5_lucid_ki_text_karte": {"text": "HIDDEN FEE?", "ai_text": True, "scene": "A credit card being cut in half by big scissors with sparks flying, bright red background, yellow headline at the top."},
 }
 report = {}
 for name, c in versions.items():

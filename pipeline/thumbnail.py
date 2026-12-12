@@ -50,6 +50,8 @@ def _cf_post(model: str, prompt: str) -> requests.Response:
     if "flux-2" in model:  # FLUX.2 models take multipart form fields and a real 16:9 size
         form = {"prompt": (None, prompt), "width": (None, "1024"), "height": (None, "576")}
         return requests.post(url, headers=hdr, files=form, timeout=180)
+    if "leonardo" in model:  # Leonardo Lucid Origin / Phoenix: JSON with a real 16:9 size
+        return requests.post(url, headers=hdr, timeout=180, json={"prompt": prompt, "width": 1280, "height": 720})
     return requests.post(url, headers=hdr, timeout=120,  # FLUX.1 schnell: prompt + steps only (square output)
                          json={"prompt": prompt, "steps": min(int(CONFIG["thumbnail"].get("steps", 4)), 8)})
 
