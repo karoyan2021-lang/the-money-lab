@@ -39,7 +39,7 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:STILLS": {
-    "key": "stills review|2452108",
+    "key": "stills review|2452101",
     "state": "success",
     "stills": 16,
     "readcheck_ok": true
@@ -67,7 +67,7 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:READY": {
-    "key": "ready run3|2452108",
+    "key": "ready run4|2452101",
     "state": "failed",
     "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray/build.sh']' returned non-zero exit status 1."
   }
