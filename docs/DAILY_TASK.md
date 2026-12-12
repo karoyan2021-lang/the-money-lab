@@ -11,8 +11,8 @@ beginners 18–35: money, investing, honest ways to earn, business models, the e
    GitHub Actions (`.github/workflows/render-film.yml`), which installs everything.
 3. Read `config/settings.json`, `config/style-map.json`, the last 60 lines of `data/history.jsonl` and
    `data/films.json`. Publish date = the date (America/New_York) of the next 15:00 New York slot that is at
-   least 10 hours away and not already taken by another film folder (`films/<date>-*`) or a `main_post_id`
-   row in history. This run starts around 21:30 New York time, so it is usually tomorrow's New York date.
+   least 10 hours away and not already taken by another film (the `publish_date` in any `films/*/meta.json`) or a
+   `main_post_id` row in history. This run starts around 21:30 New York time, so it is usually tomorrow's New York date.
 4. If `data/history.jsonl` already has a row for that date with `main_post_id`, stop: nothing to do.
 
 ## 1. Research and topic (WebSearch)
