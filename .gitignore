@@ -7,3 +7,6 @@ video/public/brand/
 video/out/
 __pycache__/
 *.pyc
+films/*/out/
+films/*/voices/
+films/*/*.mp4

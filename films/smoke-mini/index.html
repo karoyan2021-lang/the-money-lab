@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#15181C}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas><script>
+const W = innerWidth, H = innerHeight, c = document.getElementById('c'); c.width = W; c.height = H;
+const g = c.getContext('2d'); const img = new Image(); img.src = 'avatar.png';
+window.DUR = 8;
+window.EV = [{t: 0.5, type: 'hit'}, {t: 4.0, type: 'hit'}];
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+window.render = (t) => {
+  g.fillStyle = '#15181C'; g.fillRect(0, 0, W, H);
+  const r = g.createRadialGradient(W*.6, H*.45, 10, W*.6, H*.45, H*.8);
+  r.addColorStop(0, 'rgba(16,185,129,0.35)'); r.addColorStop(1, 'rgba(16,185,129,0)'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+  const k = ease(t / 1.2), s = 1 + 0.03 * t / 8;
+  g.save(); g.translate(W/2, H/2); g.scale(s, s); g.translate(-W/2, -H/2);
+  if (img.complete) g.drawImage(img, 120, H - 760 * k, 700, 700);
+  g.fillStyle = '#F3F3EE'; g.font = '900 110px sans-serif'; g.globalAlpha = ease((t - .5) / .8);
+  g.fillText('THE MONEY LAB', 860, 470);
+  g.fillStyle = '#D4AF37'; g.font = '700 52px sans-serif'; g.globalAlpha = ease((t - 4) / .8);
+  g.fillText('Pipeline test: render, voice, mix', 860, 560); g.restore(); g.globalAlpha = 1;
+};
+window.TEXTS = (t) => [{id: 'title', text: 'THE MONEY LAB', x0: 860, y0: 370, x1: 1800, y1: 490}];
+img.onload = () => { window.READY = true; };
+</script></body></html>

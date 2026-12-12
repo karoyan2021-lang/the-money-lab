@@ -38,8 +38,17 @@ def save_state(s: dict) -> None:
 
 
 def sh(cmd: list[str] | str, cwd: Path | None = None, env: dict | None = None) -> None:
+    """Run a command, stream its output to the console and keep the last lines in the run log on failure."""
     log.info("$ %s", cmd if isinstance(cmd, str) else " ".join(map(str, cmd)))
-    subprocess.run(cmd, cwd=cwd, check=True, shell=isinstance(cmd, str), env={**os.environ, "LIB": str(LIB), **(env or {})})
+    p = subprocess.Popen(cmd, cwd=cwd, shell=isinstance(cmd, str), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         text=True, env={**os.environ, "LIB": str(LIB), **(env or {})})
+    tail: list[str] = []
+    for line in p.stdout:
+        print(line, end="")
+        tail = (tail + [line.rstrip()])[-60:]
+    if p.wait() != 0:
+        log.error("command failed, last output:\n%s", "\n".join(tail))
+        raise subprocess.CalledProcessError(p.returncode, cmd)
 
 
 def sheet(images: list[Path], out: Path) -> None:
@@ -48,13 +57,17 @@ def sheet(images: list[Path], out: Path) -> None:
 
 def do_smoke(film: Path) -> dict:
     slug = ((film / "SMOKE").read_text().split() or ["dataviz"])[0]
-    sh(["sh", str(ROOT / "tools/lemo-setup.sh"), "demo", slug])
-    sh(["sh", f"styles/{slug}/demo/build.sh"], cwd=LIB)
-    out = LIB / "styles" / slug / f"{slug}.mp4"
+    if (film / "build.sh").exists():          # our own test film in the film-folder format
+        sh(["sh", str(film / "build.sh")], cwd=film)
+        out = next(film.glob("*.mp4"))
+    else:                                       # a library demo
+        sh(["sh", str(ROOT / "tools/lemo-setup.sh"), "demo", slug])
+        sh(["sh", f"styles/{slug}/demo/build.sh"], cwd=LIB)
+        out = LIB / "styles" / slug / f"{slug}.mp4"
     report = qa.check_video(out, "any")
     prev = DATA / "previews" / film.name
     prev.mkdir(parents=True, exist_ok=True)
-    for t in (5, 15, 25):
+    for t in (1, 3, 6):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", str(out), "-frames:v", "1",
                         "-vf", "scale=640:-2", str(prev / f"frame_{t}s.jpg")], check=True)
     shutil.copy2(out, ROOT / "work" / f"{film.name}.mp4")
