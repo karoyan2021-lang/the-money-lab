@@ -1,0 +1,14 @@
+The Money Lab — "Pay in 4, Times Five" (2026-12-12)
+
+Host: the Money Professor (brand/avatar.png, the channel's own artwork, used unchanged; downscaled copy avatar.png)
+Picture: made entirely in code (Canvas 2D), Security X-ray style of the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar)
+Fonts: Inter (SemiBold, Bold) — Rasmus Andersson, SIL Open Font License 1.1 (fonts/Inter-LICENSE.txt)
+       Liberation Mono (Regular, Bold) — Red Hat / Liberation Fonts, SIL Open Font License 1.1 (fonts/Liberation-LICENSE.txt)
+Voice: Kokoro-82M (kokoro-onnx), voice am_michael — Apache License 2.0 (synthetic voice)
+Speech check: faster-whisper (MIT), OpenAI Whisper base.en model (MIT)
+Music: original score for this film, played with sampled instruments:
+  VSCO 2 Community Edition (Versilian Studios) — CC0 1.0: violins pizzicato / spiccato / tremolo / sustained, cellos pizzicato / sustained, timpani
+  VCSL — Versilian Community Sample Library (Versilian Studios) — CC0 1.0: vibraphone, marimba, glockenspiel, harp
+  (fallback, if samples are unavailable at render time: additive synthesis, no licence needed)
+Sound effects: synthesised procedurally (core/audio/sfx.py and mix.py), no third-party recordings
+Data: CFPB (consumerfinance.gov), NerdWallet / The Harris Poll, Federal Reserve Bank of New York — facts cited with sources in FACTS.md; the cart and budget are hypothetical
