@@ -1,5 +1,16 @@
 {
-  "cloudflare": "pixabay https://pixabay.com/photos/credit-card-master-card-visa-card-851502/",
-  "pixabay": "pixabay https://pixabay.com/photos/business-woman-attractive-corporate-1427801/",
-  "procedural": "procedural"
+  "cloudflare": {
+    "background": "pixabay https://pixabay.com/photos/wallet-money-cash-currency-purse-2456004/",
+    "errors": [
+      "cloudflare: 400 Client Error: Bad Request for url: https://api.cloudflare.com/client/v4/accounts/1eb051dc81b7cb686cd5152118541e44/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    ]
+  },
+  "pixabay": {
+    "background": "pixabay https://pixabay.com/photos/money-bills-calculator-to-save-256310/",
+    "errors": []
+  },
+  "procedural": {
+    "background": "procedural",
+    "errors": []
+  }
 }
