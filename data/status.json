@@ -1,7 +1,10 @@
 {
   "date": "2026-12-11",
-  "state": "failed",
-  "updated_utc": "2026-12-12T04:33:53+00:00",
-  "github_run": "https://github.com/karoyan2021-lang/the-money-lab/actions/runs/48931153768",
-  "error": "[Errno 2] No such file or directory: 'ffmpeg'"
+  "state": "success",
+  "updated_utc": "2026-12-12T04:46:24+00:00",
+  "github_run": "https://github.com/karoyan2021-lang/the-money-lab/actions/runs/48931467798",
+  "mode": "render_test",
+  "topic": "Why starting to invest at 25 can beat starting at 35",
+  "title": "She Invested for 10 Years and Stopped. She Still Won.",
+  "publish": {}
 }

@@ -1,0 +1,26 @@
+2026-12-12 04:35:13,131 INFO moneylab: The Money Lab pipeline — mode=render_test date=2026-12-11
+2026-12-12 04:35:13,131 INFO moneylab: Step topic: resumed from checkpoint
+2026-12-12 04:35:13,132 INFO moneylab: Step sources: start
+2026-12-12 04:35:13,272 INFO moneylab: Step script: resumed from checkpoint
+2026-12-12 04:35:13,272 INFO moneylab: Step voice: start
+2026-12-12 04:35:13,929 INFO phonemizer: initializing backend espeak-1.52.0
+2026-12-12 04:35:22,916 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+2026-12-12 04:35:33,714 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+2026-12-12 04:35:42,890 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+2026-12-12 04:35:48,354 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+2026-12-12 04:36:24,418 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+2026-12-12 04:36:30,955 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+2026-12-12 04:36:48,091 INFO moneylab: Voiced 17 main scenes, total 310.3s
+2026-12-12 04:36:56,678 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+2026-12-12 04:36:58,199 INFO moneylab: Voiced 4 short scenes, total 40.7s
+2026-12-12 04:37:02,426 INFO moneylab: Step render: start
+2026-12-12 04:37:02,446 INFO moneylab: Rendering Main -> main.mp4
+2026-12-12 04:44:55,552 INFO moneylab: Rendering Short -> short.mp4
+2026-12-12 04:46:01,124 INFO moneylab: Step thumbnail: start
+2026-12-12 04:46:01,318 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 6.52), ('thumb_2.jpg', 6.75), ('thumb_3.jpg', 6.48)] -> chose thumb_2.jpg
+2026-12-12 04:46:01,320 INFO moneylab: Step metadata: start
+2026-12-12 04:46:22,116 INFO moneylab: QA main: {'file': 'main.mp4', 'duration': 310.4, 'lufs': -14.9, 'black_s': 0, 'problems': []}
+2026-12-12 04:46:24,921 INFO moneylab: QA short: {'file': 'short.mp4', 'duration': 40.8, 'lufs': -14.8, 'black_s': 0, 'problems': []}
+2026-12-12 04:46:24,923 INFO moneylab: render_test: publishing skipped
+2026-12-12 04:46:24,924 INFO moneylab: Telegram not configured; message: ✅ The Money Lab 2026-12-11 (render_test): She Invested for 10 Years and Stopped. She Still Won.
+{}
