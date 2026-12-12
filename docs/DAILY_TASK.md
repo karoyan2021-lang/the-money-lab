@@ -40,8 +40,11 @@ Skill mode rules apply; the project folder is `films/<publish-date>-<slug>/` ins
   chalk white, warm gold; tagline "Earn · Invest · Grow". The channel is "The Money Lab".
 - No "LemoLab" sign-off. Copyright rules of DIRECTOR.md §12 apply.
 - `build.sh` must work on the runner: `LIB=${LIB:-$HOME/lemo-opuscar}` at the top, run all tools from `$LIB`
-  with the film's absolute path, end with `<name>.mp4` and `poster.jpg` in the film folder. Include
-  `asr_check.py` (voice check) and `readcheck.mjs`; stop with an error if they fail.
+  with the film's absolute path, end with `<name>.mp4` and `poster.jpg` in the film folder. For the voice
+  check call the repo's gate instead of `asr_check.py` directly:
+  `$LIB/.venv/bin/python "$HERE/../../tools/asr_gate.py" "$HERE/lines.json" "$HERE/voices"` (Whisper small.en; one
+  same-sounding word may differ, anything more fails). Also run `readcheck.mjs`; stop with an error if either fails.
+  Avoid words Whisper confuses when a clearer word works just as well (cart/card, buy/by, due/do).
 - `meta.json`: `publish_date`, `topic`, `category`, `style`, `titles` (3 options, ≤70 chars, curiosity without
   clickbait), `recommended_title_index`, `title_reason`, `description` (2 natural paragraphs, no links),
   `chapters` ([{t, title}] from the beat sheet), `tags`, `hashtags` (2–3), `sources` (URLs actually used),
