@@ -1,0 +1,5 @@
+2026-12-12 05:19:45,659 INFO moneylab: === test-fee-scan READY
+2026-12-12 05:19:45,659 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/test-fee-scan/build.sh
+2026-12-12 05:20:54,611 INFO moneylab: QA any: {'file': 'the-hidden-1-percent.mp4', 'duration': 31.8, 'lufs': -14.1, 'black_s': 0, 'problems': []}
+2026-12-12 05:20:54,739 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 6.74)] -> chose thumb_1.jpg
+2026-12-12 05:20:54,744 INFO moneylab: Telegram not configured; message: ✅ The Money Lab – READY test-fee-scan: {"qa": {"file": "the-hidden-1-percent.mp4", "duration": 31.8, "lufs": -14.1, "black_s": 0, "problems": []}, "title": "The Hidden 1% That Eats $38,501", "publish"

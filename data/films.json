@@ -23,8 +23,19 @@
     "readcheck_ok": true
   },
   "test-fee-scan:READY": {
-    "key": "test run2|2931356",
-    "state": "quality_stop",
-    "reason": "QA failed: the-hidden-1-percent.mp4: 3.8s of black frames"
+    "key": "test run3|2931356",
+    "state": "success",
+    "qa": {
+      "file": "the-hidden-1-percent.mp4",
+      "duration": 31.8,
+      "lufs": -14.1,
+      "black_s": 0,
+      "problems": []
+    },
+    "title": "The Hidden 1% That Eats $38,501",
+    "publish": {
+      "skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"
+    },
+    "mode": "render_only"
   }
 }
