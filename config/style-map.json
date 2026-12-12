@@ -1,0 +1,48 @@
+{
+  "_rules": [
+    "Every topic category has its own pool of Lemo-Opuscar styles; the daily task picks the best fit for the specific story.",
+    "Never use the same style two days in a row; prefer the pool style used least recently (see data/history.jsonl 'style').",
+    "Styles marked image-generation (comic-history, manga-panels, text-flash-cuts) are excluded: no image generator in the cloud.",
+    "Edit & Documentary styles need real, openly licensed archive material (public-domain photos, film, documents); use them only when such material exists for the story, and list it in CREDITS.",
+    "Every film is 16:9, 1920x1080, 3-5 minutes, English narration with burned-in subtitles. No Shorts.",
+    "The channel avatar (brand/avatar.png, transparent cut-out) appears in every film in a way native to the style: printed as a halftone exhibit photo in a dossier, pinned as a photo note on a chart, framed as a portrait plate in an engraving, etc. Never redraw or restyle its identity."
+  ],
+  "categories": {
+    "money-mistakes-and-scams": {
+      "examples": ["a common money trap told as a case", "how a scam works", "a costly fee or habit"],
+      "styles": ["halftone-dossier", "security-xray", "thermal-camera", "silent-film"]
+    },
+    "investing-and-compounding": {
+      "examples": ["compound interest", "index funds", "dollar-cost averaging", "risk and return"],
+      "styles": ["dataviz", "bauhaus-shapes", "data-physical", "oscilloscope-math", "money-lab"]
+    },
+    "economy-explained": {
+      "examples": ["inflation", "interest rates and the Fed", "recessions", "jobs data"],
+      "styles": ["dataviz", "news-package", "caption-news", "map-explainer", "dark-documentary"]
+    },
+    "how-businesses-make-money": {
+      "examples": ["margins", "subscription models", "how a product is priced", "supply chains"],
+      "styles": ["iso-infographic", "assembly-line-diagram", "teardown", "isometric-picture-book", "briefing-board"]
+    },
+    "money-history": {
+      "examples": ["famous crashes", "origins of money and banking", "historic financial decisions"],
+      "styles": ["vintage-collage", "archive-lighttable", "newsreel", "engraving", "kino-montage", "visual-investigation"]
+    },
+    "earning-honestly": {
+      "examples": ["side hustles tested", "freelancing", "skills that pay", "negotiating a raise"],
+      "styles": ["stick-explainer", "ipad-sketch", "midcentury-toon", "desktop-flythrough", "marker-paper"]
+    },
+    "budgeting-and-debt": {
+      "examples": ["budget methods", "credit scores", "debt payoff strategies", "emergency funds"],
+      "styles": ["spreadsheet", "sketchnote", "whiteboard", "instruction-manual"]
+    },
+    "lab-experiments": {
+      "examples": ["The Money Lab signature series: one money idea tested with numbers"],
+      "styles": ["money-lab", "dataviz", "spreadsheet"]
+    }
+  },
+  "own_style": {
+    "slug": "money-lab",
+    "status": "to be created with Lemo-Opuscar MY-STYLES.md (anthracite, emerald, restrained gold; lab-bench data experiments); until it exists, fall back to the next style in the pool"
+  }
+}
