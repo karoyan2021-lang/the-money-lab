@@ -28,12 +28,12 @@ const money = v => '$' + Math.round(v).toLocaleString('en-US');
 // ---------- timeline ----------
 window.DUR = 38.0;
 const T = { lamp0: .5, reveal: 3.0, revealEnd: 4.2, firstLamps: 11.6, superA: 15.2, superB: 17.4,
-            fig1: 19.6, fig2: 22.2, registerA: 27.0, registerB: 31.0, title: 33.0, end: 37.4 };
+            fig1: 19.0, fig2: 20.8, registerA: 27.0, registerB: 31.0, title: 33.0, end: 37.4 };
 const PLAN = { l1: .8, l2: 6.4, l3: 11.4, l4: 17.2, l5: 24.2, l6: 29.6 };
 const LINES = {
-  l1: "This is you at 25. Rent's due, and your bank account is basically a rounding error.",
+  l1: "This is you at 25. Rent is due, and your bank account is basically a rounding error.",
   l2: "But you've got forty years, and at 65 you'd pay a fortune to get those back.",
-  l3: "Say you stash $200 a month. Every light in there is one of those months.",
+  l3: "Let's say you save $200 a month. Every light in there is one of those months.",
   l4: "Fast forward forty years. At a made-up 7% a year, you'd have about $525,000.",
   l5: "You only put in $96,000. The years paid you the rest.",
   l6: "So start with whatever you've got. This is The Money Lab.",
@@ -220,7 +220,7 @@ window.render = (t) => {
     developed(g, money(PAY * MONTHS) + ' put in', fx, H * .26, t, T.fig1, roman(64), 'rgba(60,58,55,.95)');
     developed(g, 'about ' + money(BAL), fx, H * .38, t, T.fig2, roman(92, 400), 'rgba(40,38,35,1)');
     developed(g, 'after 40 years', fx, H * .44, t, T.fig2 + .4, serif(34), 'rgba(60,58,55,.9)');
-    developed(g, 'hypothetical · $200 a month · 7% a year · not a forecast', fx, H * .5, t, T.fig2 + .9, roman(22, 400), 'rgba(80,78,74,.9)');
+    developed(g, 'hypothetical · $200 a month · 7% a year · not a forecast', fx, H * .5, t, T.fig2 + .5, roman(22, 400), 'rgba(80,78,74,.9)');
     g.restore();
   }
   // title, developed like a print, with the host's badge
@@ -256,7 +256,7 @@ window.TEXTS = (t) => {
   const out = [];
   if (t > T.fig1 + 1 && t < T.registerA) out.push({ id: 'in', text: money(PAY * MONTHS) + ' put in', x0: W * .07, y0: H * .2, x1: W * .4, y1: H * .28 });
   if (t > T.fig2 + 1 && t < T.registerA) out.push({ id: 'out', text: 'about ' + money(BAL) + ' after 40 years', x0: W * .07, y0: H * .3, x1: W * .45, y1: H * .46 });
-  if (t > T.fig2 + 1.9 && t < T.registerA) out.push({ id: 'note', text: 'hypothetical · $200 a month · 7% a year · not a forecast', x0: W * .07, y0: H * .48, x1: W * .5, y1: H * .51 });
+  if (t > T.fig2 + 1.5 && t < T.registerA) out.push({ id: 'note', text: 'hypothetical · $200 a month · 7% a year · not a forecast', x0: W * .07, y0: H * .48, x1: W * .5, y1: H * .51 });
   if (t > T.title + 1.4 && t < T.end) out.push({ id: 'title', text: 'The Money Lab', x0: W * .4, y0: H * .43, x1: W * .8, y1: H * .53 });
   return out;
 };

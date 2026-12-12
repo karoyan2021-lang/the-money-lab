@@ -1,19 +1,49 @@
 [
- {"id": "l1", "t": 0.8,  "voice": "af_heart", "speed": 1.0,
-  "text": "This is you at twenty-five. Rent's due, and your bank account is basically a rounding error.",
-  "asr": "This is you at 25. Rent's due, and your bank account is basically a rounding error."},
- {"id": "l2", "t": 6.4,  "voice": "af_heart", "speed": 1.0,
+ {
+  "id": "l1",
+  "t": 0.8,
+  "voice": "af_heart",
+  "speed": 1.0,
+  "text": "This is you at twenty-five. Rent is due, and your bank account is basically a rounding error.",
+  "asr": "This is you at 25. Rent is due, and your bank account is basically a rounding error."
+ },
+ {
+  "id": "l2",
+  "t": 6.4,
+  "voice": "af_heart",
+  "speed": 1.0,
   "text": "But you've got forty years, and at sixty-five you'd pay a fortune to get those back.",
-  "asr": "But you've got 40 years, and at 65 you'd pay a fortune to get those back."},
- {"id": "l3", "t": 11.4, "voice": "af_heart", "speed": 1.0,
-  "text": "Say you stash two hundred bucks a month. Every light in there is one of those months.",
-  "asr": "Say you stash 200 bucks a month. Every light in there is one of those months."},
- {"id": "l4", "t": 17.2, "voice": "af_heart", "speed": 1.0,
+  "asr": "But you've got 40 years, and at 65 you'd pay a fortune to get those back."
+ },
+ {
+  "id": "l3",
+  "t": 11.4,
+  "voice": "af_heart",
+  "speed": 1.0,
+  "text": "Let's say you save two hundred bucks a month. Every light in there is one of those months.",
+  "asr": "Let's say you save 200 bucks a month. Every light in there is one of those months."
+ },
+ {
+  "id": "l4",
+  "t": 17.2,
+  "voice": "af_heart",
+  "speed": 1.0,
   "text": "Fast forward forty years. At a made-up seven percent a year, you'd have about five hundred twenty-five thousand dollars.",
-  "asr": "Fast forward 40 years. At a made-up 7% a year, you'd have about $525,000."},
- {"id": "l5", "t": 24.2, "voice": "af_heart", "speed": 1.0,
+  "asr": "Fast forward 40 years. At a made-up 7% a year, you'd have about $525,000."
+ },
+ {
+  "id": "l5",
+  "t": 24.2,
+  "voice": "af_heart",
+  "speed": 1.0,
   "text": "You only put in ninety-six thousand. The years paid you the rest.",
-  "asr": "You only put in 96,000. The years paid you the rest."},
- {"id": "l6", "t": 29.6, "voice": "af_heart", "speed": 1.0,
-  "text": "So start with whatever you've got. This is The Money Lab."}
+  "asr": "You only put in 96,000. The years paid you the rest."
+ },
+ {
+  "id": "l6",
+  "t": 29.6,
+  "voice": "af_heart",
+  "speed": 1.0,
+  "text": "So start with whatever you've got. This is The Money Lab."
+ }
 ]
