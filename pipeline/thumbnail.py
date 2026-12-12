@@ -26,6 +26,12 @@ BG_PROMPT = ("Warm, premium finance-education backdrop for a YouTube thumbnail i
              "Photorealistic 3D render, 16:9.")
 
 
+CLICK_PROMPT = ("Eye-catching high-CTR YouTube thumbnail image, 16:9. {scene} "
+                "One clear focal subject, big and close, strong emotion, bold saturated complementary colours, "
+                "dramatic cinematic lighting, sharp detail, clean background, high contrast. {text_rule}")
+NO_TEXT = "Leave the upper right third calm and empty for a headline. No text, no letters, no logos, no watermark."
+
+
 def _font(size: int) -> ImageFont.FreeTypeFont:
     for name in ("Montserrat-ExtraBold.ttf", "Montserrat-Black.ttf"):
         p = FONT_DIR / name
@@ -175,21 +181,96 @@ def _place_avatar(img: Image.Image, av: Image.Image) -> None:
         img.paste(av, (x, y), mask)
 
 
-def _draw_text(img: Image.Image, text: str) -> None:
+def _f(name: str, size: int) -> ImageFont.FreeTypeFont:
+    p = FONT_DIR / name
+    return ImageFont.truetype(str(p), size) if p.exists() else _font(size)
+
+
+def _shadow_text(img: Image.Image, xy, text, font, fill, shadow=(0, 0, 0), blur=10, offset=(0, 6), outline=0):
+    """Text with a soft drop shadow (and optional thin outline) instead of a heavy cartoon stroke."""
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text((xy[0] + offset[0], xy[1] + offset[1]), text, font=font, fill=shadow + (220,),
+                               stroke_width=outline + 4, stroke_fill=shadow + (220,))
+    layer = layer.filter(ImageFilter.GaussianBlur(blur))
+    img.paste(layer, (0, 0), layer)
+    d = ImageDraw.Draw(img)
+    if isinstance(fill, Image.Image):  # gradient fill through a text mask
+        mask = Image.new("L", img.size, 0)
+        ImageDraw.Draw(mask).text(xy, text, font=font, fill=255, stroke_width=outline, stroke_fill=255)
+        if outline:
+            d.text(xy, text, font=font, fill=(15, 22, 17), stroke_width=outline, stroke_fill=(15, 22, 17))
+            mask = Image.new("L", img.size, 0); ImageDraw.Draw(mask).text(xy, text, font=font, fill=255)
+        img.paste(fill.resize(img.size), (0, 0), mask)
+    else:
+        d.text(xy, text, font=font, fill=fill, stroke_width=outline, stroke_fill=(15, 22, 17))
+
+
+def _gold_gradient() -> Image.Image:
+    g = Image.linear_gradient("L").resize((W, H))
+    top, bot = (255, 226, 130), (196, 140, 30)
+    return Image.merge("RGB", [g.point(lambda v, a=a, b=b: int(a + (b - a) * v / 255)) for a, b in zip(top, bot)])
+
+
+def _lines(text: str) -> list[str]:
+    words = text.upper().split()[:4]
+    if len(words) <= 1:
+        return words
+    cut = len(words) - 1 if len(words) <= 3 else 2  # last word(s) = punchline in gold
+    return [" ".join(words[:cut]), " ".join(words[cut:])]
+
+
+def _fit(name: str, lines: list[str], max_w: int, start: int) -> ImageFont.FreeTypeFont:
+    size = start
+    while size > 40:
+        f = _f(name, size)
+        if max(f.getbbox(l)[2] for l in lines) <= max_w:
+            return f
+        size -= 6
+    return _f(name, size)
+
+
+def _draw_text(img: Image.Image, text: str, style: str | None = None) -> None:
     if not text:
         return
-    words = text.upper().split()[:4]
-    lines = [" ".join(words[:2]), " ".join(words[2:])] if len(words) > 2 else [" ".join(words)]
-    d = ImageDraw.Draw(img)
-    size = 118 if len(max(lines, key=len)) <= 9 else 96
-    font = _font(size)
-    x_right, y = W - 50, 60
-    for i, line in enumerate(l for l in lines if l):
-        bbox = d.textbbox((0, 0), line, font=font, stroke_width=8)
-        x = x_right - (bbox[2] - bbox[0])
-        d.text((x, y), line, font=font, fill=GOLD if i == len(lines) - 1 else WHITE,
-               stroke_width=8, stroke_fill=(10, 12, 14))
-        y += (bbox[3] - bbox[1]) + 14
+    style = style or CONFIG["thumbnail"].get("text_style", "lab")
+    lines = _lines(text)
+    x_right, max_w, y = W - 50, 650, 50
+    if style == "lab":  # condensed poster type: white line + big gold-gradient punchline, soft shadow
+        for i, line in enumerate(lines):
+            last = i == len(lines) - 1
+            f = _fit("Anton-Regular.ttf", [line], max_w, 190 if last else 120)
+            bb = f.getbbox(line)
+            x = x_right - bb[2]
+            _shadow_text(img, (x, y - bb[1]), line, f, _gold_gradient() if last else WHITE, outline=3 if last else 2)
+            y += bb[3] - bb[1] + 22
+    elif style == "chalk":  # handwritten chalk on the board + gold chalk underline
+        for i, line in enumerate(lines):
+            last = i == len(lines) - 1
+            f = _fit("PermanentMarker-Regular.ttf", [line], max_w, 130 if last else 96)
+            bb = f.getbbox(line)
+            x = x_right - bb[2]
+            _shadow_text(img, (x, y - bb[1]), line, f, GOLD if last else WHITE, blur=6, offset=(0, 4))
+            y += bb[3] - bb[1] + 26
+        d = ImageDraw.Draw(img)
+        d.line([(x_right - bb[2] + 10, y - 4), (x_right, y - 14)], fill=GOLD, width=9)
+    else:  # "label": clean heavy sans, punchline knocked out of a gold bar
+        for i, line in enumerate(lines):
+            last = i == len(lines) - 1
+            f = _fit("ArchivoBlack-Regular.ttf", [line], max_w - 40, 120 if last else 86)
+            bb = f.getbbox(line)
+            w, h = bb[2] - bb[0], bb[3] - bb[1]
+            x = x_right - w - (24 if last else 0)
+            if last:
+                bar = Image.new("RGBA", (w + 48, h + 40), GOLD + (255,))
+                sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+                ImageDraw.Draw(sh).rectangle([x - 24, y + 8, x + w + 24, y + h + 48], fill=(0, 0, 0, 170))
+                sh = sh.filter(ImageFilter.GaussianBlur(12)); img.paste(sh, (0, 0), sh)
+                img.paste(bar, (x - 24, y), bar)
+                ImageDraw.Draw(img).text((x - bb[0], y + 20 - bb[1]), line, font=f, fill=(18, 30, 22))
+                y += h + 60
+            else:
+                _shadow_text(img, (x - bb[0], y - bb[1]), line, f, WHITE)
+                y += h + 26
 
 
 def _score(img: Image.Image, concept: dict, has_avatar: bool) -> float:
@@ -205,15 +286,21 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
     force = os.environ.get("THUMB_FORCE", "")  # test only: "pixabay" or "procedural" skips the earlier stages
     use_cf = bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")) and not force
     use_px = bool(os.environ.get("PIXABAY_API_KEY")) and force in ("", "pixabay")
-    av = _avatar()
+    av = _avatar() if CONFIG["thumbnail"].get("use_avatar", True) else None
     variants, errors = [], []
     for i, c in enumerate(concepts[: CONFIG["thumbnail"]["variants"]]):
         seed = random.randint(1, 10_000_000)
         bg, source = None, "procedural"
         if use_cf:
             try:
-                bg = _cloudflare_image(BG_PROMPT.format(metaphor=c.get("metaphor", "a glowing coin under a magnifying glass"),
-                                                        elements=", ".join(c.get("elements", [])[:2]) or "a coin"), seed)
+                if c.get("scene"):  # full AI thumbnail scene (clickable, any colours)
+                    rule = (f'The only text in the image is the headline "{c["text"]}" in huge bold clean letters, spelled exactly.'
+                            if c.get("ai_text") else NO_TEXT)
+                    prompt = CLICK_PROMPT.format(scene=c["scene"], text_rule=rule)
+                else:
+                    prompt = BG_PROMPT.format(metaphor=c.get("metaphor", "a glowing coin under a magnifying glass"),
+                                              elements=", ".join(c.get("elements", [])[:2]) or "a coin")
+                bg = _cloudflare_image(prompt, seed)
                 source = "cloudflare " + bg.info.get("model", "")
             except Exception as exc:
                 log.warning("Cloudflare background failed (%s); trying plan B (Pixabay)", exc)
@@ -230,7 +317,8 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
         img = (bg.resize((W, H), Image.LANCZOS) if bg else _procedural_bg(seed)).convert("RGB")
         if av is not None:
             _place_avatar(img, av)
-        _draw_text(img, c.get("text", ""))
+        if not (c.get("ai_text") and source.startswith("cloudflare")):
+            _draw_text(img, c.get("text", ""))
         path = out_dir / f"thumb_{i + 1}.jpg"
         img.save(path, "JPEG", quality=90)
         variants.append({"file": path.name, "concept": c, "score": _score(img, c, av is not None),
