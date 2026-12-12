@@ -47,7 +47,7 @@ def sheet(images: list[Path], out: Path) -> None:
 
 
 def do_smoke(film: Path) -> dict:
-    slug = (film / "SMOKE").read_text().strip() or "dataviz"
+    slug = ((film / "SMOKE").read_text().split() or ["dataviz"])[0]
     sh(["sh", str(ROOT / "tools/lemo-setup.sh"), "demo", slug])
     sh(["sh", f"styles/{slug}/demo/build.sh"], cwd=LIB)
     out = LIB / "styles" / slug / f"{slug}.mp4"
