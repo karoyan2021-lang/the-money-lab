@@ -1,113 +1,113 @@
 {
- "publish_date": "2026-12-12",
- "topic": "Holiday buy now, pay later: how several 'pay in 4' plans stack into one January problem",
- "category": "money-mistakes-and-scams",
- "style": "security-xray",
- "titles": [
-  "Pay in 4, Times Five: The January Bill Nobody Sees",
-  "I X-Rayed a Holiday Cart Bought With Buy Now, Pay Later",
-  "Why Five Small 'Pay in 4' Plans Can Break Your January"
- ],
- "recommended_title_index": 1,
- "title_reason": "Names the film's actual device (an X-ray of a real-looking cart) and the timely search term 'buy now, pay later', creating curiosity about what the scan shows without promising a shock or a number the film can't back.",
- "description": "You find the perfect gift, tap \"pay in 4\", and checkout asks for a quarter of the price. In this episode the Money Professor runs a hypothetical holiday cart through his X-ray console: five gifts bought on five different days, each split into four payments. Once the gifts are stripped out of the picture, twenty payments land on a calendar, and nine of them fall in January, right after the holidays.\n\nThe film uses the Consumer Financial Protection Bureau's description of how these plans work, a September 2026 NerdWallet survey by The Harris Poll on holiday BNPL use, CFPB research on borrowers with several loans open at once, and the New York Fed's latest numbers on credit card balances. The cart and the January budget are hypothetical examples computed for the film, not anyone's real finances. This is education, not financial advice, so check the terms of any loan before you agree to it.",
- "chapters": [
-  {
-   "t": 0,
-   "title": "Four coins inside a gift"
-  },
-  {
-   "t": 29,
-   "title": "How pay in 4 works"
-  },
-  {
-   "t": 48,
-   "title": "How many shoppers use it"
-  },
-  {
-   "t": 72,
-   "title": "Scanning one holiday cart"
-  },
-  {
-   "t": 104,
-   "title": "Only the payments remain"
-  },
-  {
-   "t": 127,
-   "title": "Does January fit?"
-  },
-  {
-   "t": 149,
-   "title": "Three questions before you pay later"
-  },
-  {
-   "t": 171,
-   "title": "The rescan"
-  }
- ],
- "tags": [
-  "buy now pay later",
-  "BNPL",
-  "pay in 4",
-  "holiday shopping",
-  "holiday debt",
-  "budgeting",
-  "personal finance for beginners",
-  "credit card debt",
-  "money mistakes",
-  "The Money Lab",
-  "Money Professor",
-  "installment plans"
- ],
- "hashtags": [
-  "#BuyNowPayLater",
-  "#PersonalFinance",
-  "#MoneyTips"
- ],
- "sources": [
-  "https://www.consumerfinance.gov/ask-cfpb/what-is-buy-now-pay-later-en-2119/",
-  "https://www.nerdwallet.com/article/studies/holiday-spending-report",
-  "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-reveals-heavy-buy-now-pay-later-use-among-borrowers-with-high-credit-balances-and-multiple-pay-in-four-loans",
-  "https://www.newyorkfed.org/newsevents/news/research/2026/20261110"
- ],
- "playlist": "money-basics",
- "thumbnail_concepts": [
-  {
-   "emotion": "uneasy surprise",
-   "metaphor": "an X-ray of a wrapped gift reveals four hidden coins",
-   "elements": "orange-green X-ray gift box on a dark navy screen, four glowing blue coins, amber operator box",
-   "text": "4 HIDDEN PAYMENTS"
-  },
-  {
-   "emotion": "tension",
-   "metaphor": "a January calendar overflowing with coins",
-   "elements": "calendar strip, nine blue coins crowded into January, red REFUSED stamp",
-   "text": "JANUARY DOESN'T FIT"
-  },
-  {
-   "emotion": "relief and clarity",
-   "metaphor": "the same cart rescanned and cleared",
-   "elements": "dashed outlines where two gifts were removed, green CLEARED stamp, chalkboard-green and gold accents",
-   "text": "SEE EVERY PAYMENT"
-  }
- ],
- "review_times": [
-  1.5,
-  6,
-  11,
-  16,
-  34,
-  50,
-  56,
-  80,
-  92,
-  106,
-  113,
-  121,
-  133,
-  141,
-  160,
-  178
- ],
- "duration_estimate": 201
+  "publish_date": "2026-12-13",
+  "topic": "Holiday buy now, pay later: how several 'pay in 4' plans stack into one January problem",
+  "category": "money-mistakes-and-scams",
+  "style": "security-xray",
+  "titles": [
+    "Pay in 4, Times Five: The January Bill Nobody Sees",
+    "I X-Rayed a Holiday Cart Bought With Buy Now, Pay Later",
+    "Why Five Small 'Pay in 4' Plans Can Break Your January"
+  ],
+  "recommended_title_index": 1,
+  "title_reason": "Names the film's actual device (an X-ray of a real-looking cart) and the timely search term 'buy now, pay later', creating curiosity about what the scan shows without promising a shock or a number the film can't back.",
+  "description": "You find the perfect gift, tap \"pay in 4\", and checkout asks for a quarter of the price. In this episode the Money Professor runs a hypothetical holiday cart through his X-ray console: five gifts bought on five different days, each split into four payments. Once the gifts are stripped out of the picture, twenty payments land on a calendar, and nine of them fall in January, right after the holidays.\n\nThe film uses the Consumer Financial Protection Bureau's description of how these plans work, a September 2026 NerdWallet survey by The Harris Poll on holiday BNPL use, CFPB research on borrowers with several loans open at once, and the New York Fed's latest numbers on credit card balances. The cart and the January budget are hypothetical examples computed for the film, not anyone's real finances. This is education, not financial advice, so check the terms of any loan before you agree to it.",
+  "chapters": [
+    {
+      "t": 0,
+      "title": "Four coins inside a gift"
+    },
+    {
+      "t": 29,
+      "title": "How pay in 4 works"
+    },
+    {
+      "t": 48,
+      "title": "How many shoppers use it"
+    },
+    {
+      "t": 72,
+      "title": "Scanning one holiday cart"
+    },
+    {
+      "t": 104,
+      "title": "Only the payments remain"
+    },
+    {
+      "t": 127,
+      "title": "Does January fit?"
+    },
+    {
+      "t": 149,
+      "title": "Three questions before you pay later"
+    },
+    {
+      "t": 171,
+      "title": "The rescan"
+    }
+  ],
+  "tags": [
+    "buy now pay later",
+    "BNPL",
+    "pay in 4",
+    "holiday shopping",
+    "holiday debt",
+    "budgeting",
+    "personal finance for beginners",
+    "credit card debt",
+    "money mistakes",
+    "The Money Lab",
+    "Money Professor",
+    "installment plans"
+  ],
+  "hashtags": [
+    "#BuyNowPayLater",
+    "#PersonalFinance",
+    "#MoneyTips"
+  ],
+  "sources": [
+    "https://www.consumerfinance.gov/ask-cfpb/what-is-buy-now-pay-later-en-2119/",
+    "https://www.nerdwallet.com/article/studies/holiday-spending-report",
+    "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-reveals-heavy-buy-now-pay-later-use-among-borrowers-with-high-credit-balances-and-multiple-pay-in-four-loans",
+    "https://www.newyorkfed.org/newsevents/news/research/2026/20261110"
+  ],
+  "playlist": "money-basics",
+  "thumbnail_concepts": [
+    {
+      "scene": "A young woman in a cozy holiday sweater staring in shock at her phone, a stack of wrapped gifts behind her, each gift tagged with a small red price label, warm orange Christmas lights against a deep blue room. Upper right of the image calm and dark.",
+      "text": "PAY IN 4 TRAP",
+      "ai_text": false,
+      "photo_query": "shopping bags"
+    },
+    {
+      "scene": "An X-ray scan of a wrapped gift box glowing orange and green on a dark navy screen, inside the box four glowing red coins. Huge bold white headline across the top.",
+      "text": "PAY IN 4?",
+      "ai_text": true,
+      "photo_query": "gift box"
+    },
+    {
+      "scene": "A January wall calendar overflowing with gold coins spilling onto the floor, one coin stamped with a red warning sign, hard light, black and bright yellow colours. Upper right of the image calm.",
+      "text": "JANUARY HITS",
+      "ai_text": false,
+      "photo_query": "calendar money"
+    }
+  ],
+  "review_times": [
+    1.5,
+    6,
+    11,
+    16,
+    34,
+    50,
+    56,
+    80,
+    92,
+    106,
+    113,
+    121,
+    133,
+    141,
+    160,
+    178
+  ],
+  "duration_estimate": 201
 }
