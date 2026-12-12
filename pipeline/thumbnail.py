@@ -43,15 +43,18 @@ def _cloudflare_image(prompt: str, seed: int) -> Image.Image:
     cfg = CONFIG["thumbnail"]
     r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{cfg['model']}",
                       headers={"Authorization": f"Bearer {tok}"}, timeout=120,
-                      json={"prompt": prompt, "steps": cfg["steps"], "seed": seed, "width": 1024, "height": 576})
+                      json={"prompt": prompt, "steps": min(int(cfg["steps"]), 8), "seed": seed})
     if r.status_code == 429 or r.status_code >= 500:
         raise TransientError(f"Cloudflare HTTP {r.status_code}")
-    r.raise_for_status()
+    if not r.ok:
+        raise RuntimeError(f"Cloudflare HTTP {r.status_code}: {r.text[:300]}")
     data = r.json()
     b64 = data.get("result", {}).get("image")
     if not b64:
         raise RuntimeError(f"Cloudflare returned no image: {str(data)[:200]}")
-    return Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+    img = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+    th = int(img.width * 9 / 16)  # model returns a square: crop the middle 16:9 band
+    return img.crop((0, (img.height - th) // 2, img.width, (img.height + th) // 2))
 
 
 @retry(times=2, base_delay=5)
