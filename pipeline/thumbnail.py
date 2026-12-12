@@ -1,5 +1,6 @@
-"""Thumbnails: background from Cloudflare Workers AI (FLUX, free daily neurons) + the real channel avatar
-composited on top (keeps its identity 1:1) + an optional 2-4 word text layer. Three variants, scored."""
+"""Thumbnails: background from Cloudflare Workers AI (FLUX, free daily neurons); plan B a free Pixabay photo
+(toned to the chalkboard look); plan C a procedural chalkboard. The real channel avatar is composited on top
+(keeps its identity 1:1) + an optional 2-4 word text layer. Three variants, scored."""
 from __future__ import annotations
 
 import base64
@@ -51,6 +52,36 @@ def _cloudflare_image(prompt: str, seed: int) -> Image.Image:
     if not b64:
         raise RuntimeError(f"Cloudflare returned no image: {str(data)[:200]}")
     return Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
+
+
+@retry(times=2, base_delay=5)
+def _pixabay_image(query: str, seed: int) -> Image.Image:
+    """Plan B: free Pixabay photo (Pixabay Content License, no attribution needed), downloaded, not hotlinked."""
+    r = requests.get("https://pixabay.com/api/", timeout=30, params={
+        "key": os.environ["PIXABAY_API_KEY"], "q": query[:100], "image_type": "photo", "orientation": "horizontal",
+        "safesearch": "true", "min_width": 1280, "per_page": 20, "order": "popular"})
+    if r.status_code == 429 or r.status_code >= 500:
+        raise TransientError(f"Pixabay HTTP {r.status_code}")
+    r.raise_for_status()
+    hits = r.json().get("hits", [])
+    if not hits:
+        raise RuntimeError(f"Pixabay: no photos for {query!r}")
+    hit = random.Random(seed).choice(hits[:10])
+    img = Image.open(io.BytesIO(requests.get(hit["largeImageURL"], timeout=60).content)).convert("RGB")
+    # crop to 16:9, then tone it to the chalkboard palette so avatar and text stay readable
+    tw = min(img.width, int(img.height * 16 / 9)); th = int(tw * 9 / 16)
+    img = img.crop(((img.width - tw) // 2, (img.height - th) // 2, (img.width + tw) // 2, (img.height + th) // 2))
+    img = img.resize((W, H), Image.LANCZOS)
+    tint = Image.new("RGB", (W, H), CHARCOAL)
+    img = Image.blend(img, tint, 0.35)
+    shade = Image.linear_gradient("L").rotate(90).resize((W, H))  # darker on the left, where the avatar sits
+    img = Image.composite(img, Image.blend(img, tint, 0.6), shade)
+    img.info["pixabay"] = hit.get("pageURL", "")
+    return img
+
+
+def _photo_query(c: dict) -> str:
+    return c.get("photo_query") or " ".join((c.get("elements") or [])[:1]) or "money"
 
 
 def _procedural_bg(seed: int) -> Image.Image:
@@ -129,19 +160,29 @@ def _score(img: Image.Image, concept: dict, has_avatar: bool) -> float:
 
 
 def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = None) -> dict:
-    use_cf = bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN"))
+    force = os.environ.get("THUMB_FORCE", "")  # test only: "pixabay" or "procedural" skips the earlier stages
+    use_cf = bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")) and not force
+    use_px = bool(os.environ.get("PIXABAY_API_KEY")) and force in ("", "pixabay")
     av = _avatar()
     variants = []
     for i, c in enumerate(concepts[: CONFIG["thumbnail"]["variants"]]):
         seed = random.randint(1, 10_000_000)
-        try:
-            bg = _cloudflare_image(BG_PROMPT.format(metaphor=c.get("metaphor", "a glowing coin under a magnifying glass"),
-                                                    elements=", ".join(c.get("elements", [])[:2]) or "a coin"), seed) if use_cf else None
-        except Exception as exc:
-            log.warning("Cloudflare background failed (%s); using procedural background", exc)
-            bg = None
+        bg, source = None, "procedural"
+        if use_cf:
+            try:
+                bg = _cloudflare_image(BG_PROMPT.format(metaphor=c.get("metaphor", "a glowing coin under a magnifying glass"),
+                                                        elements=", ".join(c.get("elements", [])[:2]) or "a coin"), seed)
+                source = "cloudflare"
+            except Exception as exc:
+                log.warning("Cloudflare background failed (%s); trying plan B (Pixabay)", exc)
+        if bg is None and use_px:
+            try:
+                bg = _pixabay_image(_photo_query(c), seed)
+                source = "pixabay " + bg.info.get("pixabay", "")
+            except Exception as exc:
+                log.warning("Pixabay background failed (%s); using procedural background", exc)
         if i == 0 and poster is not None:  # first variant: the film's own poster frame, so style and thumbnail match
-            bg = Image.open(poster).convert("RGB")
+            bg, source = Image.open(poster).convert("RGB"), "poster"
         img = (bg.resize((W, H), Image.LANCZOS) if bg else _procedural_bg(seed)).convert("RGB")
         if av is not None:
             _place_avatar(img, av)
@@ -149,7 +190,7 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
         path = out_dir / f"thumb_{i + 1}.jpg"
         img.save(path, "JPEG", quality=90)
         variants.append({"file": path.name, "concept": c, "score": _score(img, c, av is not None),
-                         "background": "poster" if (i == 0 and poster is not None) else ("cloudflare" if bg else "procedural")})
+                         "background": source})
     best = max(variants, key=lambda v: v["score"])
     log.info("Thumbnail variants: %s -> chose %s", [(v["file"], v["score"]) for v in variants], best["file"])
     return {"variants": variants, "chosen": best["file"], "avatar_used": av is not None}

@@ -48,7 +48,7 @@ Skill mode rules apply; the project folder is `films/<publish-date>-<slug>/` ins
 - `meta.json`: `publish_date`, `topic`, `category`, `style`, `titles` (3 options, ≤70 chars, curiosity without
   clickbait), `recommended_title_index`, `title_reason`, `description` (2 natural paragraphs, no links),
   `chapters` ([{t, title}] from the beat sheet), `tags`, `hashtags` (2–3), `sources` (URLs actually used),
-  `playlist` (key from settings), `thumbnail_concepts` (3: emotion, metaphor, elements, text of 2–4 words),
+  `playlist` (key from settings), `thumbnail_concepts` (3: emotion, metaphor, elements, text of 2–4 words, photo_query = 1–3 plain English words for a stock photo, used if Cloudflare fails),
   `review_times` (12–16 seconds to review), `duration_estimate`.
 - `CREDITS` lists every third-party asset with licence.
 
