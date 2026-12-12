@@ -17,13 +17,13 @@
     }
   },
   "test-fee-scan:STILLS": {
-    "key": "test|2931356",
+    "key": "test|2931368",
     "state": "success",
     "stills": 14,
     "readcheck_ok": true
   },
   "test-fee-scan:READY": {
-    "key": "test run3|2931356",
+    "key": "test zernio private 1|2931368",
     "state": "success",
     "qa": {
       "file": "the-hidden-1-percent.mp4",
@@ -34,9 +34,12 @@
     },
     "title": "The Hidden 1% That Eats $38,501",
     "publish": {
-      "skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"
+      "post_id": "6b1d462c919f6792a0f9317b",
+      "status": "published",
+      "visibility": "private",
+      "url": "https://www.youtube.com/watch?v=YUaqY3T0hdo"
     },
-    "mode": "render_only"
+    "mode": "zernio_private_test"
   },
   "2026-12-12-pay-in-four-xray:STILLS": {
     "key": "stills review|2452364",
