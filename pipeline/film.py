@@ -120,7 +120,7 @@ def do_ready(film: Path) -> dict:
               "description": meta["description"], "tags": meta.get("tags", []), "hashtags": meta.get("hashtags", []),
               "claims": [{"source_url": u} for u in meta.get("sources", [])]}
     md = publish.build_metadata(script, scenes or [{"type": "hook", "start": 0, "on_screen": {}}],
-                                [{"url": u} for u in meta.get("sources", [])], chapters=meta.get("chapters"))
+                                [{"url": u} for u in meta.get("sources", [])], chapter_marks=meta.get("chapters"))
     qa.gate([report], qa.check_metadata(md))
     prev = DATA / "previews"
     prev.mkdir(exist_ok=True)
