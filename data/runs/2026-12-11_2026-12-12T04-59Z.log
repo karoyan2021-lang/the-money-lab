@@ -1,0 +1,16 @@
+2026-12-12 04:59:13,599 INFO moneylab: === smoke-dataviz SMOKE
+2026-12-12 04:59:13,600 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/tools/lemo-setup.sh demo dataviz
+2026-12-12 04:59:14,111 INFO moneylab: $ sh styles/dataviz/demo/build.sh
+2026-12-12 04:59:38,046 ERROR moneylab: film job failed
+Traceback (most recent call last):
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 146, in main
+    res = {"SMOKE": do_smoke, "STILLS": do_stills, "READY": do_ready}[marker](film)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 52, in do_smoke
+    sh(["sh", f"styles/{slug}/demo/build.sh"], cwd=LIB)
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 42, in sh
+    subprocess.run(cmd, cwd=cwd, check=True, shell=isinstance(cmd, str), env={**os.environ, "LIB": str(LIB), **(env or {})})
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['sh', 'styles/dataviz/demo/build.sh']' returned non-zero exit status 1.
+2026-12-12 04:59:38,058 INFO moneylab: Telegram not configured; message: ❌ The Money Lab – smoke-dataviz (SMOKE) fehlgeschlagen: Command '['sh', 'styles/dataviz/demo/build.sh']' returned non-zero exit status 1.

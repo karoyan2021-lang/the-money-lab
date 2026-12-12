@@ -1,7 +1,7 @@
 {
   "smoke-dataviz:SMOKE": {
-    "key": "dataviz-run2|13",
+    "key": "dataviz run3|13",
     "state": "failed",
-    "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/tools/lemo-setup.sh', 'demo', 'dataviz-run2']' returned non-zero exit status 1."
+    "error": "Command '['sh', 'styles/dataviz/demo/build.sh']' returned non-zero exit status 1."
   }
 }
