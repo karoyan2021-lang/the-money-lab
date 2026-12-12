@@ -67,8 +67,19 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:READY": {
-    "key": "ready run4|2452101",
-    "state": "failed",
-    "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray/build.sh']' returned non-zero exit status 1."
+    "key": "ready run5|2452101",
+    "state": "success",
+    "qa": {
+      "file": "pay-in-four-xray.mp4",
+      "duration": 202.4,
+      "lufs": -14.4,
+      "black_s": 0,
+      "problems": []
+    },
+    "title": "I X-Rayed a Holiday Cart Bought With Buy Now, Pay Later",
+    "publish": {
+      "skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"
+    },
+    "mode": "render_only"
   }
 }
