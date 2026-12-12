@@ -43,10 +43,11 @@
   },
   "thumbnail": {
     "provider": "cloudflare",
-    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "model": "@cf/black-forest-labs/flux-2-klein-9b",
     "steps": 4,
     "variants": 3,
     "models": [
+      "@cf/black-forest-labs/flux-2-klein-9b",
       "@cf/black-forest-labs/flux-2-klein-4b",
       "@cf/black-forest-labs/flux-1-schnell"
     ]

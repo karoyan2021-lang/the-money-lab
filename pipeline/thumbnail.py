@@ -71,7 +71,7 @@ def _cf_one(model: str, prompt: str) -> Image.Image:
 
 
 def _cloudflare_image(prompt: str, seed: int) -> Image.Image:
-    """Best model first (FLUX.2 klein 4B, ~100 neurons per thumbnail), FLUX.1 schnell as reserve (~60)."""
+    """Best model first (FLUX.2 klein 9B, ~1,400 neurons each = 3 variants/day fit the free 10k), then klein 4B (~100), then FLUX.1 schnell (~60)."""
     cfg = CONFIG["thumbnail"]
     errs = []
     for model in cfg.get("models") or [cfg["model"]]:
