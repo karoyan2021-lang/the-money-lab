@@ -127,7 +127,7 @@ def _score(img: Image.Image, concept: dict, has_avatar: bool) -> float:
     return round(s, 2)
 
 
-def make_thumbnails(concepts: list[dict], out_dir: Path) -> dict:
+def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = None) -> dict:
     use_cf = bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN"))
     av = _avatar()
     variants = []
@@ -139,6 +139,8 @@ def make_thumbnails(concepts: list[dict], out_dir: Path) -> dict:
         except Exception as exc:
             log.warning("Cloudflare background failed (%s); using procedural background", exc)
             bg = None
+        if i == 0 and poster is not None:  # first variant: the film's own poster frame, so style and thumbnail match
+            bg = Image.open(poster).convert("RGB")
         img = (bg.resize((W, H), Image.LANCZOS) if bg else _procedural_bg(seed)).convert("RGB")
         if av is not None:
             _place_avatar(img, av)
@@ -146,7 +148,7 @@ def make_thumbnails(concepts: list[dict], out_dir: Path) -> dict:
         path = out_dir / f"thumb_{i + 1}.jpg"
         img.save(path, "JPEG", quality=90)
         variants.append({"file": path.name, "concept": c, "score": _score(img, c, av is not None),
-                         "background": "cloudflare" if bg else "procedural"})
+                         "background": "poster" if (i == 0 and poster is not None) else ("cloudflare" if bg else "procedural")})
     best = max(variants, key=lambda v: v["score"])
     log.info("Thumbnail variants: %s -> chose %s", [(v["file"], v["score"]) for v in variants], best["file"])
     return {"variants": variants, "chosen": best["file"], "avatar_used": av is not None}

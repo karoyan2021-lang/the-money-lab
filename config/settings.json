@@ -10,11 +10,13 @@
     "publish_time_short": "12:00"
   },
   "video": {
-    "target_minutes_min": 6,
-    "target_minutes_max": 8,
-    "short_seconds_max": 58,
-    "fps": 30,
-    "make_short": true
+    "film_seconds_min": 170,
+    "film_seconds_max": 330,
+    "fps": 24,
+    "make_short": false,
+    "target_minutes_min": 3,
+    "target_minutes_max": 5,
+    "short_seconds_max": 58
   },
   "voice": {
     "engine": "kokoro",
@@ -51,7 +53,8 @@
     "category_id": "27",
     "contains_synthetic_media": false,
     "made_for_kids": false,
-    "min_lead_minutes": 20
+    "min_lead_minutes": 20,
+    "film_mode": "zernio_private_test"
   },
   "playlists": {
     "money-basics": "Money Basics",

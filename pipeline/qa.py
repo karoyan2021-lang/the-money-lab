@@ -38,7 +38,15 @@ def check_video(path: Path, kind: str) -> dict:
     black = black_seconds(path)
     problems = []
     cfg = CONFIG["video"]
-    if kind == "main":
+    if kind == "film":
+        lo, hi = CONFIG["video"]["film_seconds_min"], CONFIG["video"]["film_seconds_max"]
+        if not (lo <= dur <= hi):
+            problems.append(f"duration {dur:.0f}s outside {lo}-{hi}s")
+        if (v["width"], v["height"]) != (1920, 1080):
+            problems.append(f"resolution {v['width']}x{v['height']}")
+    elif kind == "any":
+        pass
+    elif kind == "main":
         if not (cfg["target_minutes_min"] * 60 * 0.75 <= dur <= cfg["target_minutes_max"] * 60 * 1.4):
             problems.append(f"duration {dur:.0f}s outside target")
         if (v["width"], v["height"]) != (1920, 1080):

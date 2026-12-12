@@ -1,0 +1,96 @@
+name: The Money Lab – render Lemo-Opuscar film
+
+# The daily Claude task commits a film to films/<date>-<slug>/ with a STILLS or READY marker.
+# This workflow renders it on GitHub's servers (free for public repos), checks it and schedules the upload.
+on:
+  push:
+    branches: [main]
+    paths: ["films/**"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "zernio_private_test | daily | render_only"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: money-lab-film
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      LEMO_OPUSCAR_HOME: /home/runner/lemo-opuscar
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      ZERNIO_YOUTUBE_ACCOUNT_ID: ${{ secrets.ZERNIO_YOUTUBE_ACCOUNT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MODE: ${{ github.event.inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ffmpeg 7 (static build)
+        run: |
+          curl -sSfL -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz
+          mkdir -p /tmp/ff && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1
+          sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          ffmpeg -version | head -1
+
+      - name: Restore Lemo-Opuscar library and packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/lemo-opuscar
+            ~/.cache/ms-playwright
+            ~/.cache/huggingface
+          key: lemo-${{ hashFiles('tools/lemo-setup.sh') }}-v1
+
+      - name: Install Lemo-Opuscar (core, voice, music)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng fonts-noto-color-emoji > /dev/null
+          sh tools/lemo-setup.sh | tail -2
+          sh tools/lemo-setup.sh deps voice music | tail -3
+          git -C "$LEMO_OPUSCAR_HOME" rev-parse --short HEAD
+
+      - name: Pipeline packages
+        run: pip install -q requests numpy pillow num2words
+
+      - name: Render, check, publish
+        run: python -m pipeline.film
+
+      - name: Upload video files (kept 14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ github.run_id }}
+          path: |
+            work/*.mp4
+            work/*/*.jpg
+            films/*/*.srt
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Commit status, previews and logs
+        if: always()
+        run: |
+          python -m pipeline.housekeeping || true
+          git config user.name "money-lab-bot"
+          git config user.email "money-lab-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "film render: $(python3 -c "import json;d=json.load(open('data/films.json'));print(', '.join(f'{k}={v[\"state\"]}' for k,v in list(d.items())[-3:]))" 2>/dev/null || echo update)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done

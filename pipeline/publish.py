@@ -23,7 +23,7 @@ def _ts(sec: float) -> str:
     return f"{sec // 60}:{sec % 60:02d}"
 
 
-def build_metadata(script: dict, scenes: list[dict], sources: list[dict]) -> dict:
+def build_metadata(script: dict, scenes: list[dict], sources: list[dict], chapters: list[dict] | None = None) -> dict:
     titles = script["titles"]
     title = titles[int(script.get("recommended_title_index", 0)) % len(titles)][:100]
     chapters = ["0:00 Intro"]
@@ -37,6 +37,10 @@ def build_metadata(script: dict, scenes: list[dict], sources: list[dict]) -> dic
             if label:
                 chapters.append(f"{_ts(s['start'])} {label[:60]}")
                 last = s["start"]
+    if chapters:
+        chapters = [f"{_ts(c['t'])} {c['title'][:60]}" for c in chapters]
+        if not chapters[0].startswith("0:00"):
+            chapters.insert(0, "0:00 Intro")
     cited = list(dict.fromkeys(c["source_url"] for c in script["claims"] if c.get("source_url")))
     cited = [u for u in cited if u in {s["url"] for s in sources}]
     credits = sorted({s["image_credit"] for s in scenes if s.get("image_credit")})

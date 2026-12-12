@@ -1,6 +1,8 @@
 """Retention: keep the newest run logs and previews only (production files expire as artifacts after 14 days)."""
 from __future__ import annotations
 
+import shutil
+
 from .common import CONFIG, DATA
 
 
@@ -12,7 +14,7 @@ def main() -> None:
             continue
         files = sorted(d.iterdir(), key=lambda p: p.name, reverse=True)
         for old in files[keep * per_run:]:
-            old.unlink()
+            shutil.rmtree(old) if old.is_dir() else old.unlink()
             print("removed", old.name)
 
 
