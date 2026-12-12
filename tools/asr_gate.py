@@ -46,6 +46,7 @@ def canon(s):
     $8 = eight dollars, 20% = twenty percent, 6.5 = six and a half = six point five, a hundred = one hundred, 30-minute = thirty minute."""
     s = s.lower().replace("\u2019", "'").replace("'", "")
     s = re.sub(r"(?<=\d),(?=\d{3})", "", s)
+    s = re.sub(r"\$0?\.(\d\d)\b", lambda m: str(int(m.group(1))) + " cents", s)   # $0.20 = 20 cents
     s = re.sub(r"\$(\d+(?:\.\d+)?)", r"\1 dollars", s)
     s = re.sub(r"(\d)\s*%", r"\1 percent", s)
     s = re.sub(r"(\d)\s*-\s*(\d)", r"\1 to \2", s)
