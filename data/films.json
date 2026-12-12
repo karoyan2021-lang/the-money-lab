@@ -3,5 +3,17 @@
     "key": "dataviz run3|13",
     "state": "failed",
     "error": "Command '['sh', 'styles/dataviz/demo/build.sh']' returned non-zero exit status 1."
+  },
+  "smoke-mini:SMOKE": {
+    "key": "local film|2496414",
+    "state": "success",
+    "smoke": "local",
+    "qa": {
+      "file": "smoke-mini.mp4",
+      "duration": 8.0,
+      "lufs": -14.2,
+      "black_s": 0,
+      "problems": []
+    }
   }
 }
