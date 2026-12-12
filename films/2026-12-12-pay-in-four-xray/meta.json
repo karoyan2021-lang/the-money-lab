@@ -10,38 +10,38 @@
  ],
  "recommended_title_index": 1,
  "title_reason": "Names the film's actual device (an X-ray of a real-looking cart) and the timely search term 'buy now, pay later', creating curiosity about what the scan shows without promising a shock or a number the film can't back.",
- "description": "Buy now, pay later splits a gift into four small payments, and one plan on its own can look harmless. In this episode the Money Professor runs a hypothetical holiday cart through an X-ray console: five gifts bought on five different days, each split into four. Strip away the gifts and keep only the payments, and twenty of them land on a calendar, with nine falling in January after the holidays are over.\n\nWe use the Consumer Financial Protection Bureau's description of how these plans work, a September 2026 NerdWallet survey by The Harris Poll on holiday BNPL use, CFPB research on borrowers with several loans at once, and the New York Fed's latest numbers on credit card balances. The cart and the January budget are hypothetical examples computed for the film, not anyone's real finances. This video is education, not financial advice; check the terms of any loan before you agree to it.",
+ "description": "You find the perfect gift, tap \"pay in 4\", and checkout asks for a quarter of the price. In this episode the Money Professor runs a hypothetical holiday cart through his X-ray console: five gifts bought on five different days, each split into four payments. Once the gifts are stripped out of the picture, twenty payments land on a calendar, and nine of them fall in January, right after the holidays.\n\nThe film uses the Consumer Financial Protection Bureau's description of how these plans work, a September 2026 NerdWallet survey by The Harris Poll on holiday BNPL use, CFPB research on borrowers with several loans open at once, and the New York Fed's latest numbers on credit card balances. The cart and the January budget are hypothetical examples computed for the film, not anyone's real finances. This is education, not financial advice, so check the terms of any loan before you agree to it.",
  "chapters": [
   {
    "t": 0,
    "title": "Four coins inside a gift"
   },
   {
-   "t": 26,
+   "t": 34,
    "title": "How pay in 4 works"
   },
   {
-   "t": 44,
+   "t": 53,
    "title": "How many shoppers use it"
   },
   {
-   "t": 70,
-   "title": "Screening one holiday cart"
+   "t": 79,
+   "title": "Scanning one holiday cart"
   },
   {
-   "t": 103,
+   "t": 115,
    "title": "Only the payments remain"
   },
   {
-   "t": 124,
+   "t": 140,
    "title": "Does January fit?"
   },
   {
-   "t": 147,
-   "title": "Three checks before you pay later"
+   "t": 164,
+   "title": "Three questions before you pay later"
   },
   {
-   "t": 170,
+   "t": 189,
    "title": "The rescan"
   }
  ],
@@ -94,20 +94,20 @@
  "review_times": [
   1.5,
   6,
-  10,
-  18,
-  32,
-  50,
-  58,
-  78,
+  14,
+  22,
+  42,
+  60,
+  70,
   92,
-  106,
-  113,
-  122,
-  133,
-  141,
-  160,
-  180
+  108,
+  126,
+  132,
+  140,
+  152,
+  165,
+  190,
+  205
  ],
- "duration_estimate": 200
+ "duration_estimate": 220
 }

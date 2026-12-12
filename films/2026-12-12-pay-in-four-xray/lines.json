@@ -1,158 +1,158 @@
 [
  {
   "id": "L1",
-  "text": "Paid at checkout: one quarter of the price. So where is the rest?",
+  "text": "You found the perfect headphones for your little brother, and checkout only asked for a quarter of the price. So where did the rest go?",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L2",
-  "text": "Right here. Four coins, hidden inside the gift.",
+  "text": "It's right there, as four coins tucked inside the box.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L3",
-  "text": "I'm the Money Professor. Tonight I'm screening holiday shopping for what the checkout page doesn't show.",
+  "text": "Hey, I'm the Money Professor. I work the night shift on this lane, scanning holiday gifts for what the checkout page doesn't show you.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L4",
-  "text": "Each coin is one payment of a buy now, pay later plan.",
+  "text": "Every one of those coins is a payment you still owe on a buy now, pay later plan.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L5",
-  "text": "The Consumer Financial Protection Bureau puts it simply. Split the price into a few payments, often every two weeks, often with no interest.",
+  "text": "The Consumer Financial Protection Bureau describes it pretty plainly. You split the price into a few payments, usually every two weeks, and often with no interest.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L6",
-  "text": "But most plans do charge a fee if you miss one.",
+  "text": "Miss one, though, and most plans will hit you with a late fee.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L7",
-  "text": "And this season, plenty of carts look like this.",
+  "text": "And this year, a whole lot of carts come through looking like this.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L8",
-  "text": "In a national survey this fall, nearly two in five holiday shoppers planned to use it.",
+  "text": "In a big national survey this fall, nearly two in five holiday shoppers said they planned to use it.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L9",
-  "text": "And among those users, nearly two in five already expected they couldn't pay every bill in full and on time.",
+  "text": "And nearly two in five of those people already figured they couldn't pay every bill in full and on time.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L10",
-  "text": "Let's screen one cart. Five gifts, bought on five different days.",
+  "text": "So let's scan one cart. Say it's yours, with five gifts you bought on five different days.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L11",
-  "text": "Each one, split into four.",
+  "text": "You split each one into four.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L12",
-  "text": "One plan feels small. Five plans means twenty payments, running on overlapping schedules.",
+  "text": "One plan feels tiny, but five plans add up to twenty payments on schedules that overlap.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L13",
-  "text": "That's common. In the bureau's data, almost two thirds of these borrowers had more than one loan open at the same time, at some point in the year.",
+  "text": "Plenty of people end up there. In the bureau's data, almost two thirds of these borrowers had more than one loan open at the same time at some point in the year.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L14",
-  "text": "Now strip away the gifts. Keep only the payments.",
+  "text": "Now I'll strip the gifts out of the picture and keep only what you owe.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L15",
-  "text": "December looks manageable. Then the holidays end.",
+  "text": "December feels fine while the payments are spread out, and then the holidays end.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L16",
-  "text": "January brings nine payments, almost all at once.",
+  "text": "Nine of your payments land in January, right after the holidays.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L17",
-  "text": "Put that next to a January budget, and the payments don't fit.",
+  "text": "Say you've got a few hundred bucks to spare that month, and the payments still don't fit.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L18",
-  "text": "That gap is where late fees start, and where people reach for a credit card.",
+  "text": "That gap is where late fees start, and it's usually when people reach for a credit card.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L19",
-  "text": "And credit card balances across the country rose again last quarter.",
+  "text": "And credit card balances across the country went up again last quarter.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L20",
-  "text": "So before the next pay in four, run three checks.",
+  "text": "So before you tap pay in four again, ask yourself three things.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L21",
-  "text": "One. Can you afford all four payments, not just the first?",
+  "text": "First, can you afford all four payments, and not just the one today?",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L22",
-  "text": "Two. Count your open plans. If you can't name them all, stop.",
+  "text": "Second, how many plans do you have open right now? If you can't name them all, hold off.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L23",
-  "text": "Three. Put every due date into one calendar, right next to your payday.",
+  "text": "And third, put every due date into one calendar, right next to your payday.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L24",
-  "text": "Same cart, two plans fewer. January fits.",
+  "text": "I rescanned the same cart with two fewer plans, and now January fits.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L25",
-  "text": "Buy now, pay later isn't a trap by itself. The trap is not seeing every payment at once.",
+  "text": "Buy now, pay later can be fine on its own. The trouble starts when you can't see every payment at once.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  },
  {
   "id": "L26",
-  "text": "Now you can. This is the Money Lab. Earn, invest, grow.",
+  "text": "Now you can see them. This is the Money Lab, and I'll see you next time.",
   "voice": "am_michael",
-  "speed": 0.95
+  "speed": 1.0
  }
 ]

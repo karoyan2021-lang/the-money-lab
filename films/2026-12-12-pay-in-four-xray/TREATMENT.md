@@ -125,3 +125,7 @@ Mix: tones and foley over the music, music ducked 4–5 dB under alarms and verd
 ## 9. Not the demo (DIRECTOR.md §11)
 
 Compared with the demo after this treatment: structure (rescan story vs one night of bags), opening (grey gift coloured by the first pass vs self-test), signature shot (coins falling onto a calendar vs CT orbit of live cargo), camera path (screen → booth → screen → booth at dawn), score shape (silence at the metal filter, release on CLEARED), ending (rescan + dawn end card vs summary table): at least four of six differ.
+
+## 10. Narration (owner's voice rules, added 2026-12-12)
+
+The narration is casual spoken American English addressed to "you", built around one moment (you buy headphones for your little brother and checkout asks for a quarter of the price). After writing `lines.json` it went through the Humanizer pass (`tools/humanizer/SKILL.md`, file mode): no not-X-but-Y contrasts, no one-line dramatic closers or fragments, no staged openers, no dashes, no forced triads (the three questions are three real items). Numbers stay on screen; the voice carries the meaning, so no `asr` overrides are needed.
