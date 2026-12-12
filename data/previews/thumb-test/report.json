@@ -1,18 +1,6 @@
 {
-  "v1_schock_kassenbon": {
-    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
-    "errors": []
-  },
-  "v2_lupe_kleingedrucktes": {
-    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
-    "errors": []
-  },
-  "v3_ki_text_karte": {
-    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
-    "errors": []
-  },
-  "v4_ki_text_sparschwein": {
-    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
+  "v5_lucid_ki_text_karte": {
+    "background": "cloudflare @cf/leonardo/lucid-origin",
     "errors": []
   }
 }
