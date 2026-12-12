@@ -11,6 +11,8 @@ HOMOPHONES = [{"cart", "card"}, {"buy", "by", "bye"}, {"in", "and", "an"}, {"due
               {"to", "too", "two"}, {"for", "four"}, {"your", "you're"}, {"its", "it's"}, {"rent's", "rents"},
               {"stash", "stashed"}, {"save", "saved"}, {"won", "one"}, {"weight", "wait"}, {"plan", "plans"}]
 
+FILLERS = {"and", "so", "but", "the", "a", "now", "well", "oh", "just", "then", "um", "uh"}
+
 def words(s): return re.findall(r"[a-z0-9$%']+", s.lower())
 
 def tolerable(want, got):
@@ -18,9 +20,15 @@ def tolerable(want, got):
     diffs = [op for op in difflib.SequenceMatcher(None, a, b).get_opcodes() if op[0] != "equal"]
     if len(diffs) != 1: return False
     tag, i1, i2, j1, j2 = diffs[0]
+    if tag in ("delete", "insert"):          # one dropped or added filler word ("And credit card..." heard without "And")
+        w = (a[i1:i2] if tag == "delete" else b[j1:j2])
+        return len(w) == 1 and w[0] in FILLERS
     if tag != "replace" or i2 - i1 != 1 or j2 - j1 != 1: return False
     x, y = a[i1], b[j1]
-    return any(x in g and y in g for g in HOMOPHONES) or difflib.SequenceMatcher(None, x, y).ratio() >= .8
+    if re.search(r"\d", x + y): return False   # numbers must match exactly
+    if any(x in g and y in g for g in HOMOPHONES): return True
+    if (x.startswith(y) or y.startswith(x)) and abs(len(x) - len(y)) <= 3: return True   # planned / plan
+    return difflib.SequenceMatcher(None, x, y).ratio() >= .8
 
 lib = os.environ.get("LIB", os.getcwd())
 cmd = [os.path.join(lib, ".venv/bin/python"), os.path.join(lib, "core/tts/asr_check.py"), *sys.argv[1:3], "--lang", "en",
