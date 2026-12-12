@@ -89,7 +89,7 @@
     "mode": "daily"
   },
   "2026-12-15-four-sites-that-pay:READY": {
-    "key": "preview run2|519515",
+    "key": "preview run4|520354",
     "state": "failed",
     "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-15-four-sites-that-pay/build.sh']' returned non-zero exit status 1."
   }
