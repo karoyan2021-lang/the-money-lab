@@ -45,7 +45,8 @@
   "id": "L8",
   "text": "In a big national survey this fall, nearly two in five holiday shoppers said they planned to use it.",
   "voice": "am_michael",
-  "speed": 1.0
+  "speed": 1.0,
+  "asr": "In a big national survey this fall, nearly two and five holiday shoppers said they planned to use it."
  },
  {
   "id": "L9",
@@ -57,7 +58,8 @@
   "id": "L10",
   "text": "So let's scan one cart. Say it's yours, with five gifts you bought on five different days.",
   "voice": "am_michael",
-  "speed": 1.0
+  "speed": 1.0,
+  "asr": "So let's scan one card. Say it's yours with five gifts you bought on five different days."
  },
  {
   "id": "L11",
@@ -141,13 +143,15 @@
   "id": "L24",
   "text": "I scanned the same cart again with two fewer plans, and now January fits.",
   "voice": "am_michael",
-  "speed": 1.0
+  "speed": 1.0,
+  "asr": "I scanned the same card again with two fewer plans, and now January fits."
  },
  {
   "id": "L25",
   "text": "Buy now, pay later can be fine on its own. The trouble starts when you can't see every payment at once.",
   "voice": "am_michael",
-  "speed": 1.0
+  "speed": 1.0,
+  "asr": "By now, pay later can be fine on its own. The trouble starts when you can't see every payment at once."
  },
  {
   "id": "L26",

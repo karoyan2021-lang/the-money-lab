@@ -17,31 +17,31 @@
    "title": "Four coins inside a gift"
   },
   {
-   "t": 34,
+   "t": 29,
    "title": "How pay in 4 works"
   },
   {
-   "t": 53,
+   "t": 48,
    "title": "How many shoppers use it"
   },
   {
-   "t": 79,
+   "t": 72,
    "title": "Scanning one holiday cart"
   },
   {
-   "t": 115,
+   "t": 104,
    "title": "Only the payments remain"
   },
   {
-   "t": 140,
+   "t": 127,
    "title": "Does January fit?"
   },
   {
-   "t": 164,
+   "t": 149,
    "title": "Three questions before you pay later"
   },
   {
-   "t": 189,
+   "t": 171,
    "title": "The rescan"
   }
  ],
@@ -94,20 +94,20 @@
  "review_times": [
   1.5,
   6,
-  14,
-  22,
-  42,
-  60,
-  70,
+  11,
+  16,
+  34,
+  50,
+  56,
+  80,
   92,
-  108,
-  126,
-  132,
-  140,
-  152,
-  165,
-  190,
-  205
+  106,
+  113,
+  121,
+  133,
+  141,
+  160,
+  178
  ],
- "duration_estimate": 220
+ "duration_estimate": 201
 }
