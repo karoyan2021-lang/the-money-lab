@@ -31,9 +31,13 @@ Skill mode rules apply; the project folder is `films/<publish-date>-<slug>/` ins
   sound design table, subtitle design). Only then read the style's demo for technique.
 - Length 3–5 minutes, 1920×1080, the style's fps (default 24). Hook in the first 3 seconds. English Kokoro
   narration (`core/tts/tts.py`), burned-in subtitles, original score and foley in the style's sound palette.
-- The avatar `brand/avatar.png` (transparent cut-out of the channel's chimp mascot) appears at least in the
-  opening and the ending, integrated natively in the style (printed exhibit, pinned photo, plate…). Keep its
-  identity exactly; never redraw it. Copy it into the film folder and load it from there.
+- The channel host is "the Money Professor": `brand/avatar.png` (round badge, transparent outside the circle;
+  original `brand/avatar_src.png`): a friendly animated man with curly brown hair, round tortoiseshell glasses,
+  green knit sweater over a white collar, holding dollar bills, in front of a green chalkboard. He appears at
+  least in the opening and the ending, integrated natively in the style (printed exhibit photo, pinned photo,
+  framed plate, screen card…). Use the image as it is; never redraw, restyle or re-generate his face.
+  Copy it into the film folder and load it from there. Brand world (banner `brand/banner.png`): chalkboard green,
+  chalk white, warm gold; tagline "Earn · Invest · Grow". The channel is "The Money Lab".
 - No "LemoLab" sign-off. Copyright rules of DIRECTOR.md §12 apply.
 - `build.sh` must work on the runner: `LIB=${LIB:-$HOME/lemo-opuscar}` at the top, run all tools from `$LIB`
   with the film's absolute path, end with `<name>.mp4` and `poster.jpg` in the film folder. Include

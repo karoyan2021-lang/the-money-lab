@@ -14,11 +14,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageStat
 from .common import CONFIG, ROOT, TransientError, log, retry
 
 W, H = 1280, 720
-CHARCOAL, EMERALD, GOLD, WHITE = (24, 27, 31), (16, 185, 129), (212, 175, 55), (245, 245, 240)
+CHARCOAL, EMERALD, GOLD, WHITE = (22, 38, 29), (58, 110, 72), (212, 175, 55), (245, 242, 232)  # chalkboard green, chalk, gold
 FONT_DIR = ROOT / "brand" / "fonts"
 
-BG_PROMPT = ("Cinematic premium finance education backdrop for a YouTube thumbnail, subtle 'money laboratory' mood: "
-             "dark charcoal background, emerald-green rim light, restrained gold highlights, shallow depth of field, "
+BG_PROMPT = ("Warm, premium finance-education backdrop for a YouTube thumbnail in a 'money lab' classroom mood: "
+             "dark chalkboard-green background with faint chalk formulas, warm gold highlights, cream chalk accents, shallow depth of field, "
              "high contrast, simple uncluttered composition, empty space on the left third for a character. "
              "Main visual idea placed right of centre: {metaphor}. Supporting objects: {elements}. "
              "No text, no letters, no numbers, no logos, no watermark, no people, no gaming gear, not childish. "
@@ -71,16 +71,18 @@ def _procedural_bg(seed: int) -> Image.Image:
 
 
 def _avatar() -> Image.Image | None:
-    for name in ("avatar_cutout.png", "avatar.png", "avatar.jpg"):
+    """brand/avatar_cutout.png (person only, transparent) is placed large; brand/avatar.png (round badge) in a ring."""
+    for name in ("avatar_cutout.png", "avatar.png"):
         p = ROOT / "brand" / name
         if p.exists():
-            return Image.open(p).convert("RGBA")
+            im = Image.open(p).convert("RGBA")
+            im.info["cutout"] = name == "avatar_cutout.png"
+            return im
     return None
 
 
 def _place_avatar(img: Image.Image, av: Image.Image) -> None:
-    has_alpha = av.getchannel("A").getextrema()[0] < 250
-    if has_alpha:  # transparent cut-out: large, bottom-left, with emerald rim glow
+    if av.info.get("cutout"):  # transparent cut-out: large, bottom-left, with emerald rim glow
         target_h = int(H * 0.95)
         av = av.resize((int(av.width * target_h / av.height), target_h), Image.LANCZOS)
         glow = Image.new("RGBA", av.size, EMERALD + (0,))
@@ -91,10 +93,9 @@ def _place_avatar(img: Image.Image, av: Image.Image) -> None:
     else:  # square avatar: big circle with emerald ring
         size = 470
         av = av.resize((size, size), Image.LANCZOS)
-        mask = Image.new("L", (size, size), 0)
-        ImageDraw.Draw(mask).ellipse([0, 0, size, size], fill=255)
+        mask = av.getchannel("A")
         ring = Image.new("RGBA", (size + 28, size + 28), (0, 0, 0, 0))
-        ImageDraw.Draw(ring).ellipse([0, 0, size + 27, size + 27], fill=EMERALD + (255,))
+        ImageDraw.Draw(ring).ellipse([0, 0, size + 27, size + 27], fill=GOLD + (255,))
         ring = ring.filter(ImageFilter.GaussianBlur(2))
         x, y = 40, (H - size) // 2 + 10
         img.paste(ring, (x - 14, y - 14), ring)
