@@ -42,7 +42,7 @@
     "mode": "zernio_private_test"
   },
   "2026-12-12-pay-in-four-xray:STILLS": {
-    "key": "stills review|2452364",
+    "key": "stills review|2452788",
     "state": "success",
     "stills": 16,
     "readcheck_ok": true
@@ -70,7 +70,7 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:READY": {
-    "key": "ready run6|2452364",
+    "key": "ready run6|2452788",
     "state": "success",
     "qa": {
       "file": "pay-in-four-xray.mp4",
@@ -81,8 +81,11 @@
     },
     "title": "I X-Rayed a Holiday Cart Bought With Buy Now, Pay Later",
     "publish": {
-      "skipped": "ZERNIO_API_KEY secret missing: film rendered and checked, not uploaded"
+      "post_id": "6b1dc8bb979fca0cdd4c17ce",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
     },
-    "mode": "render_only"
+    "mode": "daily"
   }
 }
