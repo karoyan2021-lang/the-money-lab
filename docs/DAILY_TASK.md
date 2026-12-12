@@ -49,6 +49,18 @@ Skill mode rules apply; the project folder is `films/<publish-date>-<slug>/` ins
   `review_times` (12–16 seconds to review), `duration_estimate`.
 - `CREDITS` lists every third-party asset with licence.
 
+## Voice of the narration (owner's rules)
+- Casual, spoken American English, like a friend who knows money: contractions, "bucks", "grand", short and
+  medium sentences, the viewer addressed as "you". Emotional and story-driven: a person, a moment, a feeling
+  (rent due, the first paycheck, a parent's advice), then the numbers. Never stiff, never a lecture.
+- Cinematic: every film tells a small story with a turn, not a list of facts. Prefer styles and shots that feel
+  like film (Film & Tape, Edit & Documentary, Instruments & Evidence) when they fit the topic.
+- After writing `lines.json`, run the Humanizer pass: read `tools/humanizer/SKILL.md` (MIT, blader/humanizer)
+  and apply it in file mode to every `text` in `lines.json` (and the subtitle text in the page). Spoken,
+  casual register counts as informal text: keep the warmth and slang, remove the AI tells (not-X-but-Y,
+  one-line closers and dramatic fragments, staged openers, forced triads, dashes, inflated words, chatbot
+  residue). Keep every number, date and hypothetical label exactly. Then update the `asr` fields.
+
 ## 3. Review loop through GitHub Actions
 1. Commit the folder with a file `STILLS` (any text) and push. Actions renders review stills and a contact
    sheet into `data/previews/<folder>/` and records the result in `data/films.json` under `<folder>:STILLS`.
