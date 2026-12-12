@@ -23,7 +23,7 @@ def loudness(path: Path) -> float:
 
 
 def black_seconds(path: Path) -> float:
-    out = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-vf", "blackdetect=d=1.0:pix_th=0.05", "-an", "-f", "null", "-"],
+    out = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-vf", "blackdetect=d=1.0:pix_th=0.02:pic_th=0.999", "-an", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     return sum(float(x) for x in re.findall(r"black_duration:(\d+(?:\.\d+)?)", out))
 
