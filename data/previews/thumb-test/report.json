@@ -1,9 +1,7 @@
 {
   "cloudflare": {
-    "background": "pixabay https://pixabay.com/photos/wallet-money-cash-currency-purse-2456004/",
-    "errors": [
-      "cloudflare: Cloudflare HTTP 400: {\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties '/seed' at '/' not allowed (914be684-85e1-4f37-8ba3-2b550a5681e9)\",\"code\":5006}],\"success\":false,\"result\":{},\"messages\":[]}"
-    ]
+    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-4b",
+    "errors": []
   },
   "pixabay": {
     "background": "pixabay https://pixabay.com/photos/money-cash-coins-payment-debt-5885626/",
