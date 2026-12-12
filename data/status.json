@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-11",
+  "state": "failed",
+  "updated_utc": "2026-12-12T04:33:53+00:00",
+  "github_run": "https://github.com/karoyan2021-lang/the-money-lab/actions/runs/48931153768",
+  "error": "[Errno 2] No such file or directory: 'ffmpeg'"
+}
