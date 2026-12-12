@@ -403,7 +403,7 @@ function panel(id, t, t0, rows, y0 = 150) {
   let y = y0; const X = 1396, MW = 464;
   rows.forEach((r, ri) => {
     const ta = t0 + (r.at || 0); const k = seg(t, ta, ta + .35); if (k <= 0) return;
-    const font = r.t === 'big' ? FI(64, 1) : r.t === 'title' ? FM(17, 1) : r.t === 'src' ? FM(15) : r.t === 'row' ? FI(34, 1) : FI(34, 1);
+    const font = r.t === 'big' ? FI(64, 1) : r.t === 'title' ? FM(17, 1) : r.t === 'src' ? FM(16) : r.t === 'row' ? FI(34, 1) : FI(34, 1);
     const lh = r.t === 'big' ? 74 : r.t === 'title' ? 30 : r.t === 'src' ? 22 : 44;
     const lines = r.t === 'src' || r.t === 'title' ? wrap(s, r.text, font, MW) : wrap(s, r.text, font, MW);
     const hgt = lines.length * lh + (r.gap ?? 10);
@@ -730,7 +730,7 @@ window.render = (t) => {
           txt(s, lab, x + 10, y + 22, FM(20, 1), C.pale);
         }
         for (let d = 0; d <= 69; d += 7) { const [x, y] = w2s(view, calX(d), yB); s.fillStyle = '#2b3d55'; s.fillRect(x - 1, y, 2, 10); }
-        GIFTS.forEach((gf, i) => { const [x, y] = w2s(view, calX(0) - 40, calY(i)); txt(s, gf.name, x - 4, y + 6, FM(15, 1), C.dim, { align: 'right' }); });
+        GIFTS.forEach((gf, i) => { const [x, y] = w2s(view, calX(0) - 40, calY(i)); txt(s, gf.name, x - 4, y + 6, FM(18, 1), C.dim, { align: 'right' }); });
         s.restore();
       }
       st.keys = ['MET ONLY', 'TIMELINE']; st.status = 'TIMELINE'; st.plans = 5; st.pays = 20;
