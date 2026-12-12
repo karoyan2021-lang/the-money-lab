@@ -1,0 +1,277 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"News";src:url("fonts/Newsreader-Italic.ttf") format("truetype");font-style:italic;font-weight:200 800}
+@font-face{font-family:"NewsR";src:url("fonts/Newsreader.ttf") format("truetype");font-weight:200 800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// "Forty Years" — Double Exposure. Canvas 2D: silhouettes as windows, CC0 photographs printed into them,
+// warm lamps as the only colour. Everything is a closed-form function of t. Figures are hypothetical, computed below.
+const W = innerWidth, H = innerHeight, U = Math.min(W, H) / 1080;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const hash = n => { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); };
+
+// ---------- figures (hypothetical) ----------
+const MONTHS = 480, PAY = 200, RATE = .07;
+let BAL = 0; for (let m = 0; m < MONTHS; m++) BAL = BAL * (1 + RATE / 12) + PAY;
+const money = v => '$' + Math.round(v).toLocaleString('en-US');
+
+// ---------- timeline ----------
+window.DUR = 38.0;
+const T = { lamp0: .5, reveal: 3.0, revealEnd: 4.2, firstLamps: 11.6, superA: 15.2, superB: 17.4,
+            fig1: 19.6, fig2: 22.2, registerA: 27.0, registerB: 31.0, title: 33.0, end: 37.4 };
+const PLAN = { l1: .8, l2: 6.4, l3: 11.4, l4: 17.2, l5: 24.2, l6: 29.6 };
+const LINES = {
+  l1: "This is you at 25. Rent's due, and your bank account is basically a rounding error.",
+  l2: "But you've got forty years, and at 65 you'd pay a fortune to get those back.",
+  l3: "Say you stash $200 a month. Every light in there is one of those months.",
+  l4: "Fast forward forty years. At a made-up 7% a year, you'd have about $525,000.",
+  l5: "You only put in $96,000. The years paid you the rest.",
+  l6: "So start with whatever you've got. This is The Money Lab.",
+};
+let SCHED = null;
+const NOSUB = new URLSearchParams(location.search).has('nosub');
+function cues() {
+  const out = []; let prev = 0;
+  for (const id of Object.keys(PLAN)) {
+    const s = SCHED && SCHED[id];
+    const t0 = s ? s.t0 : Math.max(PLAN[id], prev + .25), t1 = s ? s.t1 : t0 + LINES[id].split(' ').length / 2.8;
+    out.push({ t0, t1: Math.max(t1 + .6, t0 + 1.8), text: LINES[id] }); prev = t1;
+  }
+  for (let i = 0; i < out.length - 1; i++) out[i].t1 = Math.min(out[i].t1, out[i + 1].t0 - .05);
+  return out;
+}
+
+// ---------- the profile: head and shoulders facing right, catmull-rom through key points ----------
+const YOUNG = [[0,1],[.03,.83],[.17,.69],[.2,.6],[.13,.47],[.12,.3],[.17,.14],[.27,.05],[.39,.03],[.5,.07],[.57,.15],[.6,.27],
+  [.61,.33],[.68,.42],[.62,.455],[.63,.49],[.61,.515],[.62,.54],[.58,.6],[.48,.645],[.46,.7],[.49,.77],[.66,.86],[.73,1]];
+const OLD = [[0,1],[.02,.84],[.14,.71],[.19,.62],[.13,.49],[.12,.33],[.17,.17],[.27,.09],[.38,.075],[.49,.1],[.57,.17],[.61,.29],
+  [.62,.35],[.69,.44],[.63,.475],[.635,.51],[.61,.535],[.615,.56],[.575,.62],[.47,.665],[.46,.72],[.5,.79],[.67,.87],[.74,1]];
+function profile(ctx, pts, box) {   // box: {x, y, h} (top-left of the bust, height)
+  const P = pts.map(([px, py]) => [box.x + px * box.h, box.y + py * box.h]);
+  ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+  }
+  ctx.lineTo(P[P.length - 1][0], H * 2); ctx.lineTo(P[0][0], H * 2); ctx.closePath();
+}
+
+// ---------- photographs (CC0), printed in black and white ----------
+const IMG = { street: new Image(), city: new Image(), host: new Image() };
+IMG.street.src = 'street.jpg'; IMG.city.src = 'city.jpg'; IMG.host.src = 'avatar.png';
+const PRINT = {};
+function bw(img, liftSky) {   // monochrome print with a faint cool shadow / warm highlight split; sky lifted towards white
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.18) brightness(.95)'; x.drawImage(img, 0, 0); x.filter = 'none';
+  const gr = x.createLinearGradient(0, 0, 0, c.height * liftSky);
+  gr.addColorStop(0, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.globalCompositeOperation = 'screen'; x.fillStyle = gr; x.fillRect(0, 0, c.width, c.height);
+  x.globalCompositeOperation = 'soft-light'; x.fillStyle = 'rgba(120,135,150,.25)'; x.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+
+// warm lamps anchored in photo coordinates (fractions of the photo), lit one by one along the body
+const lampsStreet = [];
+{ const anchors = [[.14,.54,5],[.22,.58,6],[.1,.6,4],[.47,.64,6],[.53,.65,5],[.637,.585,4],[.42,.6,4],[.7,.59,3],[.3,.5,3]];
+  let k = 0; for (const [ax, ay, n] of anchors) for (let i = 0; i < n; i++, k++) lampsStreet.push([ax + (hash(k) - .5) * .06, ay + (hash(k + 99) - .5) * .035, hash(k + 7)]);
+  lampsStreet.sort((a, b) => a[1] - b[1] || a[0] - b[0]); }
+const lampsCity = [];
+for (let k = 0; k < 480; k++) { const x = .02 + hash(k * 3.1) * .96, top = .44 + .14 * (1 - Math.abs(Math.sin(x * 9.4))) ; lampsCity.push([x, top + hash(k * 7.7) * (.77 - top), hash(k + 3)]); }
+lampsCity.sort((a, b) => a[0] - b[0]);
+
+function lamp(ctx, x, y, k, s = 1) {   // warm glow + small hot core
+  if (k <= 0) return;
+  const r = 26 * U * s * (.85 + .3 * k);
+  const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, `rgba(255,219,158,${.9 * k})`); gr.addColorStop(.18, `rgba(255,161,82,${.55 * k})`); gr.addColorStop(1, 'rgba(255,161,82,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+}
+
+// ---------- the outside world (first exposure): high-key dusk, mist, slow clouds ----------
+function outside(ctx, t, cam) {
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#f1efeb'); sky.addColorStop(.62, '#d6d3ce'); sky.addColorStop(.8, '#a9a6a1'); sky.addColorStop(1, '#6f6c68');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 5; i++) {   // mist bands drifting at their own depth
+    const y = H * (.18 + i * .13), dx = ((t * (6 + i * 3) + cam.x * (.2 + i * .05)) % (W * 1.5)) - W * .25;
+    const gr = ctx.createLinearGradient(0, y - 60 * U, 0, y + 60 * U);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, `rgba(255,255,255,${.18 + .06 * i})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gr; ctx.fillRect(dx - W * .5, y - 60 * U, W * 2, 120 * U);
+  }
+  ctx.fillStyle = 'rgba(70,68,64,.55)'; ctx.fillRect(0, H * .86, W, H * .14);
+}
+
+// ---------- one window: silhouette + its photograph + lamps + rim + halo ----------
+const [LA, la] = mk(), [LB, lb] = mk();
+function windowLayer(ctx, pts, box, photo, place, lamps, litUpTo, t, breathe, lampScale = .62) {
+  ctx.clearRect(0, 0, W, H);
+  const b = { x: box.x, y: box.y - breathe * 4 * U, h: box.h * (1 + breathe * .004) };
+  // outer halo (keeps it from reading as a sticker)
+  ctx.save(); ctx.filter = `blur(${26 * U}px)`; profile(ctx, pts, b); ctx.fillStyle = 'rgba(20,20,22,.35)'; ctx.fill(); ctx.restore();
+  ctx.save(); profile(ctx, pts, b); ctx.clip();
+  ctx.fillStyle = '#121212'; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(photo, place.x, place.y, place.w, place.h);
+  ctx.globalCompositeOperation = 'lighter';
+  lamps.forEach(([lx, ly, r], i) => {
+    const k = clamp(litUpTo - i) * (.85 + .15 * Math.sin(t * 1.3 + r * 9));
+    lamp(ctx, place.x + lx * place.w, place.y + ly * place.h, k, lampScale * (.6 + .6 * r));
+  });
+  ctx.globalCompositeOperation = 'source-over';
+  // inner rim darkening
+  ctx.filter = `blur(${18 * U}px)`; ctx.lineWidth = 70 * U; ctx.strokeStyle = 'rgba(0,0,0,.6)'; profile(ctx, pts, b); ctx.stroke();
+  ctx.restore();
+}
+
+// ---------- camera ----------
+// where the first street lamp sits on screen at scale 1 (same placement maths as render), for the opening close-up
+const FIRST = (() => { const h = H * 1.02, w = h * 3024 / 4032; const px = W * .44 - w * .16, py = H * .1 - h * .06;
+  const l = lampsStreet[0]; return [(px + l[0] * w) / W, (py + l[1] * h) / H]; })();
+const camKeys = [ // t, scale, focus x (fraction of W), focus y
+  [0, 4.2, FIRST[0], FIRST[1]], [T.reveal, 4.2, FIRST[0], FIRST[1]], [T.revealEnd + .8, 1, .5, .5], [T.superA, 1.06, .52, .5],
+  [T.superB, 1.06, .52, .5], [T.registerA, 1.0, .5, .5], [T.registerB, 1.0, .5, .5], [DUR, 1.02, .5, .5]];
+function cam(t) {
+  let i = 0; while (i < camKeys.length - 2 && t > camKeys[i + 1][0]) i++;
+  const a = camKeys[i], b = camKeys[i + 1], k = eio(seg(t, a[0], b[0]));
+  return { s: lerp(a[1], b[1], k), fx: lerp(a[2], b[2], k), fy: lerp(a[3], b[3], k), x: t * -6 * U };
+}
+
+// developed text: appears blurred and sharpens, like a print
+function developed(ctx, txt, x, y, t, t0, font, col, dur = 1.0, align = 'left') {
+  if (t < t0) return;
+  const k = eo(seg(t, t0, t0 + dur));
+  ctx.save(); ctx.font = font; ctx.textAlign = align; ctx.filter = `blur(${(1 - k) * 14 * U}px)`;
+  ctx.globalAlpha = k; ctx.fillStyle = col; ctx.fillText(txt, x, y); ctx.restore();
+}
+const serif = (px, w = 400) => `italic ${w} ${px * U}px News, Georgia, serif`;
+const roman = (px, w = 300) => `${w} ${px * U}px NewsR, Georgia, serif`;
+
+const EV = [{ t: T.lamp0, type: 'lamp' }, { t: T.reveal, type: 'shutter' }, { t: T.superA, type: 'shutter' },
+            { t: T.registerB - 2, type: 'shutter' }, { t: T.title, type: 'title' }];
+for (let i = 1; i < lampsStreet.length; i++) EV.push({ t: lerp(T.revealEnd, T.firstLamps, i / lampsStreet.length), type: 'lamp', i });
+EV.push({ t: T.superB, type: 'shimmer' });
+window.EV = EV.sort((a, b) => a.t - b.t);
+
+window.render = (t) => {
+  const c = cam(t);
+  const breathe = Math.sin(t * 2 * Math.PI / 4.2);
+  g.save();
+  g.translate(W * .5, H * .5); g.scale(c.s, c.s); g.translate(-W * c.fx, -H * c.fy);
+  outside(g, t, c);
+
+  // the city as the outside world arrives with register
+  const reg = eio(seg(t, T.registerA, T.registerB));
+  const cityCover = (() => { const im = PRINT.city; const s = Math.max(W / im.width, H / im.height) * 1.05; return { w: im.width * s, h: im.height * s, x: (W - im.width * s) / 2, y: (H - im.height * s) / 2 + 40 * U }; })();
+  if (reg > 0) {
+    g.save(); g.globalAlpha = reg; g.filter = 'brightness(1.35) contrast(.9)';
+    g.drawImage(PRINT.city, cityCover.x, cityCover.y, cityCover.w, cityCover.h); g.restore();
+  }
+
+  // silhouette placement; the inner photograph moves at 0.7 of the outline's motion (two speeds)
+  const box = { x: W * .44, y: H * .1, h: H * 1.0 };
+  const drift = c.x;
+  const youngPlace = (() => { const im = PRINT.street; const h = box.h * 1.02, w = h * im.width / im.height; return { x: box.x - w * .16 + drift * .3, y: box.y - h * .06, w, h }; })();
+  const oldPlace0 = (() => { const im = PRINT.city; const h = box.h * .75, w = h * im.width / im.height; return { x: box.x - w * .3 + drift * .3, y: box.y - h * .1, w, h }; })();
+  const oldPlace = {}; for (const k of ['x', 'y', 'w', 'h']) oldPlace[k] = lerp(oldPlace0[k], cityCover[k], reg);
+  const bx = { x: box.x + drift, y: box.y, h: box.h };
+
+  const sup = eio(seg(t, T.superA, T.superB));
+  const streetLit = t < T.lamp0 ? 0 : t < T.revealEnd ? 1 : 1 + (lampsStreet.length - 1) * seg(t, T.revealEnd, T.firstLamps);
+  const cityLit = lampsCity.length * eo(seg(t, T.superA + .6, T.fig1 + 1.5));
+  if (sup < 1) windowLayer(la, YOUNG, bx, PRINT.street, youngPlace, lampsStreet, streetLit, t, breathe);
+  if (sup > 0) windowLayer(lb, OLD, bx, PRINT.city, oldPlace, lampsCity, cityLit, t, breathe * .7, .16);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.save(); g.translate(W * .5, H * .5); g.scale(c.s, c.s); g.translate(-W * c.fx, -H * c.fy);
+  // superimpose, never morph: both whole silhouettes, the second screen-blended over the first
+  if (sup < 1) { g.globalAlpha = 1 - sup * .999; g.drawImage(LA, 0, 0); }
+  if (sup > 0) {
+    g.globalAlpha = sup * (1 - .85 * reg); g.globalCompositeOperation = sup < 1 ? 'screen' : 'source-over'; g.drawImage(LB, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+  }
+  g.globalAlpha = 1;
+  // register: the outline loosens to a faint veil and a thin warm line
+  if (reg > 0) {
+    g.save(); g.globalAlpha = reg * (1 - seg(t, T.title, T.title + 2)); g.lineWidth = 1.6 * U; g.strokeStyle = 'rgba(255,190,120,.8)';
+    profile(g, OLD, bx); g.stroke(); g.restore();
+  }
+  g.restore();
+  g.restore();
+
+  // opening: night, one lamp; the dark lifts as the camera pulls out of the window
+  if (t < T.revealEnd + .6) {
+    const dark = 1 - eo(seg(t, T.reveal - .4, T.revealEnd + .6));
+    g.fillStyle = `rgba(0,0,0,${dark})`; g.fillRect(0, 0, W, H);
+    const k = eo(seg(t, T.lamp0, T.lamp0 + .9)) * dark;
+    g.save(); g.globalCompositeOperation = 'lighter'; lamp(g, W * .5, H * .5, k, 2.2 * (1 + .04 * Math.sin(t * 5))); g.restore();
+  }
+  // developed figures in the sky (left, away from the window)
+  const fx = W * .07;
+  if (t > T.fig1 && t < T.registerA + .8) {
+    g.save(); g.globalAlpha = 1 - seg(t, T.registerA, T.registerA + .8);
+    developed(g, money(PAY * MONTHS) + ' put in', fx, H * .26, t, T.fig1, roman(64), 'rgba(60,58,55,.95)');
+    developed(g, 'about ' + money(BAL), fx, H * .38, t, T.fig2, roman(92, 400), 'rgba(40,38,35,1)');
+    developed(g, 'after 40 years', fx, H * .44, t, T.fig2 + .4, serif(34), 'rgba(60,58,55,.9)');
+    developed(g, 'hypothetical · $200 a month · 7% a year · not a forecast', fx, H * .5, t, T.fig2 + .9, roman(22, 400), 'rgba(80,78,74,.9)');
+    g.restore();
+  }
+  // title, developed like a print, with the host's badge
+  if (t > T.title) {
+    const k = eo(seg(t, T.title, T.title + 1.2)), out = seg(t, T.end, DUR);
+    g.save(); g.fillStyle = `rgba(0,0,0,${.45 * k})`; g.fillRect(0, 0, W, H); g.restore();
+    g.save(); g.globalAlpha = (1 - out);
+    const r = 120 * U, cx = W * .5 - 330 * U, cy = H * .5;
+    if (IMG.host.naturalWidth) { g.save(); g.globalAlpha = k * (1 - out); g.filter = `blur(${(1 - k) * 12 * U}px)`; g.drawImage(IMG.host, cx - r, cy - r, r * 2, r * 2); g.restore(); }
+    developed(g, 'The Money Lab', cx + r + 50 * U, cy + 10 * U, t, T.title + .2, roman(84, 400), 'rgb(245,230,204)', 1.2);
+    developed(g, 'Earn · Invest · Grow', cx + r + 54 * U, cy + 62 * U, t, T.title + .8, serif(32), 'rgba(245,230,204,.85)', 1.0);
+    g.restore();
+    if (out > 0) { g.fillStyle = `rgba(0,0,0,${out})`; g.fillRect(0, 0, W, H); }
+  }
+  // subtitles: quiet serif italic in the empty outside world, soft shadow, no box
+  for (const s of NOSUB ? [] : cues()) {
+    if (t < s.t0 || t > s.t1) continue;
+    const dark = t > T.registerA;
+    g.save(); g.font = serif(40, 500); g.shadowColor = dark ? 'rgba(0,0,0,.9)' : 'rgba(255,255,255,.95)'; g.shadowBlur = 18 * U;
+    g.fillStyle = dark ? 'rgba(248,244,236,1)' : 'rgba(22,20,18,1)';
+    g.globalAlpha = seg(t, s.t0, s.t0 + .2) * (1 - seg(t, s.t1 - .2, s.t1));
+    const words = s.text.split(' '), rows = [''];
+    for (const w of words) { const tryRow = (rows[rows.length - 1] + ' ' + w).trim(); if (g.measureText(tryRow).width > W * .34 && rows[rows.length - 1]) rows.push(w); else rows[rows.length - 1] = tryRow; }
+    rows.forEach((r, i) => g.fillText(r, W * .06, H * .92 - (rows.length - 1 - i) * 50 * U)); g.restore();
+  }
+  // grade: vignette + fine, static grain
+  const v = g.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, H * 1.0);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.42)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  if (GRAIN) { g.globalAlpha = .05; g.drawImage(GRAIN, 0, 0, W, H); g.globalAlpha = 1; }
+};
+
+window.TEXTS = (t) => {
+  const out = [];
+  if (t > T.fig1 + 1 && t < T.registerA) out.push({ id: 'in', text: money(PAY * MONTHS) + ' put in', x0: W * .07, y0: H * .2, x1: W * .4, y1: H * .28 });
+  if (t > T.fig2 + 1 && t < T.registerA) out.push({ id: 'out', text: 'about ' + money(BAL) + ' after 40 years', x0: W * .07, y0: H * .3, x1: W * .45, y1: H * .46 });
+  if (t > T.fig2 + 1.9 && t < T.registerA) out.push({ id: 'note', text: 'hypothetical · $200 a month · 7% a year · not a forecast', x0: W * .07, y0: H * .48, x1: W * .5, y1: H * .51 });
+  if (t > T.title + 1.4 && t < T.end) out.push({ id: 'title', text: 'The Money Lab', x0: W * .4, y0: H * .43, x1: W * .8, y1: H * .53 });
+  return out;
+};
+
+let GRAIN = null;
+function grain() { const c = document.createElement('canvas'); c.width = 512; c.height = 288; const x = c.getContext('2d'); const d = x.createImageData(512, 288);
+  for (let i = 0; i < d.data.length; i += 4) { const v = hash(i * .37) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return c; }
+
+const loaded = im => new Promise(r => { if (im.complete && im.naturalWidth) r(); else { im.onload = r; im.onerror = r; } });
+Promise.all([loaded(IMG.street), loaded(IMG.city), loaded(IMG.host),
+  fetch('schedule.json').then(r => r.ok ? r.json() : null).catch(() => null).then(s => { SCHED = s; }),
+  document.fonts.load(serif(32)).catch(() => 0), document.fonts.load(roman(64)).catch(() => 0)])
+.then(() => {
+  PRINT.street = bw(IMG.street, .5); PRINT.city = bw(IMG.city, .35); GRAIN = grain();
+  window.READY = true;
+  const qt = new URLSearchParams(location.search).get('t'); if (qt !== null) window.render(+qt);
+});
+</script></body></html>

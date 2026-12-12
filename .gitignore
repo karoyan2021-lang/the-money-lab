@@ -13,3 +13,5 @@ films/*/*.mp4
 films/*/fonts/
 films/*/schedule.json
 films/*/events.json
+films/*/street.jpg
+films/*/city.jpg

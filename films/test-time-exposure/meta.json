@@ -1,0 +1,19 @@
+{
+  "test": true,
+  "publish_date": "2026-12-12-test2",
+  "topic": "What forty years of small savings can turn into",
+  "category": "investing-and-compounding",
+  "style": "double-exposure",
+  "titles": ["You at 25 vs You at 65", "$200 a Month for 40 Years, Visualized", "The One Thing You Can't Buy Back at 65"],
+  "recommended_title_index": 0,
+  "title_reason": "Personal and emotional, matches the two profiles in the film.",
+  "description": "You at 25: rent's due and the bank account is tiny. You at 65: forty years later. In this hypothetical, putting away $200 a month at an assumed 7% a year grows to about $524,963 from $96,000 of deposits.\n\nA 36-second test film for The Money Lab. The return is an assumption for illustration, not a forecast; real returns vary and can be negative.",
+  "chapters": [],
+  "tags": ["compound interest", "investing for beginners", "saving money", "start investing early", "the money lab"],
+  "hashtags": ["#investing", "#compoundinterest"],
+  "sources": [],
+  "playlist": "investing-101",
+  "thumbnail_concepts": [{"emotion": "discovery", "metaphor": "a young profile filled with a city at night", "elements": ["city lights"], "text": "YOU AT 65"}],
+  "review_times": [0.8, 3.4, 4.6, 7.0, 9.5, 12.5, 15.8, 16.6, 19.0, 21.0, 24.5, 27.5, 29.5, 31.5, 34.0, 36.5],
+  "duration_estimate": 38
+}
