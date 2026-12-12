@@ -32,6 +32,13 @@ def telegram():
     r = requests.get(f"https://api.telegram.org/bot{t}/getMe", timeout=30)
     return r.ok, f"getMe HTTP {r.status_code}" + (f", bot @{r.json()['result'].get('username')}" if r.ok else "")
 
+def pixabay():
+    k = os.environ.get("PIXABAY_API_KEY")
+    if not k: return False, "not set"
+    r = requests.get("https://pixabay.com/api/", params={"key": k, "q": "money", "per_page": 3}, timeout=30)
+    if r.status_code != 200: return False, f"HTTP {r.status_code}: {r.text[:80]}"
+    return True, f"key works; test search found {r.json().get('totalHits', 0)} photos"
+
 def keyed(env, url_fn):
     def f():
         k = os.environ.get(env)
@@ -43,6 +50,7 @@ def keyed(env, url_fn):
 res = [check("ZERNIO_API_KEY", zernio), check("CLOUDFLARE_*", cloudflare), check("TELEGRAM_*", telegram),
        check("GEMINI_API_KEY", keyed("GEMINI_API_KEY", lambda k: ("https://generativelanguage.googleapis.com/v1beta/models", {"x-goog-api-key": k}))),
        check("GROQ_API_KEY", keyed("GROQ_API_KEY", lambda k: ("https://api.groq.com/openai/v1/models", {"Authorization": f"Bearer {k}"}))),
+       check("PIXABAY_API_KEY", pixabay),
        check("PEXELS_API_KEY", keyed("PEXELS_API_KEY", lambda k: ("https://api.pexels.com/v1/curated?per_page=1", {"Authorization": k})))]
 out = {"checked_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "results": res}
 (DATA / "secrets-check.json").write_text(json.dumps(out, indent=2))
