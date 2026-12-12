@@ -59,7 +59,6 @@ def do_smoke(film: Path) -> dict:
     slug = ((film / "SMOKE").read_text().split() or ["dataviz"])[0]
     if (film / "build.sh").exists():          # our own test film in the film-folder format
         sh(["sh", str(film / "build.sh")], cwd=film)
-    meta = json.loads((film / "meta.json").read_text())   # a build may write measured values (chapter times) into meta.json
         out = next(film.glob("*.mp4"))
     else:                                       # a library demo
         sh(["sh", str(ROOT / "tools/lemo-setup.sh"), "demo", slug])
