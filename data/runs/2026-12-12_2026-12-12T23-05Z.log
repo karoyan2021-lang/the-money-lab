@@ -1,0 +1,73 @@
+2026-12-12 23:05:13,677 INFO moneylab: === 2026-12-15-four-sites-that-pay READY
+2026-12-12 23:05:13,678 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-15-four-sites-that-pay/build.sh
+2026-12-12 23:06:45,675 ERROR moneylab: command failed, last output:
+h2 4.449 Every one of them keeps a slice, though, and that part never makes the headline.
+s1 5.927 Picture the end of the month. Your account's looking thin, so you type, how to make money online.
+s2 4.063 And you get a wall of strangers promising five hundred bucks a day.
+s3 6.89 Most of that is noise. So tonight I opened four sites that do pay, and I read the fine print for you.
+p1 6.008 First tab, Prolific. Researchers post studies, you answer their questions, and you get paid.
+p2 7.053 Their own rule says a study has to pay at least eight dollars an hour, and they nudge researchers toward twelve.
+p3 6.639 So a thirty minute study at the minimum pays four bucks. That's pizza money, and it won't cover rent.
+p4 6.056 Joining is free. The catch is that studies show up when they show up, so you can't just clock in.
+f1 6.334 Second tab, Fiverr. You post a service, say a logo or a video edit, and buyers come to you.
+f2 4.154 You set the price, and Fiverr keeps twenty percent of every order.
+f3 4.846 Somebody pays a hundred dollars for your work, and eighty of it lands with you.
+u1 6.261 Third tab, Upwork. This one flips it around. Clients post the job, and you send the pitch.
+u2 5.795 The fee runs anywhere from zero to fifteen percent, and you see it before you say yes.
+u3 4.429 At ten percent, that same hundred dollar job leaves you with ninety.
+u4 4.664 Pitching also burns credits called Connects, and extra ones cost money.
+e1 6.081 Fourth tab, Etsy, for people who make things. Think stickers, candles or printable planners.
+e2 7.206 Etsy charges twenty cents to list an item, then six and a half percent when it sells, plus payment processing.
+e3 6.291 Sell a thirty dollar candle with five dollars of shipping, and almost four dollars goes to fees.
+e4 3.273 And you still have to buy the materials and mail the thing.
+c1 5.758 Now put the four side by side. Each one tells you its cut in writing, before you start.
+c2 8.345 A scam works the other way around. It asks you to pay first, for training or a starter kit, and then the job disappears.
+c3 4.629 The Federal Trade Commission keeps the rule short. Never pay to get a job.
+c4 8.038 And if somebody promises a lot of money, fast, for very little work, the agency says that's almost certainly a scam.
+o1 6.554 None of these four will make you rich by Friday. They do pay, though, and now you know what each one keeps.
+o2 3.482 Pick one tab, give it a week, and read the fee page first.
+o3 2.894 This is The Money Lab. I'll see you tomorrow.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+OK   h1 | Four websites that actually pay you real money, not points or gift cards. → 4 websites that actually pay you real money, not points or gift cards.
+OK   h2 | Every one of them keeps a slice, though, and that part never makes the headline. → Every one of them keeps a slice though, and that part never makes the headline.
+OK   s1 | Picture the end of the month. Your account's looking thin, so you type, how to make money online. → Picture the end of the month. Your accounts looking thin so you type how to make money online.
+OK   s2 | And you get a wall of strangers promising 500 bucks a day. → And you get a wall of strangers promising 500 bucks a day.
+OK   s3 | Most of that is noise. So tonight I opened four sites that do pay, and I read the fine print for you. → Most of that is noise, so tonight I opened four sites that do pay, and I read the fine print for you.
+OK   p1 | First tab, Prolific. Researchers post studies, you answer their questions, and you get paid. → First tab, prolific, researchers post studies, you answer their questions and you get paid.
+OK   p2 | Their own rule says a study has to pay at least $8 an hour, and they nudge researchers toward 12. → Their own rule says a study has to pay at least $8 an hour, and they nudge researchers toward 12.
+OK   p3 | So a 30 minute study at the minimum pays 4 bucks. That's pizza money, and it won't cover rent. → So a 30-minute study at the minimum pays four bucks. That's pizza money, and it won't cover rent.
+DIFF p4 | Joining is free. The catch is that studies show up when they show up, so you can't just clock in. → Joining is free. The catches that studies show up when they show up, so you can't just clock in.
+OK   f1 | Second tab, Fiverr. You post a service, say a logo or a video edit, and buyers come to you. → Second tab, Fiverr. You post a service, say a logo or a video edit and buyers come to you.
+OK   f2 | You set the price, and Fiverr keeps 20% of every order. → You set the price, and Fiverr keeps 20% of every order.
+OK   f3 | Somebody pays $100 for your work, and 80 of it lands with you. → Somebody pays $100 for your work, and 80 of it lands with you.
+OK   u1 | Third tab, Upwork. This one flips it around. Clients post the job, and you send the pitch. → Third tab, Upwork. This one flips it around. Clients post the job and you send the pitch.
+DIFF u2 | The fee runs anywhere from 0 to 15%, and you see it before you say yes. → The fee runs anywhere from 0 to 15 percent, and you see it before you say yes.
+OK   u3 | At 10%, that same $100 job leaves you with 90. → At 10%, that same $100 job leaves you with $90.
+OK   u4 | Pitching also burns credits called Connects, and extra ones cost money. → Pitching also burns credits called connects and extra ones cost money.
+OK   e1 | Fourth tab, Etsy, for people who make things. Think stickers, candles or printable planners. → Fourth tab Etsy for people who make things. Think stickers, candles, or printable planners.
+DIFF e2 | Etsy charges 20 cents to list an item, then 6.5% when it sells, plus payment processing. → Etsy charges $0.20 to list an item, then 6.5% when it sells, plus payment processing.
+OK   e3 | Sell a $30 candle with $5 of shipping, and almost $4 goes to fees. → Sell a $30 candle with $5 of shipping, and almost $4 goes to fees.
+OK   e4 | And you still have to buy the materials and mail the thing. → And you still have to buy the materials and mail the thing.
+OK   c1 | Now put the four side by side. Each one tells you its cut in writing, before you start. → Now put the four side by side. Each one tells you it's cut in writing before you start.
+OK   c2 | A scam works the other way around. It asks you to pay first, for training or a starter kit, and then the job disappears. → A scam works the other way around. It asks you to pay first for training or a starter kit, and then the job disappears.
+DIFF c3 | The Federal Trade Commission keeps the rule short. Never pay to get a job. → The Federal Trade Commission keeps the rules short, never pay to get a job.
+OK   c4 | And if somebody promises a lot of money, fast, for very little work, the agency says that's almost certainly a scam. → And if somebody promises a lot of money, fast, for very little work, the agency says that's almost certainly a scam.
+OK   o1 | None of these four will make you rich by Friday. They do pay, though, and now you know what each one keeps. → None of these four will make you rich by Friday. They do pay, though, and now you know what each one keeps.
+OK   o2 | Pick one tab, give it a week, and read the fee page first. → Pick one tab, give it a week, and read the fee page first.
+OK   o3 | This is The Money Lab. I'll see you tomorrow. → This is the Money Lab. I'll see you tomorrow.
+mismatches: 4 (lang=en, model=small.en)
+
+ACCEPTED u2: same spoken words, written differently ('The fee runs anywhere from 0 to 15%, and you see it before you say yes.' vs 'The fee runs anywhere from 0 to 15 percent, and you see it before you say yes. ')
+ACCEPTED c3: one same-sounding word differs ('The Federal Trade Commission keeps the rule short. Never pay to get a job.' vs 'The Federal Trade Commission keeps the rules short, never pay to get a job. ')
+asr_gate: lines that do not transcribe back correctly: p4, e2
+2026-12-12 23:06:45,675 ERROR moneylab: film job failed
+Traceback (most recent call last):
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 173, in main
+    res = {"SMOKE": do_smoke, "STILLS": do_stills, "READY": do_ready}[marker](film)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 107, in do_ready
+    sh(["sh", str(film / "build.sh")], cwd=film)
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 51, in sh
+    raise subprocess.CalledProcessError(p.returncode, cmd)
+subprocess.CalledProcessError: Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-15-four-sites-that-pay/build.sh']' returned non-zero exit status 1.
