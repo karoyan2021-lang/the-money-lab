@@ -1,0 +1,321 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Plex";src:url("fonts/IBMPlexSans.ttf") format("truetype");font-weight:100 700}
+@font-face{font-family:"JBM";src:url("fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// "The Hidden 1%" — Radar Sweep Documentary, 2D canvas implementation of the analytic scan.
+// Everything is a closed-form function of t. Facts are hypothetical and computed below.
+const W = innerWidth, H = innerHeight, U = Math.min(W, H) / 1080;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------- palette (STYLE.md §3) ----------
+const ECHO = [179, 219, 255], WARM = [242, 196, 141], T1 = '#EEF2F6', T2 = '#C4CED8', T3 = '#96A2B0';
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${clamp(a)})`;
+
+// ---------- the money (hypothetical, computed) ----------
+const P = 100000, R = 0.04, F = 0.01, YEARS = 20;
+const noFee = y => P * Math.pow(1 + R, y), withFee = y => P * Math.pow(1 + R - F, y);
+const fmt = v => '$' + Math.round(v).toLocaleString('en-US');
+const TOP = noFee(YEARS), LOW = withFee(YEARS), GAP = TOP - LOW;
+
+// ---------- timeline ----------
+window.DUR = 31.8;
+const BEAT = 60 / 72;
+const PLAN = { l1: 0.6, l2: 4.0, l3: 8.6, l4: 14.0, l5: 17.0, l6: 21.0, l7: 26.6 };
+const LINES = {
+  l1: 'Somewhere in this portfolio, a one percent fee is hiding.',
+  l2: 'Say you invest $100,000 at four percent a year.',
+  l3: 'After twenty years, it grows to about $219,000.',
+  l4: 'Now add a one percent yearly fee.',
+  l5: 'It ends near $181,000.',
+  l6: 'That is over $38,000, gone to a number most people never read.',
+  l7: 'Check your fees. This is The Money Lab.',
+};
+let SCHED = null;   // filled from schedule.json (written by build.sh after the voice is made)
+const subTimes = () => {
+  const out = []; let prevEnd = 0;
+  for (const id of Object.keys(PLAN)) {
+    const s = SCHED && SCHED[id];
+    const t0 = s ? s.t0 : Math.max(PLAN[id], prevEnd + .25);
+    const t1 = s ? s.t1 : t0 + LINES[id].split(' ').length / 2.5;
+    out.push({ id, t0, t1: Math.max(t1 + .6, t0 + 1.8), text: LINES[id] }); prevEnd = t1;
+  }
+  for (let i = 0; i < out.length - 1; i++) out[i].t1 = Math.min(out[i].t1, out[i + 1].t0 - .05);
+  return out;
+};
+
+const T = { scan1: 3.2, scan1End: 12.2, hush: 12.6, turn: 13.6, scan2End: 19.6, gap: 20.6, crt: 26.6, title: 27.4, end: 31.2 };
+// scan front along +x, advancing in surges on the beat (ease-out push per beat + steady drift)
+const surge = (t, t0, t1, x0, x1) => {
+  if (t <= t0) return x0 - 50;
+  const n = (t1 - t0) / BEAT, k = (t - t0) / BEAT, i = Math.floor(k), f = k - i;
+  const steps = Math.min(n, i + eo(f * 1.6));
+  return lerp(x0, x1, clamp(.75 * steps / n + .25 * (t - t0) / (t1 - t0), 0, 1.4));
+};
+const S1 = t => surge(t, T.scan1, T.scan1End, -11, 11);
+const S2 = t => surge(t, T.turn, T.scan2End, -11, 11);
+const scanTerms = d => d < 0 ? 0 : 1.8 * Math.exp(-(d * d) / .05) + .7 * Math.exp(-d / .9) + .28 * Math.exp(-d / 7) + .14;
+
+// ---------- events for the mixer ----------
+const EV = [{ t: .4, type: 'ping' }, { t: 1.6, type: 'ping' }];
+for (let t = T.scan1; t < T.scan1End; t += BEAT) EV.push({ t, type: 'surge', pan: -.6 + 1.2 * seg(t, T.scan1, T.scan1End) });
+for (let t = T.turn; t < T.scan2End; t += BEAT) EV.push({ t, type: 'surge', pan: -.6 + 1.2 * seg(t, T.turn, T.scan2End) });
+const barX = i => -9.5 + i;
+for (let i = 0; i < YEARS; i++) {
+  // time the first scan's front reaches each bar (sampled), for a tick per lit slab
+  for (let t = T.scan1; t < T.scan1End + 2; t += 1 / 48) if (S1(t) >= barX(i)) { EV.push({ t, type: 'tick', pan: barX(i) / 11, i }); break; }
+}
+EV.push({ t: T.hush, type: 'hush' }, { t: T.turn, type: 'turn' }, { t: T.turn + .4, type: 'groan' },
+        { t: T.gap, type: 'gapping' }, { t: T.crt, type: 'crt' }, { t: 29.4, type: 'finalping' });
+window.EV = EV.sort((a, b) => a.t - b.t);
+
+// ---------- camera (one world -> screen function) ----------
+const key = [ // t, cx, cy, cz, lookY, focal
+  [0, 0, 1.0, 1.6, .5, 1.25], [3.0, 0, 1.2, 1.2, .6, 1.25], [4.6, -2.5, 4.6, -3.2, 3.0, .95],
+  [12.6, 1.2, 4.8, -3.6, 3.2, .95], [13.6, 1.2, 4.8, -3.6, 3.2, .95], [20.6, -.8, 4.6, -3.0, 3.2, 1.0],
+  [24.0, 6.4, 4.2, 1.2, 3.2, 1.35], [26.6, 6.8, 4.4, 1.8, 3.3, 1.4], [31.8, 0, 7, -12, 2.6, .9]];
+function cam(t) {
+  let i = 0; while (i < key.length - 2 && t > key[i + 1][0]) i++;
+  const a = key[i], b = key[i + 1], k = eio(seg(t, a[0], b[0]));
+  return { x: lerp(a[1], b[1], k), y: lerp(a[2], b[2], k), z: lerp(a[3], b[3], k), ly: lerp(a[4], b[4], k), f: lerp(a[5], b[5], k) };
+}
+let C;
+const proj = (x, y, z) => {
+  const dz = Math.max(z - C.z, .05), s = C.f * H / dz;
+  const pitch = (C.y - C.ly) / 10; // look slightly down
+  return [W / 2 + (x - C.x) * s, H * .58 - (y - C.y) * s - pitch * H * .5, s];
+};
+
+// ---------- drawing helpers ----------
+const line = (pts, col, wpx = 1) => { g.strokeStyle = col; g.lineWidth = wpx; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); };
+function scanText(txt, x, y, t, t0, font, col, dur = .55) {
+  // every text is written by a scan bar: a clip that grows left to right with a 1 px bright edge
+  if (t < t0) return 0;
+  g.font = font; const w = g.measureText(txt).width, k = eo(seg(t, t0, t0 + dur));
+  g.save(); g.beginPath(); g.rect(x - 2, y - 80 * U, (w + 4) * k, 120 * U); g.clip();
+  g.fillStyle = col; g.fillText(txt, x, y); g.restore();
+  if (k < 1) { g.fillStyle = '#fff'; g.fillRect(x + w * k, y - 30 * U, 1.5, 38 * U); }
+  return w;
+}
+const mono = px => `400 ${px * 1.2 * U}px JBM, monospace`;
+const thin = (px, wgt = 200) => `${wgt} ${px * U}px Plex, sans-serif`;
+const tracked = s => s.split('').join(' ');
+
+// ---------- scene ----------
+const TARGET = [0, 0, 6];          // the hidden 1%: the one warm element
+function ground(t) {
+  // survey grid on the ground, lit by the scans; ahead of the front it does not exist
+  for (let gx = -12; gx <= 12; gx += 1) {
+    for (let gz = 2; gz < 18; gz += 1) {
+      const b = Math.max(scanTerms(S1(t) - gx), scanTerms(S2(t) - gx) * .9, radial(t, gx, gz) * .8);
+      if (b <= 0) continue;
+      const a = proj(gx, 0, gz), c = proj(gx + 1, 0, gz), d = proj(gx, 0, gz + 1);
+      const al = clamp(b * .16 * (1 - (gz - 2) / 18));
+      line([a, c], rgba(ECHO, al)); line([a, d], rgba(ECHO, al * .8));
+    }
+  }
+}
+function radial(t, x, z) {  // the opening ping: the target is the source of the first light
+  let b = 0;
+  for (const t0 of [.4, 1.6]) {
+    if (t < t0) continue;
+    const Rr = (t - t0) * 6.5, d = Rr - Math.hypot(x - TARGET[0], z - TARGET[2]);
+    b = Math.max(b, (d < 0 ? 0 : 1.6 * Math.exp(-d * d / .08) + .5 * Math.exp(-d / 1.2)) * Math.exp(-(t - t0) / 3));
+  }
+  return b;
+}
+function rings(t) {
+  for (const t0 of [.4, 1.6, 29.4]) {
+    if (t < t0) continue;
+    const age = t - t0;
+    for (let k = 0; k < 3; k++) {
+      const r = age * 6.5 - k * .7; if (r <= 0) continue;
+      const pts = []; for (let a = 0; a <= 64; a++) { const th = a / 64 * Math.PI * 2; pts.push(proj(TARGET[0] + Math.cos(th) * r, 0, TARGET[2] + Math.sin(th) * r)); }
+      line(pts, rgba(ECHO, (.55 - k * .15) * Math.exp(-age / 2.2)), 1.4 * U);
+    }
+  }
+}
+function target(t) {
+  const vis = seg(t, .25, .45) * (1 - seg(t, T.turn, T.turn + 1.2) * .85);
+  if (vis <= 0) return;
+  const [x, y, s] = proj(TARGET[0], 0, TARGET[2]);
+  const pulse = 1 + .15 * Math.exp(-((t - .4) % 1.2) * 4);
+  const r = 10 * U * pulse;
+  const grd = g.createRadialGradient(x, y, 0, x, y, r * 6); grd.addColorStop(0, rgba(WARM, .55 * vis)); grd.addColorStop(1, rgba(WARM, 0));
+  g.fillStyle = grd; g.beginPath(); g.arc(x, y, r * 6, 0, 7); g.fill();
+  g.fillStyle = rgba(WARM, vis); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  if (t < 4.6) {
+    g.globalAlpha = vis * (1 - seg(t, 4.2, 4.6));
+    line([[x + 14 * U, y - 14 * U], [x + 90 * U, y - 90 * U], [x + 200 * U, y - 90 * U]], rgba(ECHO, .7), 1);
+    scanText(tracked('TARGET  ·  ANNUAL FEE'), x + 100 * U, y - 100 * U, t, .9, mono(16), T2);
+    scanText('1%', x + 100 * U, y - 30 * U, t, 1.2, thin(64), rgba(WARM, 1));
+    g.globalAlpha = 1;
+  }
+}
+const height = v => v / TOP * 7.4;
+function bars(t) {
+  const s1 = S1(t), s2 = S2(t);
+  for (let i = 0; i < YEARS; i++) {
+    const x = barX(i), y1 = noFee(i + 1), y2 = withFee(i + 1);
+    const b1 = scanTerms(s1 - x); if (b1 <= 0) continue;
+    const rew = s2 - x > 0 ? eio(seg(s2 - x, 0, 1.4)) : 0;      // second scan rewrites the slab in place
+    const hNow = lerp(height(y1), height(y2), rew);
+    const bright = Math.max(b1, scanTerms(s2 - x) * 1.1);
+    const w = .32, z0 = 10, z1 = 10.6;
+    const q = (yy, zz, dx) => proj(x + dx, yy, zz);
+    // opaque near-black silhouette, lit only by the scan terms
+    const f0 = q(0, z0, -w), f1 = q(0, z0, w), f2 = q(hNow, z0, w), f3 = q(hNow, z0, -w);
+    g.fillStyle = `rgba(${10 + 22 * clamp(bright)},${14 + 30 * clamp(bright)},${20 + 40 * clamp(bright)},1)`;
+    g.beginPath(); [f0, f1, f2, f3].forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fill();
+    const top = [q(hNow, z0, -w), q(hNow, z0, w), q(hNow, z1, w), q(hNow, z1, -w), q(hNow, z0, -w)];
+    // echo edges + cold rim (the subject never sinks into black)
+    const ea = clamp(.25 + .45 * bright);
+    line([f0, f3, f2, f1], rgba(ECHO, ea), 1.3 * U); line(top, rgba(ECHO, ea), 1.3 * U);
+    line([f2, q(hNow, z1, w), q(0, z1, w)], rgba(ECHO, ea * .55), 1 * U);
+    // slab seams: one per $20k, contour-like
+    for (let v = 20000; v < (rew ? lerp(y1, y2, rew) : y1); v += 20000) { const yy = height(v); line([q(yy, z0, -w), q(yy, z0, w)], rgba(ECHO, ea * .35), 1); }
+    // ghost echo of the old height after the rewrite; on the last bar the lost part is the warm target
+    if (rew > 0) {
+      const gh = height(y1), last = i === YEARS - 1 && t > T.gap - 1.5;
+      const col = last ? rgba(WARM, .9 * seg(t, T.gap - 1.5, T.gap)) : rgba(ECHO, .35 * Math.exp(-(t - T.turn) / 6));
+      g.setLineDash([5 * U, 5 * U]); line([q(hNow, z0, -w), q(gh, z0, -w), q(gh, z0, w), q(hNow, z0, w)], col, 1.2 * U); g.setLineDash([]);
+    }
+  }
+}
+function readings(t) {
+  // fixed readout, top left, next to nothing but the scan
+  if (t > T.scan1 + .2 && t < T.crt) {
+    g.globalAlpha = 1 - seg(t, T.crt - .4, T.crt);
+    scanText(tracked('SCAN 01  ·  NEST EGG $100,000  ·  RETURN 4.0% / YR  ·  HYPOTHETICAL'), 64 * U, 70 * U, t, T.scan1 + .3, mono(15), T2, 1.2);
+    if (t > T.turn) scanText(tracked('SCAN 02  ·  SAME, MINUS 1.0% ANNUAL FEE'), 64 * U, 104 * U, t, T.turn + .2, mono(15), T2, 1.0);
+    g.globalAlpha = 1;
+  }
+  // year 20 readings beside the last bar, with a thin leader line
+  const x20 = barX(YEARS - 1);
+  if (S1(t) > x20 && t < T.crt) {
+    const tA = T.scan1End - .4, top = proj(x20 + .32, height(TOP), 10);
+    const fade = 1 - seg(t, T.crt - .4, T.crt);
+    g.globalAlpha = fade * (t > T.turn + 4 ? .45 : 1);
+    const tx = top[0] - 0.64 * top[2] - 330 * U;
+    line([[top[0] - 0.64 * top[2], top[1]], [tx + 300 * U, top[1] - 40 * U], [tx, top[1] - 40 * U]], rgba(ECHO, .7), 1);
+    scanText(tracked('YEAR 20  ·  NO FEE'), tx, top[1] - 52 * U, t, tA, mono(15), T2);
+    scanText(fmt(TOP), tx, top[1] + 8 * U, t, tA + .3, thin(52), T1);
+    g.globalAlpha = 1;
+  }
+  if (S2(t) > x20 + 1.2 && t < T.crt) {
+    const fade = 1 - seg(t, T.crt - .4, T.crt), low = proj(x20 + .32, height(LOW), 10);
+    g.globalAlpha = fade;
+    const lx = low[0] - 0.64 * low[2] - 330 * U;
+    line([[low[0] - 0.64 * low[2], low[1]], [lx + 300 * U, low[1] + 30 * U], [lx, low[1] + 30 * U]], rgba(ECHO, .7), 1);
+    scanText(tracked('YEAR 20  ·  WITH 1% FEE'), lx, low[1] + 22 * U, t, T.scan2End - .2, mono(15), T2);
+    scanText(fmt(LOW), lx, low[1] + 80 * U, t, T.scan2End + .1, thin(52), T1);
+    g.globalAlpha = 1;
+  }
+  // the comparison held still: the gap, the one warm reading
+  if (t > T.gap && t < T.crt) {
+    g.globalAlpha = 1 - seg(t, T.crt - .4, T.crt);
+    const x = 64 * U, y = H * .36;
+    g.fillStyle = 'rgba(0,0,0,.55)'; g.beginPath(); g.roundRect(x - 24 * U, y - 70 * U, 620 * U, 250 * U, 14 * U); g.fill();
+    scanText(tracked('COST OF THE FEE  ·  20 YEARS'), x, y - 30 * U, t, T.gap + .1, mono(16), T2);
+    scanText('−' + fmt(GAP), x, y + 90 * U, t, T.gap + .4, thin(120, 200), rgba(WARM, 1), .8);
+    scanText(tracked('HYPOTHETICAL · FEE TAKEN FROM THE RETURN'), x, y + 150 * U, t, T.gap + 1.0, mono(14), T3);
+    g.globalAlpha = 1;
+  }
+}
+function crt(t) {
+  if (t < T.crt) return;
+  // a line opens into a monitor (CRT to scan, reversed), then the picture is written line by line
+  const k = eo(seg(t, T.crt, T.crt + .6)), out = seg(t, T.end - .7, T.end);
+  const cw = 620 * U, chh = 620 * U * k, cx = W * .44 - cw / 2, cy = H * .44 - chh / 2;
+  g.fillStyle = '#05080b'; g.fillRect(cx - 10 * U, cy - 10 * U, cw + 20 * U, chh + 20 * U);
+  line([[cx - 10 * U, cy - 10 * U], [cx + cw + 10 * U, cy - 10 * U], [cx + cw + 10 * U, cy + chh + 10 * U], [cx - 10 * U, cy + chh + 10 * U], [cx - 10 * U, cy - 10 * U]], rgba(ECHO, .6 * (1 - out)), 1.2 * U);
+  if (k >= 1 && IMG.complete && IMG.naturalWidth) {
+    const rows = 120, done = Math.floor(rows * eo(seg(t, T.crt + .6, T.crt + 2.0))), rh = cw / rows;
+    for (let r = 0; r < done; r++) {
+      const jitter = (1 - seg(t, T.crt + .6, T.crt + 2.4)) * Math.sin(r * 12.9898 + Math.floor(t * 24) * 0) * 6 * U;
+      g.drawImage(IMG, 0, r / rows * IMG.naturalHeight, IMG.naturalWidth, IMG.naturalHeight / rows, cx + jitter, cy + r * rh, cw, rh + .5);
+    }
+    if (done < rows) { g.fillStyle = '#fff'; g.fillRect(cx, cy + done * rh, cw, 1.5); }
+    // scanlines (static, no changing grain)
+    g.fillStyle = 'rgba(0,0,0,.18)'; for (let y = cy; y < cy + chh; y += 4 * U) g.fillRect(cx, y, cw, 1.4 * U);
+  }
+  if (out > 0) { g.fillStyle = `rgba(0,0,0,${out})`; g.fillRect(cx - 12 * U, cy - 12 * U, cw + 24 * U, chh + 24 * U); }
+  // one thin title per film, never centred
+  if (t > T.title) {
+    g.globalAlpha = 1 - out;
+    scanText('The Money Lab', cx + cw + 60 * U, H * .44 - 10 * U, t, T.title, thin(66), T1, .7);
+    scanText(tracked('EARN · INVEST · GROW'), cx + cw + 62 * U, H * .44 + 40 * U, t, T.title + .5, mono(16), T3, .7);
+    g.globalAlpha = 1;
+  }
+}
+function subtitles(t) {
+  for (const s of subTimes()) {
+    if (t < s.t0 || t > s.t1) continue;
+    const x = 72 * U, y = H - 92 * U;
+    g.font = `400 ${30 * U}px Plex, sans-serif`; const w = g.measureText(s.text).width;
+    g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.roundRect(x - 26 * U, y - 46 * U, w + 56 * U, 70 * U, 10 * U); g.fill();
+    g.fillStyle = rgba(ECHO, .8); g.fillRect(x - 14 * U, y - 34 * U, 1, 46 * U);
+    scanText(s.text, x, y, t, s.t0, `400 ${30 * U}px Plex, sans-serif`, T1, .35);
+  }
+}
+function post() {
+  const v = g.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+
+window.render = (t) => {
+  C = cam(t);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  ground(t); rings(t);
+  g.globalCompositeOperation = 'source-over';
+  bars(t); target(t);
+  // the scan front itself: a thin white plane edge, faded near the lens
+  for (const [S, a, b] of [[S1(t), T.scan1, T.scan1End + .8], [S2(t), T.turn, T.scan2End + .8]]) {
+    if (t < a || t > b) continue;
+    const p0 = proj(S, 0, 8.5), p1 = proj(S, 0, 13), p2 = proj(S, 8, 13), p3 = proj(S, 8, 8.5);
+    const fade = seg(t, a, a + .3) * (1 - seg(t, b - .8, b));
+    g.globalCompositeOperation = 'lighter';
+    line([p0, p1, p2], `rgba(255,255,255,${.5 * fade})`, 1.6 * U); line([p0, p3], `rgba(255,255,255,${.18 * fade})`, 1);
+    g.globalCompositeOperation = 'source-over';
+  }
+  readings(t);
+  if (t > T.crt) { g.fillStyle = `rgba(0,0,0,${.9 * seg(t, T.crt, T.crt + .6)})`; g.fillRect(0, 0, W, H); }
+  crt(t);
+  // the end: echoes fade back to black
+  if (t > T.end) { g.fillStyle = `rgba(0,0,0,${seg(t, T.end, T.end + .6)})`; g.fillRect(0, 0, W, H); }
+  subtitles(t); post();
+};
+
+// texts the viewer must read, for readcheck (subtitles are checked through the .srt)
+window.TEXTS = (t) => {
+  const out = [];
+  if (t > 1.2 && t < 4.2) out.push({ id: 'target', text: 'TARGET · ANNUAL FEE 1%', x0: W * .5, y0: H * .3, x1: W * .7, y1: H * .45 });
+  if (t > T.scan1 + 1.5 && t < T.crt - .4) out.push({ id: 'hdr1', text: 'SCAN 01 · NEST EGG $100,000 · RETURN 4.0% / YR · HYPOTHETICAL', x0: 64 * U, y0: 50 * U, x1: 900 * U, y1: 76 * U });
+  if (t > T.turn + 1.2 && t < T.crt - .4) out.push({ id: 'hdr2', text: 'SCAN 02 · SAME, MINUS 1.0% ANNUAL FEE', x0: 64 * U, y0: 80 * U, x1: 700 * U, y1: 106 * U });
+  if (t > T.gap + .9 && t < T.crt - .4) out.push({ id: 'gap', text: 'COST OF THE FEE · 20 YEARS −' + fmt(GAP), x0: 64 * U, y0: H * .3, x1: 640 * U, y1: H * .52 });
+  if (t > T.title + .7 && t < T.end - .7) out.push({ id: 'title', text: 'The Money Lab', x0: W * .78, y0: H * .38, x1: W * .98, y1: H * .46 });
+  return out;
+};
+
+const IMG = new Image(); IMG.src = 'avatar.png';
+Promise.all([
+  fetch('schedule.json').then(r => r.ok ? r.json() : null).catch(() => null).then(s => { SCHED = s; }),
+  new Promise(r => { IMG.onload = r; IMG.onerror = r; }),
+  document.fonts.load(thin(40)).catch(() => 0), document.fonts.load(mono(16)).catch(() => 0),
+]).then(() => {
+  window.READY = true;
+  const qt = new URLSearchParams(location.search).get('t');   // preview helper: ?t=12 draws that frame
+  if (qt !== null) window.render(+qt);
+});
+</script></body></html>

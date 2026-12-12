@@ -10,3 +10,6 @@ __pycache__/
 films/*/out/
 films/*/voices/
 films/*/*.mp4
+films/*/fonts/
+films/*/schedule.json
+films/*/events.json

@@ -1,0 +1,19 @@
+{
+  "test": true,
+  "publish_date": "2026-12-12-test",
+  "topic": "The hidden cost of a 1% investment fee",
+  "category": "money-mistakes-and-scams",
+  "style": "dark-documentary",
+  "titles": ["The Hidden 1% That Eats $38,501", "A 1% Fee, Scanned Over 20 Years", "What a 1% Fee Really Costs"],
+  "recommended_title_index": 0,
+  "title_reason": "Concrete number, matches the film's single reveal.",
+  "description": "A radar scan searches a hypothetical $100,000 nest egg growing at 4% a year for 20 years, then scans it again with a 1% annual fee. Same money, same years: the fee version ends about $38,501 lower.\n\nThis is a 30-second test film for The Money Lab. The example is simplified (the fee is taken from the return) and is not a forecast; real returns, fees and taxes vary.",
+  "chapters": [],
+  "tags": ["investment fees", "1 percent fee", "compound interest", "personal finance", "the money lab"],
+  "hashtags": ["#investing", "#personalfinance"],
+  "sources": [],
+  "playlist": "money-basics",
+  "thumbnail_concepts": [{"emotion": "discovery", "metaphor": "a radar scan finds a small glowing 1% in the dark", "elements": ["radar rings"], "text": "THE HIDDEN 1%"}],
+  "review_times": [1.0, 2.4, 6.0, 9.0, 11.6, 13.0, 15.5, 18.0, 20.2, 22.5, 25.0, 27.0, 28.6, 30.2],
+  "duration_estimate": 31.8
+}

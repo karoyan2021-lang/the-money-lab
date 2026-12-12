@@ -1,0 +1,9 @@
+[
+ {"id": "l1", "t": 0.6,  "text": "Somewhere in this portfolio, a one percent fee is hiding.", "voice": "am_michael", "speed": 0.95, "asr": "Somewhere in this portfolio, a 1% fee is hiding."},
+ {"id": "l2", "t": 4.0,  "text": "Say you invest one hundred thousand dollars at four percent a year.", "voice": "am_michael", "speed": 0.95, "asr": "Say you invest $100,000 at 4% a year."},
+ {"id": "l3", "t": 8.6,  "text": "After twenty years, it grows to about two hundred nineteen thousand.", "voice": "am_michael", "speed": 0.95, "asr": "After 20 years, it grows to about 219,000."},
+ {"id": "l4", "t": 14.0, "text": "Now add a one percent yearly fee.", "voice": "am_michael", "speed": 0.95, "asr": "Now add a 1% yearly fee."},
+ {"id": "l5", "t": 17.0, "text": "It ends near one hundred eighty-one thousand.", "voice": "am_michael", "speed": 0.95, "asr": "It ends near 181,000."},
+ {"id": "l6", "t": 21.0, "text": "That is over thirty-eight thousand dollars, gone to a number most people never read.", "voice": "am_michael", "speed": 0.95, "asr": "That is over $38,000, gone to a number most people never read."},
+ {"id": "l7", "t": 26.8, "text": "Check your fees. This is The Money Lab.", "voice": "am_michael", "speed": 0.95}
+]

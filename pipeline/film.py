@@ -75,6 +75,8 @@ def do_smoke(film: Path) -> dict:
 
 
 def do_stills(film: Path) -> dict:
+    if (film / "prepare.sh").exists():
+        sh(["sh", str(film / "prepare.sh")], cwd=film)
     meta = json.loads((film / "meta.json").read_text()) if (film / "meta.json").exists() else {}
     times = meta.get("review_times") or []
     prev = DATA / "previews" / film.name
@@ -100,13 +102,13 @@ def do_stills(film: Path) -> dict:
 def do_ready(film: Path) -> dict:
     meta = json.loads((film / "meta.json").read_text())
     date = meta["publish_date"]
-    if (history_for(date) or {}).get("main_post_id"):
+    if not meta.get("test") and (history_for(date) or {}).get("main_post_id"):
         return {"skipped": "already scheduled", "date": date}
     sh(["sh", str(film / "build.sh")], cwd=film)
     mp4 = next((p for p in film.glob("*.mp4")), None)
     if not mp4:
         raise QualityStop("build.sh produced no <name>.mp4 in the film folder")
-    report = qa.check_video(mp4, "film")
+    report = qa.check_video(mp4, "any" if meta.get("test") else "film")
     # thumbnail: the film's own poster frame + Cloudflare variants, avatar composited on top
     work = ROOT / "work" / film.name
     work.mkdir(parents=True, exist_ok=True)
