@@ -1,10 +1,10 @@
 {
   "cloudflare": {
-    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-4b",
+    "background": "cloudflare @cf/black-forest-labs/flux-2-klein-9b",
     "errors": []
   },
   "pixabay": {
-    "background": "pixabay https://pixabay.com/photos/money-cash-coins-payment-debt-5885626/",
+    "background": "pixabay https://pixabay.com/photos/finance-money-business-receipts-8206242/",
     "errors": []
   },
   "procedural": {
