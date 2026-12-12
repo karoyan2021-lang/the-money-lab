@@ -196,7 +196,7 @@ table.fee tr.tot td{font-size:30px;font-weight:900;border-bottom:none}
     <div id="gov">Federal Trade Commission &nbsp;&middot;&nbsp; Consumer Advice &nbsp;&middot;&nbsp; Job scams</div>
     <div class="hyp" style="margin-bottom:8px">The FTC's rule</div>
     <div class="big" id="rule" data-read="rule">Never pay to get a job.</div>
-    <div class="card" id="rule2" data-read="rule2">A lot of money, fast, for very little work? The FTC calls that almost certainly a scam.</div>
+    <div class="card" id="rule2" data-read="rule2">Big money, fast, for little work? The FTC: almost certainly a scam.</div>
    </div>
    <!-- outro -->
    <div class="scene" id="sc-outro">
@@ -448,6 +448,14 @@ Promise.all([
   const sc = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${sc})`;
   window.READY = true;
   const qs = new URLSearchParams(location.search), qt = qs.get('t'); window.render(qt !== null ? +qt : 0);
+  if (qs.has('rc')) {   // debugging aid: the library's reading-time check, run in the page
+    const seen = {}, partial = {}; const need = x => Math.max(1.5, [...x].filter(c => !/\s/.test(c)).length / 15 + 1.5);
+    for (let t = 0; t <= window.DUR; t += .1) { window.render(t); const vis = new Set();
+      for (const b of window.TEXTS(t)) { const k = b.id + '|' + b.text;
+        if (!(b.x0 >= 0 && b.y0 >= 0 && b.x1 <= 1920 && b.y1 <= 1080)) { partial[k] ??= t; continue; }
+        vis.add(k); const q = seen[k] ??= { t0: t, run: 0, done: false }; if (!q.done) q.run = t + .1 - q.t0; }
+      for (const k in seen) if (!vis.has(k)) seen[k].done = true; }
+    document.body.innerHTML = '<pre>EVDUMP' + JSON.stringify({ seen: Object.entries(seen).map(([k, v]) => [k, +v.t0.toFixed(1), +v.run.toFixed(1), +need(k.split('|')[1]).toFixed(1)]), partial: Object.keys(partial).filter(k => !seen[k]) }) + 'EVDUMP</pre>'; return; }
   if (qs.has('ev')) document.body.innerHTML = '<pre>EVDUMP' + JSON.stringify({ dur: window.DUR, ev: window.EV }) + 'EVDUMP</pre>';   // debugging aid
 });
 </script></body></html>

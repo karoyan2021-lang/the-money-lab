@@ -27,8 +27,6 @@ os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
 json.dump(cues, open(os.path.join(HERE, "out", "cues.json"), "w"), indent=1)
 CH = [("s1", "Typing \"make money online\""), ("p1", "Prolific: paid studies"), ("f1", "Fiverr: sell a service"), ("u1", "Upwork: pitch for jobs"),
       ("e1", "Etsy: sell what you make"), ("c1", "What all four have in common"), ("c3", "The FTC's one rule"), ("o1", "Which one to try first")]
-mp = os.path.join(HERE, "meta.json"); meta = json.load(open(mp))
-meta["chapters"] = [{"t": 0, "title": "Four sites that actually pay"}] + [{"t": int(sched[i]["t0"]), "title": t} for i, t in CH]
-meta["duration_estimate"] = round(total)
-json.dump(meta, open(mp, "w"), indent=1, ensure_ascii=False)
+chapters = [{"t": 0, "title": "Four sites that actually pay"}] + [{"t": int(sched[i]["t0"]), "title": t} for i, t in CH]
+json.dump(chapters, open(os.path.join(HERE, "out", "chapters.json"), "w"), indent=1)   # measured chapter times, read by pipeline/film.py
 print(f"schedule ok: {total:.1f}s, pause stretch {stretch:.2f}")

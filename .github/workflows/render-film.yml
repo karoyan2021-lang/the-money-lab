@@ -94,4 +94,5 @@ jobs:
           git add data
           git diff --cached --quiet && exit 0
           git commit -m "film render: $(python3 -c "import json;d=json.load(open('data/films.json'));print(', '.join(f'{k}={v[\"state\"]}' for k,v in list(d.items())[-3:]))" 2>/dev/null || echo update)"
+          git stash -u -q || true   # a build may leave changed or new files outside data/
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done

@@ -105,7 +105,8 @@ def do_ready(film: Path) -> dict:
     if not meta.get("test") and (history_for(date) or {}).get("main_post_id"):
         return {"skipped": "already scheduled", "date": date}
     sh(["sh", str(film / "build.sh")], cwd=film)
-    meta = json.loads((film / "meta.json").read_text())   # a build may write measured values (chapter times) into meta.json
+    if (film / "out" / "chapters.json").exists():   # chapter times measured from the finished narration
+        meta["chapters"] = json.loads((film / "out" / "chapters.json").read_text())
     mp4 = next((p for p in film.glob("*.mp4")), None)
     if not mp4:
         raise QualityStop("build.sh produced no <name>.mp4 in the film folder")
