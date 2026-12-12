@@ -113,6 +113,8 @@ def do_ready(film: Path) -> dict:
     work = ROOT / "work" / film.name
     work.mkdir(parents=True, exist_ok=True)
     poster = film / "poster.jpg"
+    if not CONFIG["thumbnail"].get("use_poster", False):
+        poster = film / "-no-poster-"
     thumbs = thumbnail.make_thumbnails(meta.get("thumbnail_concepts", []), work,
                                        poster=poster if poster.exists() else None)
     scenes = [{"type": "chapter", "start": c["t"], "on_screen": {"title": c["title"]}} for c in meta.get("chapters", [])]

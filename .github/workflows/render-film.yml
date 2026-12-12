@@ -62,7 +62,7 @@ jobs:
 
       - name: Install Lemo-Opuscar (core, voice, music)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng fonts-noto-color-emoji > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng fonts-noto-color-emoji tesseract-ocr > /dev/null
           sh tools/lemo-setup.sh | tail -2
           sh tools/lemo-setup.sh deps voice music | tail -3
           git -C "$LEMO_OPUSCAR_HOME" rev-parse --short HEAD

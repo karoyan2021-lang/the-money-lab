@@ -284,6 +284,24 @@ def _score(img: Image.Image, concept: dict, has_avatar: bool) -> float:
     return round(s, 2)
 
 
+def _ocr_ok(img: Image.Image, text: str) -> bool:
+    """Is the AI-written headline spelled right? Tesseract OCR; every headline word must be read exactly."""
+    import subprocess, tempfile, re as _re
+    with tempfile.NamedTemporaryFile(suffix=".png") as tmp:
+        img.convert("L").save(tmp.name)
+        try:
+            out = subprocess.run(["tesseract", tmp.name, "-", "--psm", "11"], capture_output=True, text=True,
+                                 timeout=60).stdout
+        except Exception as exc:
+            log.warning("OCR not available (%s): AI headline counts as unchecked", exc)
+            return False
+    read = set(_re.findall(r"[A-Z0-9$%']+", out.upper()))
+    words = [w for w in _re.findall(r"[A-Z0-9$%']+", text.upper()) if len(w) > 1]
+    ok = all(w in read for w in words)
+    log.info("OCR headline check %r -> %s (read %s)", text, ok, sorted(read)[:20])
+    return ok
+
+
 def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = None) -> dict:
     force = os.environ.get("THUMB_FORCE", "")  # test only: "pixabay" or "procedural" skips the earlier stages
     use_cf = bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")) and not force
@@ -319,12 +337,16 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
         img = (bg.resize((W, H), Image.LANCZOS) if bg else _procedural_bg(seed)).convert("RGB")
         if av is not None:
             _place_avatar(img, av)
-        if not (c.get("ai_text") and source.startswith("cloudflare")):
+        text_ok = True
+        if c.get("ai_text") and source.startswith("cloudflare"):
+            text_ok = _ocr_ok(img, c.get("text", ""))  # misspelled AI headline -> this variant is not chosen
+        else:
             _draw_text(img, c.get("text", ""))
         path = out_dir / f"thumb_{i + 1}.jpg"
         img.save(path, "JPEG", quality=90)
-        variants.append({"file": path.name, "concept": c, "score": _score(img, c, av is not None),
-                         "background": source})
+        score = _score(img, c, av is not None) + (3 if source.startswith("cloudflare") else 0) - (0 if text_ok else 100)
+        variants.append({"file": path.name, "concept": c, "score": round(score, 2), "background": source,
+                         "text_ok": text_ok})
     best = max(variants, key=lambda v: v["score"])
     log.info("Thumbnail variants: %s -> chose %s", [(v["file"], v["score"]) for v in variants], best["file"])
     return {"variants": variants, "chosen": best["file"], "avatar_used": av is not None, "errors": errors}

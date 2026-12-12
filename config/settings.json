@@ -52,7 +52,8 @@
       "@cf/black-forest-labs/flux-1-schnell"
     ],
     "use_avatar": false,
-    "text_style": "lab"
+    "text_style": "lab",
+    "use_poster": false
   },
   "publish": {
     "scheduled_mode": "render_test",
@@ -61,7 +62,7 @@
     "contains_synthetic_media": false,
     "made_for_kids": false,
     "min_lead_minutes": 20,
-    "film_mode": "render_only"
+    "film_mode": "daily"
   },
   "playlists": {
     "money-basics": "Money Basics",
