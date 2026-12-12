@@ -137,8 +137,10 @@ def do_ready(film: Path) -> dict:
     elif mode == "zernio_private_test":
         result = publish.zernio_schedule("test", mp4, work / thumbs["chosen"], md, None, None, date, visibility="private")
     shutil.copy2(mp4, ROOT / "work" / mp4.name)
-    if meta.get("test") and mp4.stat().st_size < 20_000_000:   # short test films are kept in the repo to watch
-        shutil.copy2(mp4, prev / f"{film.name}.mp4")
+    # a light 720p preview of every film is kept in the repo so it can be watched without Actions access
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", "scale=1280:-2", "-c:v", "libx264",
+                    "-crf", "28", "-preset", "veryfast", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                    str(prev / f"{film.name}.mp4")], check=False)
     upsert_history(date, topic=meta.get("topic"), style=meta.get("style"), category=meta.get("category"),
                    title=md["title"], film=film.name, mode=mode, qa={k: report[k] for k in ("duration", "lufs")})
     return {"qa": report, "title": md["title"], "publish": result, "mode": mode}
