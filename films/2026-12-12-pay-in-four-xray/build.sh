@@ -8,7 +8,7 @@ cd "$LIB"
 PY=$LIB/.venv/bin/python
 $PY core/audio/sampler.py --need "$HERE/mix.py" || echo "sample libraries not fetched up front; mix.py falls back if needed"
 $PY core/tts/tts.py "$HERE/lines.json" "$HERE/voices"
-$PY core/tts/asr_check.py "$HERE/lines.json" "$HERE/voices"
+$PY "$HERE/../../tools/asr_gate.py" "$HERE/lines.json" "$HERE/voices"
 node core/render/events.mjs "$HERE"
 node core/render/readcheck.mjs "$HERE" --step 0.1
 $PY "$HERE/mix.py"

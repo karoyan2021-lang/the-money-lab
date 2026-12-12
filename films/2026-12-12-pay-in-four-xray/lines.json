@@ -43,23 +43,21 @@
  },
  {
   "id": "L8",
-  "text": "In a big national survey this fall, nearly two in five holiday shoppers said they planned to use it.",
+  "text": "In a big national survey this fall, nearly two out of five holiday shoppers said they planned to use it.",
   "voice": "am_michael",
-  "speed": 1.0,
-  "asr": "In a big national survey this fall, nearly two and five holiday shoppers said they planned to use it."
+  "speed": 1.0
  },
  {
   "id": "L9",
-  "text": "And nearly two in five of those people already figured they couldn't pay every bill in full and on time.",
+  "text": "And nearly two out of five of those people already figured they couldn't pay every bill in full and on time.",
   "voice": "am_michael",
   "speed": 1.0
  },
  {
   "id": "L10",
-  "text": "So let's scan one cart. Say it's yours, with five gifts you bought on five different days.",
+  "text": "So let's scan one shopping bag. Say it's yours, with five gifts you bought on five different days.",
   "voice": "am_michael",
-  "speed": 1.0,
-  "asr": "So let's scan one card. Say it's yours with five gifts you bought on five different days."
+  "speed": 1.0
  },
  {
   "id": "L11",
@@ -141,17 +139,15 @@
  },
  {
   "id": "L24",
-  "text": "I scanned the same cart again with two fewer plans, and now January fits.",
+  "text": "I scanned the same shopping bag again with two fewer plans, and now January fits.",
   "voice": "am_michael",
-  "speed": 1.0,
-  "asr": "I scanned the same card again with two fewer plans, and now January fits."
+  "speed": 1.0
  },
  {
   "id": "L25",
-  "text": "Buy now, pay later can be fine on its own. The trouble starts when you can't see every payment at once.",
+  "text": "A buy now, pay later plan can be fine on its own. The trouble starts when you can't see every payment at once.",
   "voice": "am_michael",
-  "speed": 1.0,
-  "asr": "By now, pay later can be fine on its own. The trouble starts when you can't see every payment at once."
+  "speed": 1.0
  },
  {
   "id": "L26",

@@ -703,7 +703,7 @@ window.render = (t) => {
             const kk = seg(t, B('L11') + i * .18, B('L11') + i * .18 + .3); if (kk > 0) { const [a, b] = w2s(view, ax, ay), [c, d] = w2s(view, bx2, by); s.strokeStyle = C.amber; s.lineWidth = 2; s.setLineDash([6, 5]); s.strokeRect(a, b, c - a, d - b); s.setLineDash([]); }
           }
         });
-        panel('p5', t, B('boxes') + .25, GIFTS.map((gf, i) => ({ t: 'row', text: `${i + 1}  ${nice(gf.date)} · $${gf.price}`, at: i * 1.0, gap: 6 })).concat([{ t: 'src', text: 'HYPOTHETICAL CART · PAY IN 4 · FIRST PAYMENT AT CHECKOUT', at: 0 }]));
+        panel('p5', t, B('boxes') + .25, GIFTS.map((gf, i) => ({ t: 'row', text: `${i + 1}  ${nice(gf.date)} · $${gf.price}`, at: i * 1.0, gap: 6 })).concat([{ t: 'src', text: 'HYPOTHETICAL BAG · PAY IN 4 · FIRST PAYMENT AT CHECKOUT', at: 0 }]));
       }
       if (after('L12')) { st.plans = 5; st.pays = 20; }
       if (after('L13') && !after('L14')) {
@@ -742,7 +742,7 @@ window.render = (t) => {
           { t: 'title', text: 'JANUARY 2027 · HYPOTHETICAL' },
           { t: 'big', text: `${JAN.length} payments`, col: C.amber },
           { t: 'big', text: `$${JAN_SUM}` },
-          { t: 'src', text: 'computed from the cart above (hypo.py)', at: .4 },
+          { t: 'src', text: 'computed from the bag above (hypo.py)', at: .4 },
         ]);
       }
       if (after('L17')) {
@@ -820,7 +820,7 @@ window.render = (t) => {
         txt(s, 'SPARE IN JANUARY · $300', a2, b2 - 14, FM(20, 1), C.green);
         st.status = after('clear') ? 'CLEAR' : 'MEASURE'; st.keys = ['RESCAN', 'MEASURE']; st.plans = 3; st.pays = 12;
         panel('p11', t, B('L24') + .2, [
-          { t: 'title', text: 'RESCAN · SAME CART − 2 PLANS' },
+          { t: 'title', text: 'RESCAN · SAME BAG − 2 PLANS' },
           { t: 'line', text: `Due in January  $${JAN_FIX_SUM}`, col: C.amber },
           { t: 'line', text: `Spare cash  $${SPARE}`, col: C.green, at: .8 },
           { t: 'src', text: 'HYPOTHETICAL · computed in hypo.py', at: .8 },
