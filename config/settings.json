@@ -54,7 +54,7 @@
     "contains_synthetic_media": false,
     "made_for_kids": false,
     "min_lead_minutes": 20,
-    "film_mode": "zernio_private_test"
+    "film_mode": "render_only"
   },
   "playlists": {
     "money-basics": "Money Basics",
