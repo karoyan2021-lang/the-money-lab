@@ -39,7 +39,7 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:STILLS": {
-    "key": "stills review|2452101",
+    "key": "stills review|2452364",
     "state": "success",
     "stills": 16,
     "readcheck_ok": true
@@ -67,7 +67,7 @@
     "mode": "render_only"
   },
   "2026-12-12-pay-in-four-xray:READY": {
-    "key": "ready run5|2452101",
+    "key": "ready run6|2452364",
     "state": "success",
     "qa": {
       "file": "pay-in-four-xray.mp4",
