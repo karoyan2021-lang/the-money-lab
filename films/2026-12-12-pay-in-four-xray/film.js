@@ -3,6 +3,7 @@
 import { clamp, lerp, seg, ss, eio, eo, back, hash } from '/core/lib.js';
 
 const W = innerWidth, H = innerHeight;
+const POSTER = new URLSearchParams(location.search).has('poster');   // poster frame: no subtitle plate
 const cv = document.getElementById('c'); cv.width = W; cv.height = H;
 const g = cv.getContext('2d');
 const SC = document.createElement('canvas'); SC.width = 1920; SC.height = 1080;   // the console screen
@@ -584,6 +585,7 @@ window.render = (t) => {
     const coinC = [bx + 52 + 34.5, 80];
     let view = { cx: lerp(0, coinC[0], zk), cy: lerp(0, coinC[1], zk), s: lerp(1.75, 5.6, zk) };
     if (zo > 0) view = { cx: lerp(view.cx, -175, zo), cy: lerp(view.cy, 10, zo), s: lerp(view.s, 2.6, zo) };
+    if (POSTER) view = { ...view, cx: view.cx - 42 * zk, cy: view.cy - 6 * zk };   // poster: coins right of the thumbnail's avatar
     img = xray(0, view, gift, { curtain: 40, belt: bx, frame: fr });
     chrome(t, st); drawImageView(img);
     curtainLine(view, 40, 1 - seg(t, 3.6, 4.4));
@@ -862,7 +864,7 @@ window.render = (t) => {
   booth(t, z, dawn, endCard);
   // vignette
   const vg = g.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-  subtitles(t);
+  if (!POSTER) subtitles(t);
 };
 window.TEXTS = (t) => { window.render(t); return TX; };
 

@@ -15,5 +15,5 @@ $PY "$HERE/mix.py"
 $PY core/render/srt.py "$HERE/out/cues.json" "$HERE/subtitles_en.srt"
 node core/render/video.mjs "$HERE" --fps 30 --workers 3 --out "$HERE/out/video.mp4"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/pay-in-four-xray.mp4" 30 1
-node core/render/still.mjs "$HERE" 9.6 --out "$HERE/out" --prefix po_ && cp "$(ls "$HERE"/out/po_*.jpg | head -1)" "$HERE/poster.jpg"
+node core/render/still.mjs "$HERE" 12.5 --q poster=1 --out "$HERE/out" --prefix po_ && cp "$(ls "$HERE"/out/po_*.jpg | head -1)" "$HERE/poster.jpg"
 echo "done: $HERE/pay-in-four-xray.mp4"
