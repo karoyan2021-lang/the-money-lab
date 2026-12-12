@@ -1,7 +1,7 @@
 [
  {
   "id": "L1",
-  "text": "You found the perfect headphones for your little brother, and checkout only asked for a quarter of the price. So where did the rest go?",
+  "text": "You found the perfect headphones for your little brother, and the store only asked you for a quarter of the price. So where did the rest go?",
   "voice": "am_michael",
   "speed": 1.0
  },
@@ -13,7 +13,7 @@
  },
  {
   "id": "L3",
-  "text": "Hey, I'm the Money Professor. I work the night shift on this lane, scanning holiday gifts for what the checkout page doesn't show you.",
+  "text": "Hey, I'm the Money Professor. I work the night shift on this lane, scanning holiday gifts for what the receipt doesn't show you.",
   "voice": "am_michael",
   "speed": 1.0
  },
@@ -133,13 +133,13 @@
  },
  {
   "id": "L23",
-  "text": "And third, put every due date into one calendar, right next to your payday.",
+  "text": "And third, put every due date into one calendar, right next to the day you get paid.",
   "voice": "am_michael",
   "speed": 1.0
  },
  {
   "id": "L24",
-  "text": "I rescanned the same cart with two fewer plans, and now January fits.",
+  "text": "I scanned the same cart again with two fewer plans, and now January fits.",
   "voice": "am_michael",
   "speed": 1.0
  },
