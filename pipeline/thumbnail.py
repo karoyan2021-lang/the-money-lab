@@ -66,18 +66,31 @@ def _pixabay_image(query: str, seed: int) -> Image.Image:
     hits = r.json().get("hits", [])
     if not hits:
         raise RuntimeError(f"Pixabay: no photos for {query!r}")
+    def ok(h):  # no people (they compete with the Professor) and no brand logos (trademarks)
+        tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
+        return not tags & BLOCK_TAGS
+    hits = [h for h in hits if ok(h)]
+    if not hits:
+        raise RuntimeError(f"Pixabay: only photos with people/brands for {query!r}")
     hit = random.Random(seed).choice(hits[:10])
     img = Image.open(io.BytesIO(requests.get(hit["largeImageURL"], timeout=60).content)).convert("RGB")
     # crop to 16:9, then tone it to the chalkboard palette so avatar and text stay readable
     tw = min(img.width, int(img.height * 16 / 9)); th = int(tw * 9 / 16)
     img = img.crop(((img.width - tw) // 2, (img.height - th) // 2, (img.width + tw) // 2, (img.height + th) // 2))
     img = img.resize((W, H), Image.LANCZOS)
+    img = img.filter(ImageFilter.GaussianBlur(3))  # soft backdrop: no small print or logos stay readable
     tint = Image.new("RGB", (W, H), CHARCOAL)
     img = Image.blend(img, tint, 0.35)
     shade = Image.linear_gradient("L").rotate(90).resize((W, H))  # darker on the left, where the avatar sits
     img = Image.composite(img, Image.blend(img, tint, 0.6), shade)
     img.info["pixabay"] = hit.get("pageURL", "")
     return img
+
+
+BLOCK_TAGS = {"woman", "women", "man", "men", "person", "people", "girl", "boy", "child", "kid", "face", "portrait",
+              "model", "lady", "businessman", "businesswoman", "business woman", "business man", "couple", "family",
+              "hand", "hands", "selfie", "mastercard", "master card", "visa", "visa card", "paypal", "apple", "amazon",
+              "google", "bitcoin logo", "logo", "brand", "american express", "amex", "nike"}
 
 
 def _photo_query(c: dict) -> str:
@@ -164,7 +177,7 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
     use_cf = bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")) and not force
     use_px = bool(os.environ.get("PIXABAY_API_KEY")) and force in ("", "pixabay")
     av = _avatar()
-    variants = []
+    variants, errors = [], []
     for i, c in enumerate(concepts[: CONFIG["thumbnail"]["variants"]]):
         seed = random.randint(1, 10_000_000)
         bg, source = None, "procedural"
@@ -175,12 +188,14 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
                 source = "cloudflare"
             except Exception as exc:
                 log.warning("Cloudflare background failed (%s); trying plan B (Pixabay)", exc)
+                errors.append(f"cloudflare: {str(exc)[:300]}")
         if bg is None and use_px:
             try:
                 bg = _pixabay_image(_photo_query(c), seed)
                 source = "pixabay " + bg.info.get("pixabay", "")
             except Exception as exc:
                 log.warning("Pixabay background failed (%s); using procedural background", exc)
+                errors.append(f"pixabay: {str(exc)[:300]}")
         if i == 0 and poster is not None:  # first variant: the film's own poster frame, so style and thumbnail match
             bg, source = Image.open(poster).convert("RGB"), "poster"
         img = (bg.resize((W, H), Image.LANCZOS) if bg else _procedural_bg(seed)).convert("RGB")
@@ -193,4 +208,4 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
                          "background": source})
     best = max(variants, key=lambda v: v["score"])
     log.info("Thumbnail variants: %s -> chose %s", [(v["file"], v["score"]) for v in variants], best["file"])
-    return {"variants": variants, "chosen": best["file"], "avatar_used": av is not None}
+    return {"variants": variants, "chosen": best["file"], "avatar_used": av is not None, "errors": errors}

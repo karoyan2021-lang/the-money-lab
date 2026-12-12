@@ -6,7 +6,7 @@ from .common import ROOT
 
 out = ROOT / "data" / "previews" / "thumb-test"; out.mkdir(parents=True, exist_ok=True)
 concept = {"text": "THE HIDDEN FEE", "metaphor": "a glowing coin under a magnifying glass",
-           "elements": ["credit card", "receipt"], "photo_query": "credit card shopping"}
+           "elements": ["credit card", "receipt"], "photo_query": "receipt money"}
 report = {}
 for stage in ("cloudflare", "pixabay", "procedural"):
     os.environ["THUMB_FORCE"] = "" if stage == "cloudflare" else stage
@@ -14,6 +14,6 @@ for stage in ("cloudflare", "pixabay", "procedural"):
     r = thumbnail.make_thumbnails([concept], d)
     (d / "thumb_1.jpg").rename(out / f"{stage}.jpg")
     d.rmdir()
-    report[stage] = r["variants"][0]["background"]
+    report[stage] = {"background": r["variants"][0]["background"], "errors": r["errors"]}
 (out / "report.json").write_text(json.dumps(report, indent=2))
 print(json.dumps(report, indent=2))
