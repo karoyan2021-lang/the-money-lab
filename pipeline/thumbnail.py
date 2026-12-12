@@ -37,24 +37,50 @@ def _font(size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-@retry(times=3, base_delay=10)
-def _cloudflare_image(prompt: str, seed: int) -> Image.Image:
+def _cf_post(model: str, prompt: str) -> requests.Response:
     acc, tok = os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"]
-    cfg = CONFIG["thumbnail"]
-    r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{cfg['model']}",
-                      headers={"Authorization": f"Bearer {tok}"}, timeout=120,
-                      json={"prompt": prompt, "steps": min(int(cfg["steps"]), 8), "seed": seed})
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+    hdr = {"Authorization": f"Bearer {tok}"}
+    if "flux-2" in model:  # FLUX.2 models take multipart form fields and a real 16:9 size
+        form = {"prompt": (None, prompt), "width": (None, "1024"), "height": (None, "576")}
+        return requests.post(url, headers=hdr, files=form, timeout=180)
+    return requests.post(url, headers=hdr, timeout=120,  # FLUX.1 schnell: prompt + steps only (square output)
+                         json={"prompt": prompt, "steps": min(int(CONFIG["thumbnail"].get("steps", 4)), 8)})
+
+
+@retry(times=2, base_delay=10)
+def _cf_one(model: str, prompt: str) -> Image.Image:
+    r = _cf_post(model, prompt)
     if r.status_code == 429 or r.status_code >= 500:
-        raise TransientError(f"Cloudflare HTTP {r.status_code}")
+        raise TransientError(f"{model} HTTP {r.status_code}")
     if not r.ok:
-        raise RuntimeError(f"Cloudflare HTTP {r.status_code}: {r.text[:300]}")
-    data = r.json()
-    b64 = data.get("result", {}).get("image")
-    if not b64:
-        raise RuntimeError(f"Cloudflare returned no image: {str(data)[:200]}")
-    img = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
-    th = int(img.width * 9 / 16)  # model returns a square: crop the middle 16:9 band
-    return img.crop((0, (img.height - th) // 2, img.width, (img.height + th) // 2))
+        raise RuntimeError(f"{model} HTTP {r.status_code}: {r.text[:300]}")
+    if r.headers.get("content-type", "").startswith("image/"):
+        raw = r.content
+    else:
+        b64 = (r.json().get("result") or {}).get("image")
+        if not b64:
+            raise RuntimeError(f"{model} returned no image: {r.text[:200]}")
+        raw = base64.b64decode(b64)
+    img = Image.open(io.BytesIO(raw)).convert("RGB")
+    if img.width / img.height < 1.7:  # square output: crop the middle 16:9 band
+        th = int(img.width * 9 / 16)
+        img = img.crop((0, (img.height - th) // 2, img.width, (img.height + th) // 2))
+    img.info["model"] = model
+    return img
+
+
+def _cloudflare_image(prompt: str, seed: int) -> Image.Image:
+    """Best model first (FLUX.2 klein 4B, ~100 neurons per thumbnail), FLUX.1 schnell as reserve (~60)."""
+    cfg = CONFIG["thumbnail"]
+    errs = []
+    for model in cfg.get("models") or [cfg["model"]]:
+        try:
+            return _cf_one(model, prompt)
+        except Exception as exc:
+            errs.append(str(exc)[:300])
+            log.warning("Cloudflare %s failed: %s", model, exc)
+    raise RuntimeError(" | ".join(errs))
 
 
 @retry(times=2, base_delay=5)
@@ -188,7 +214,7 @@ def make_thumbnails(concepts: list[dict], out_dir: Path, poster: Path | None = N
             try:
                 bg = _cloudflare_image(BG_PROMPT.format(metaphor=c.get("metaphor", "a glowing coin under a magnifying glass"),
                                                         elements=", ".join(c.get("elements", [])[:2]) or "a coin"), seed)
-                source = "cloudflare"
+                source = "cloudflare " + bg.info.get("model", "")
             except Exception as exc:
                 log.warning("Cloudflare background failed (%s); trying plan B (Pixabay)", exc)
                 errors.append(f"cloudflare: {str(exc)[:300]}")
