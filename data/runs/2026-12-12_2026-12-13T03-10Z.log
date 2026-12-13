@@ -1,0 +1,26 @@
+2026-12-13 03:10:18,361 INFO moneylab: === 2026-12-14-quarter-point READY
+2026-12-13 03:10:18,361 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-14-quarter-point/build.sh
+2026-12-13 03:16:54,654 INFO moneylab: QA film: {'file': 'quarter-point.mp4', 'duration': 235.7, 'lufs': -14.2, 'black_s': 0, 'problems': []}
+2026-12-13 03:16:55,043 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-2-klein-9b HTTP 429), retry 1/2 in 10s
+2026-12-13 03:17:05,166 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-2-klein-9b failed: @cf/black-forest-labs/flux-2-klein-9b HTTP 429
+2026-12-13 03:17:05,341 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-2-klein-4b HTTP 429), retry 1/2 in 10s
+2026-12-13 03:17:15,465 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-2-klein-4b failed: @cf/black-forest-labs/flux-2-klein-4b HTTP 429
+2026-12-13 03:17:15,569 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-1-schnell HTTP 429), retry 1/2 in 10s
+2026-12-13 03:17:25,675 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-1-schnell failed: @cf/black-forest-labs/flux-1-schnell HTTP 429
+2026-12-13 03:17:25,676 WARNING moneylab: Cloudflare background failed (@cf/black-forest-labs/flux-2-klein-9b HTTP 429 | @cf/black-forest-labs/flux-2-klein-4b HTTP 429 | @cf/black-forest-labs/flux-1-schnell HTTP 429); trying plan B (Pixabay)
+2026-12-13 03:17:26,493 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-2-klein-9b HTTP 429), retry 1/2 in 10s
+2026-12-13 03:17:36,616 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-2-klein-9b failed: @cf/black-forest-labs/flux-2-klein-9b HTTP 429
+2026-12-13 03:17:36,745 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-2-klein-4b HTTP 429), retry 1/2 in 10s
+2026-12-13 03:17:46,895 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-2-klein-4b failed: @cf/black-forest-labs/flux-2-klein-4b HTTP 429
+2026-12-13 03:17:47,009 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-1-schnell HTTP 429), retry 1/2 in 10s
+2026-12-13 03:17:57,113 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-1-schnell failed: @cf/black-forest-labs/flux-1-schnell HTTP 429
+2026-12-13 03:17:57,113 WARNING moneylab: Cloudflare background failed (@cf/black-forest-labs/flux-2-klein-9b HTTP 429 | @cf/black-forest-labs/flux-2-klein-4b HTTP 429 | @cf/black-forest-labs/flux-1-schnell HTTP 429); trying plan B (Pixabay)
+2026-12-13 03:17:58,114 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-2-klein-9b HTTP 429), retry 1/2 in 10s
+2026-12-13 03:18:08,230 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-2-klein-9b failed: @cf/black-forest-labs/flux-2-klein-9b HTTP 429
+2026-12-13 03:18:08,366 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-2-klein-4b HTTP 429), retry 1/2 in 10s
+2026-12-13 03:18:18,509 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-2-klein-4b failed: @cf/black-forest-labs/flux-2-klein-4b HTTP 429
+2026-12-13 03:18:18,631 WARNING moneylab: _cf_one failed (@cf/black-forest-labs/flux-1-schnell HTTP 429), retry 1/2 in 10s
+2026-12-13 03:18:28,837 WARNING moneylab: Cloudflare @cf/black-forest-labs/flux-1-schnell failed: @cf/black-forest-labs/flux-1-schnell HTTP 429
+2026-12-13 03:18:28,838 WARNING moneylab: Cloudflare background failed (@cf/black-forest-labs/flux-2-klein-9b HTTP 429 | @cf/black-forest-labs/flux-2-klein-4b HTTP 429 | @cf/black-forest-labs/flux-1-schnell HTTP 429); trying plan B (Pixabay)
+2026-12-13 03:18:29,411 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 4.22), ('thumb_2.jpg', 4.69), ('thumb_3.jpg', 3.67)] -> chose thumb_2.jpg
+2026-12-13 03:18:37,973 INFO moneylab: Zernio main (public) 2026-12-14T15:00:00-05:00 (post 6b1e0e8a4b7f52fb3a7ded0a)
