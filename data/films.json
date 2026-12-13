@@ -106,5 +106,11 @@
       "url": null
     },
     "mode": "daily"
+  },
+  "2026-12-14-quarter-point:STILLS": {
+    "key": "stills review 1|2990740",
+    "state": "success",
+    "stills": 24,
+    "readcheck_ok": true
   }
 }
