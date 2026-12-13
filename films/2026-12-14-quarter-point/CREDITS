@@ -1,0 +1,8 @@
+The Money Lab — "What a Quarter Point Does to Your Money" (2026-12-14)
+Host: the Money Professor (brand/avatar.png, the channel's own artwork, unchanged; copy avatar.png)
+Picture: made entirely in code (Canvas 2D), in the Broadcast News Package grammar of the Lemo-Opuscar library
+  (github.com/lemomo-ai/lemo-opuscar). No footage, no photos, no logos; company and agency names appear only as sources.
+Fonts: Barlow Condensed (Jeremy Tribby) and IBM Plex Mono (IBM) — SIL Open Font License 1.1, fetched by prepare.sh
+Voice: Kokoro-82M (kokoro-onnx), voice am_michael — Apache License 2.0 (synthetic voice). Speech check: faster-whisper (MIT)
+Music and sound effects: original, synthesised in mix.py and the library's core/audio/sfx.py — no third-party recordings
+Facts: see FACTS.md. Every example marked HYPOTHETICAL is computed in hypo.py; the mortgage line is a schematic.

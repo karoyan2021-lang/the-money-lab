@@ -1,0 +1,16 @@
+{
+ "bal": 6678.0,
+ "apr": 24.0,
+ "apr_new": 24.25,
+ "hike_cost_year": 16.7,
+ "base_cost_year": 1602.72,
+ "sav": 5000.0,
+ "sav_gain_year": 12.5,
+ "loan": 300000.0,
+ "r_now": 7.21,
+ "r_ago": 6.19,
+ "pay_now": 2038.4,
+ "pay_ago": 1835.46,
+ "per100": 24.0,
+ "pay_gap": 202.94
+}
