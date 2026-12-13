@@ -197,12 +197,12 @@ function dNews(lt, sh) {
 function dPol(lt, sh) {
   eyebrow('FEDERAL RESERVE · DEC 9, 2026', lt, 'pl_eb');
   tx('TARGET RANGE FOR THE FEDERAL FUNDS RATE', 96, 262, { f: F(600, 48), c: C.paper, a: seg(lt, .1, .35), id: 'pl_l' });
-  tiles(96, 296, OLD, NEW, lt, .25, { tw: 100, th: 170, fs: 142, id: 'pl_t' });
-  tx('RAISED BY 1/4 PERCENTAGE POINT', 96, 512, { f: M(20), c: C.chalk, ls: 3, a: seg(lt, 1, 1.3), id: 'pl_m' });
-  g.fillStyle = C.ink3; g.fillRect(1260, 296, 560, 300); g.fillStyle = C.acc; g.fillRect(1260, 296, 560, 8);
-  tx('THE VOTE', 1300, 356, { f: M(22), c: C.chalk, ls: 4, id: 'pl_v' });
-  const tv = wt('c1', .7) - sh.start; tiles(1300, 386, '    ', '12–0', lt, tv, { tw: 110, th: 170, fs: 142, id: 'pl_vt' });
-  stamp('2ND HIKE IN 3 MONTHS', 640, 660, lt - (A('c1b') + .25 - sh.start), { rot: -5, s: 70, id: 'pl_s' });
+  tiles(96, 300, OLD, NEW, lt, .25, { tw: 118, th: 204, fs: 170, id: 'pl_t' });
+  tx('RAISED BY 1/4 PERCENTAGE POINT', 96, 552, { f: M(20), c: C.chalk, ls: 3, a: seg(lt, 1, 1.3), id: 'pl_m' });
+  g.fillStyle = C.ink3; g.fillRect(1290, 300, 530, 300); g.fillStyle = C.acc; g.fillRect(1290, 300, 530, 8);
+  tx('THE VOTE', 1330, 360, { f: M(22), c: C.chalk, ls: 4, id: 'pl_v' });
+  const tv = wt('c1', .7) - sh.start; tiles(1330, 390, '    ', '12–0', lt, tv, { tw: 106, th: 170, fs: 142, id: 'pl_vt' });
+  stamp('2ND HIKE IN 3 MONTHS', 660, 690, lt - (A('c1b') + .25 - sh.start), { rot: -5, s: 70, id: 'pl_s' });
 }
 function dQuote(lt, sh) {
   eyebrow("THE REASON, IN THE FED'S OWN WORDS", lt, 'qt_eb');
