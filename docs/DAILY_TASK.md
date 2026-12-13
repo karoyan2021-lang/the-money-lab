@@ -69,6 +69,17 @@ headline, curiosity without lying>", "ai_text": true|false, "photo_query": "<1�
   real people. The headline must be honest about what the film shows.
 
 ## Voice of the narration (owner's rules)
+- **Character voices (owner, 2026-12-14): the film is performed, not read.** Cast it like a small radio play:
+  - The Money Professor is the host and keeps one fixed Kokoro voice in every film: `am_puck` (lively), with the
+    performance written into `lines.json`: `speed` per line between 0.88 and 1.05 (slower on the number that matters,
+    quicker on asides), short lines for reactions ("Wait. Seventeen bucks?"), a real pause (`gap` 1.2–2.0) before the turn.
+  - Give the story's person a voice of their own: the viewer, a saver, a borrower, a shop owner. 4–8 short lines per
+    film in a second Kokoro voice (`af_heart` or `am_fenrir`), written as what they say or think in that moment
+    ("Rent's due Friday and my card just went up?"). The Professor answers them. On screen, a character line carries the
+    speaker's name in the subtitle (`VIEWER:`), and the picture shows who is talking in the style's own way.
+  - Never imitate a real person's or a known character's voice. No invented quotes from real people or companies:
+    character lines belong to fictional, unnamed people only.
+  - Every line still passes `tools/asr_gate.py`; facts and numbers stay with the Professor, with their sources.
 - Casual, spoken American English, like a friend who knows money: contractions, "bucks", "grand", short and
   medium sentences, the viewer addressed as "you". Emotional and story-driven: a person, a moment, a feeling
   (rent due, the first paycheck, a parent's advice), then the numbers. Never stiff, never a lecture.
