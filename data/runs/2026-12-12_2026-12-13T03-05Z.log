@@ -1,0 +1,73 @@
+2026-12-13 03:05:37,748 INFO moneylab: === 2026-12-14-quarter-point READY
+2026-12-13 03:05:37,748 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-14-quarter-point/build.sh
+2026-12-13 03:08:39,816 ERROR moneylab: command failed, last output:
+k2 6.82 LendingTree puts the average new card offer at twenty four percent. Now add the quarter point on top.
+k3 6.516 Take the average balance, which TransUnion says is about six thousand seven hundred dollars.
+k4 3.919 On that balance, the hike costs you about seventeen bucks a year.
+k5 5.082 The twenty four percent that was already there costs about one thousand six hundred.
+k6 5.748 So the hike is the small part. Most of the damage comes from the rate you were already paying.
+k7 8.378 And plenty of people are paying it. Americans owe more than a trillion on their cards, which the New York Fed says is a record.
+s1 6.29 Savings are the flip side. When rates go up, banks usually pay a bit more within a few weeks.
+s2 5.44 Say you've got five grand saved. A quarter point on that is twelve and a half bucks a year.
+s3 6.518 That's if your bank passes it along, and banks move at their own speed, so look at what yours pays.
+m1 7.693 The mortgage part is the one that surprised me. If you already have a fixed rate, your payment stays exactly where it was.
+m2 6.206 New mortgage rates mostly follow the ten year Treasury, and they were high before the Fed did anything.
+m3 8.669 Freddie Mac had the thirty year average at seven point two one percent in early December. A year earlier it was six point one nine.
+m4 9.857 On a three hundred thousand dollar loan, that gap works out to about two hundred bucks more every month. It's a made up loan, but it shows you the size.
+o1 9.21 As for what comes next, Fed officials on average expect two more quarter point hikes next year. That's a forecast, and forecasts change.
+o2 3.06 You can't steer the Fed, but you can move your balance.
+o3 7.347 Every hundred bucks you pay off a twenty four percent card saves you about twenty four bucks a year in interest.
+e1 10.351 So the scorecard looks like this. Your card costs about seventeen bucks more a year, your savings might earn twelve, and your mortgage follows a different rate.
+e2 4.731 I'd keep an eye on that twenty four percent long after this headline is gone.
+e3 9.038 I'm the Money Professor. This is education, not financial advice, and every example here is hypothetical. See you in the lab.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+OK   h1 | On Wednesday the Fed raised interest rates again, by a quarter of a point. → On Wednesday, the Fed raised interest rates again by a quarter of a point.
+OK   h2 | I wanted to know what a quarter point does to your money, so I ran the numbers, and they surprised me a little. → I wanted to know what a quarter point does to your money, so I ran the numbers, and they surprised me a little.
+OK   r1 | I'm the Money Professor. Today we follow that quarter point into your credit card, your savings and your mortgage. → I'm the Money Professor. Today we follow that quarter point into your credit card, your savings, and your mortgage.
+OK   p1 | Picture Thursday morning. You're half awake, your phone lights up with the rate news, and your stomach drops a little because you're carrying a balance on a card. → Picture Thursday morning. You're half awake, your phone lights up with the rate news, and your stomach drops a little because you're carrying a balance on a card.
+OK   p2 | I get it. That headline sounds like it's about to cost you a lot. → I get it, that headline sounds like it's about to cost you a lot.
+DIFF c1 | The Fed's target range now starts at four percent, and the vote was twelve to nothing. → The Fed's target range now starts at 4%, and the vote was 12 to nothing.
+OK   c1b | It's the second hike in three months. → It's the second hike in three months.
+OK   c2 | The reason they gave is three words long: inflation remains elevated. → The reason they gave is three words long. Inflation remains elevated.
+DIFF c3 | Prices in November were up three point seven percent from a year earlier, and the Fed's goal is two. → Prices in November were up 3.7% from a year earlier, and the Fed's goal is two.
+OK   k1 | Okay, your credit card. Most cards have a variable rate, and after a Fed hike it usually climbs within a billing cycle or two. → Okay, your credit card. Most cards have a variable rate, and after a fed hike, it usually climbs within a billing cycle or two.
+DIFF k2 | LendingTree puts the average new card offer at twenty four percent. Now add the quarter point on top. → Lending Tree puts the average new card offer at 24%. Now add the quarter point on top.
+DIFF k3 | Take the average balance, which TransUnion says is about six thousand seven hundred dollars. → Take the average balance, which TransUnion says is about $6,700.
+OK   k4 | On that balance, the hike costs you about seventeen bucks a year. → On that balance, the hike costs you about 17 bucks a year.
+DIFF k5 | The twenty four percent that was already there costs about one thousand six hundred. → The 24% that was already there costs about $1,600.
+OK   k6 | So the hike is the small part. Most of the damage comes from the rate you were already paying. → So the hike is the small part. Most of the damage comes from the rate you were already paying.
+OK   k7 | And plenty of people are paying it. Americans owe more than a trillion on their cards, which the New York Fed says is a record. → And plenty of people are paying it. Americans owe more than a trillion on their cards, which the New York Fed says is a record.
+OK   s1 | Savings are the flip side. When rates go up, banks usually pay a bit more within a few weeks. → Savings are the flip side. When rates go up, banks usually pay a bit more within a few weeks.
+OK   s2 | Say you've got five grand saved. A quarter point on that is twelve and a half bucks a year. → Say you've got five grand saved. A quarter point on that is twelve and a half bucks a year.
+OK   s3 | That's if your bank passes it along, and banks move at their own speed, so look at what yours pays. → That's if your bank passes it along, and banks move at their own speed, so look at what yours pays.
+OK   m1 | The mortgage part is the one that surprised me. If you already have a fixed rate, your payment stays exactly where it was. → The mortgage part is the one that surprised me. If you already have a fixed rate, your payment stays exactly where it was.
+OK   m2 | New mortgage rates mostly follow the ten year Treasury, and they were high before the Fed did anything. → New mortgage rates mostly follow the 10-year treasury, and they were high before the Fed did anything.
+DIFF m3 | Freddie Mac had the thirty year average at seven point two one percent in early December. A year earlier it was six point one nine. → Freddie Mac had the 30-year average at 7.21% in early December. A year earlier, it was 6.19.
+DIFF m4 | On a three hundred thousand dollar loan, that gap works out to about two hundred bucks more every month. It's a made up loan, but it shows you the size. → On a $300,000 loan, that gap works out to about $200 more every month. It's a made-up loan, but it shows you the size.
+OK   o1 | As for what comes next, Fed officials on average expect two more quarter point hikes next year. That's a forecast, and forecasts change. → As for what comes next, Fed officials on average expect two more quarter point hikes next year. That's a forecast and forecasts change.
+OK   o2 | You can't steer the Fed, but you can move your balance. → You can't steer the Fed, but you can move your balance.
+DIFF o3 | Every hundred bucks you pay off a twenty four percent card saves you about twenty four bucks a year in interest. → Every hundred bucks you pay off a 24% card saves you about 24 bucks a year in interest.
+OK   e1 | So the scorecard looks like this. Your card costs about seventeen bucks more a year, your savings might earn twelve, and your mortgage follows a different rate. → So, the scorecard looks like this. Your card costs about 17 bucks more a year, your savings might earn 12, and your mortgage follows a different rate.
+DIFF e2 | I'd keep an eye on that twenty four percent long after this headline is gone. → I'd keep an eye on that 24% long after this headline is gone.
+OK   e3 | I'm the Money Professor. This is education, not financial advice, and every example here is hypothetical. See you in the lab. → I'm the money professor. This is education, not financial advice, and every example here is hypothetical. See you in the lab.
+mismatches: 9 (lang=en, model=small.en)
+
+ACCEPTED c1: same spoken words, written differently ("The Fed's target range now starts at four percent, and the vote was twelve to nothing." vs "The Fed's target range now starts at 4%, and the vote was 12 to nothing. ")
+ACCEPTED c3: same spoken words, written differently ("Prices in November were up three point seven percent from a year earlier, and the Fed's goal is two." vs "Prices in November were up 3.7% from a year earlier, and the Fed's goal is two. ")
+ACCEPTED k2: same spoken words, written differently ('LendingTree puts the average new card offer at twenty four percent. Now add the quarter point on top.' vs 'Lending Tree puts the average new card offer at 24%. Now add the quarter point on top. ')
+ACCEPTED k3: same spoken words, written differently ('Take the average balance, which TransUnion says is about six thousand seven hundred dollars.' vs 'Take the average balance, which TransUnion says is about $6,700. ')
+ACCEPTED m3: same spoken words, written differently ('Freddie Mac had the thirty year average at seven point two one percent in early December. A year earlier it was six point one nine.' vs 'Freddie Mac had the 30-year average at 7.21% in early December. A year earlier, it was 6.19. ')
+ACCEPTED o3: same spoken words, written differently ('Every hundred bucks you pay off a twenty four percent card saves you about twenty four bucks a year in interest.' vs 'Every hundred bucks you pay off a 24% card saves you about 24 bucks a year in interest. ')
+ACCEPTED e2: same spoken words, written differently ("I'd keep an eye on that twenty four percent long after this headline is gone." vs "I'd keep an eye on that 24% long after this headline is gone. ")
+asr_gate: lines that do not transcribe back correctly: k5, m4
+2026-12-13 03:08:39,816 ERROR moneylab: film job failed
+Traceback (most recent call last):
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 174, in main
+    res = {"SMOKE": do_smoke, "STILLS": do_stills, "READY": do_ready}[marker](film)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 107, in do_ready
+    sh(["sh", str(film / "build.sh")], cwd=film)
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 51, in sh
+    raise subprocess.CalledProcessError(p.returncode, cmd)
+subprocess.CalledProcessError: Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-14-quarter-point/build.sh']' returned non-zero exit status 1.

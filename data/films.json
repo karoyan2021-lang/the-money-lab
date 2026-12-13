@@ -112,5 +112,10 @@
     "state": "success",
     "stills": 24,
     "readcheck_ok": true
+  },
+  "2026-12-14-quarter-point:READY": {
+    "key": "ready 1|2990732",
+    "state": "failed",
+    "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-14-quarter-point/build.sh']' returned non-zero exit status 1."
   }
 }
