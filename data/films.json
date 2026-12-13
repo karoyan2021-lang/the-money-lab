@@ -89,7 +89,7 @@
     "mode": "daily"
   },
   "2026-12-15-four-sites-that-pay:READY": {
-    "key": "preview run6|520326",
+    "key": "publish tuesday 1|520313",
     "state": "success",
     "qa": {
       "file": "four-sites-that-pay.mp4",
@@ -99,7 +99,12 @@
       "problems": []
     },
     "title": "4 Websites That Actually Pay You (and the Cut Each One Keeps)",
-    "publish": {},
-    "mode": "render_only"
+    "publish": {
+      "post_id": "6b1de0c91750e15479b96618",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "mode": "daily"
   }
 }
