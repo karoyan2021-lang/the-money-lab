@@ -131,5 +131,11 @@
       "url": null
     },
     "mode": "daily"
+  },
+  "2026-12-16-gift-card-factory:STILLS": {
+    "key": "stills review 1|3011296",
+    "state": "success",
+    "stills": 16,
+    "readcheck_ok": true
   }
 }
