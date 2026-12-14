@@ -1,0 +1,8 @@
+{
+  "latte-math": {
+    "hash": "89684876524c",
+    "attempts": 1,
+    "status": "error",
+    "error": "HyperFrames render failed (code 1)"
+  }
+}
