@@ -19,5 +19,29 @@
     "publish": {
       "skipped": "mode render_only: no upload"
     }
+  },
+  "2026-12-14-pm": {
+    "status": "published",
+    "attempts": 1,
+    "hash": "0bcbaad4186e",
+    "qa": {
+      "duration": 47.8,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -14.3,
+      "problems": []
+    },
+    "title": "The $75 Payment That Costs You $3,096",
+    "topic": "Small credit card payments mostly feed interest: $75 a month on a hypothetical $3,000 balance at 24% takes 82 months and costs $3,096 in interest, while $150 a month takes 26 months and costs $870",
+    "chars": 899,
+    "mode": "publish_now",
+    "rendered_utc": "2026-12-14T11:14:06+00:00",
+    "publish": {
+      "post_id": "6b1fcf82e87999d0ab259540",
+      "status": "published",
+      "visibility": "public",
+      "url": "https://www.youtube.com/watch?v=MXriRD9arWs"
+    }
   }
 }
