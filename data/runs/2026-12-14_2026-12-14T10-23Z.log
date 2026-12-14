@@ -1,0 +1,45 @@
+2026-12-14 10:23:04,547 INFO moneylab: HyperFrames: npx --yes hyperframes@0.10.43 render --quality delivery -o /home/runner/work/the-money-lab/the-money-lab/work/shorts/latte-math/latte-math.mp4
+2026-12-14 10:24:43,290 INFO moneylab: render output tail:
+-progress {"code":"capture","done":1141,"total":1183,"pct":88}
+  ██████████████████████░░░  88%  Streaming frame 1145/1183
+@hf-progress {"code":"capture","done":1145,"total":1183,"pct":88}
+  ██████████████████████░░░  88%  Streaming frame 1149/1183
+@hf-progress {"code":"capture","done":1149,"total":1183,"pct":88}
+  ██████████████████████░░░  88%  Streaming frame 1153/1183
+@hf-progress {"code":"capture","done":1153,"total":1183,"pct":88}
+  ██████████████████████░░░  89%  Streaming frame 1157/1183
+@hf-progress {"code":"capture","done":1157,"total":1183,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1161/1183
+@hf-progress {"code":"capture","done":1161,"total":1183,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1165/1183
+@hf-progress {"code":"capture","done":1165,"total":1183,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1169/1183
+@hf-progress {"code":"capture","done":1169,"total":1183,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1173/1183
+@hf-progress {"code":"capture","done":1173,"total":1183,"pct":89}
+  ██████████████████████░░░  90%  Streaming frame 1177/1183
+@hf-progress {"code":"capture","done":1177,"total":1183,"pct":90}
+  ██████████████████████░░░  90%  Streaming frame 1181/1183
+@hf-progress {"code":"capture","done":1181,"total":1183,"pct":90}
+  ██████████████████████░░░  90%  Streaming frame 1183/1183
+@hf-progress {"code":"capture","done":1183,"total":1183,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1140/1183
+@hf-progress {"code":"encode","done":1140,"total":1183,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1183/1183
+@hf-progress {"code":"encode","done":1183,"total":1183,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":39.43,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":39.43,"total":39.43,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /home/runner/work/the-money-lab/the-money-lab/work/shorts/latte-math/latte-math.mp4
+   25.5 MB · 39.4s video · rendered in 1m 36.7s
+   beginframe capture · software gpu · compile 0.5s · extract 0.0s · audio 1.5s · probe 0.1s · setup 1.7s · capture 1m 34.2s · encode (during capture) 1m 34.2s · assemble 0.2s
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[0,0,0]}}
+Checking browser...
+Browser: cache
+[WARN] [compile] Audio "voice" (assets/voice.mp3) is 38.73s but its data-duration is 39.43s, so the slot is shortened to the media length. Set data-duration to ~38.73s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"7af55682-ca14-4c28-b018-7526a84c139e"}
+[INFO] streaming-encode gate {"renderJobId":"7af55682-ca14-4c28-b018-7526a84c139e","enabled":true,"reason":"single_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":1,"durationSeconds":39.43,"maxDurationSeconds":240}
+
+2026-12-14 10:24:52,363 INFO moneylab: latte-math -> rendered
