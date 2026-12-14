@@ -250,7 +250,7 @@ def build_spec(script: dict, work: Path) -> dict:
 def render(project: Path, out: Path) -> None:
     ver = SC.get("hyperframes_version", "0.10.43")
     env = {**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
-    cmd = ["npx", "-y", "-p", f"@hyperframes/cli@{ver}", "hyperframes", "render",
+    cmd = ["npx", "--yes", f"hyperframes@{ver}", "render",
            "--quality", SC.get("render_quality", "delivery"), "-o", str(out.resolve())]
     log.info("HyperFrames: %s", " ".join(cmd))
     p = subprocess.run(cmd, cwd=project, env=env, capture_output=True, text=True, timeout=3600)

@@ -74,9 +74,9 @@ jobs:
       - name: Install HyperFrames CLI and browser
         run: |
           VER=$(python3 -c "import json;print(json.load(open('config/settings.json'))['shorts']['hyperframes_version'])")
-          npx -y -p @hyperframes/cli@$VER hyperframes --version || true
-          npx -y -p @hyperframes/cli@$VER hyperframes browser ensure || true
-          npx -y -p @hyperframes/cli@$VER hyperframes doctor --json | tail -40 || true
+          npx --yes hyperframes@$VER --version || true
+          npx --yes hyperframes@$VER browser ensure || true
+          npx --yes hyperframes@$VER doctor --json | tail -40 || true
 
       - name: Python packages
         run: pip install -q requests numpy pillow
