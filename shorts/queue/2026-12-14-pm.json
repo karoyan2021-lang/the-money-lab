@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-14",
+  "slot": "pm",
+  "topic": "Small credit card payments mostly feed interest: $75 a month on a hypothetical $3,000 balance at 24% takes 82 months and costs $3,096 in interest, while $150 a month takes 26 months and costs $870",
+  "category": "money-traps",
+  "title": "The $75 Payment That Costs You $3,096",
+  "description": "Seventy five bucks a month on a $3,000 credit card balance feels responsible. The fox runs the math on a hypothetical card at 24% a year: 82 months of payments and $3,096 in interest, more than the original debt.\n\nDouble the payment to $150 and the same balance is gone in 26 months with about $870 in interest. The numbers are a made-up example, so check the rate and interest charge on your own statement.",
+  "tags": [
+    "credit card debt",
+    "credit card interest",
+    "minimum payment",
+    "pay off debt",
+    "APR explained",
+    "money traps",
+    "personal finance",
+    "money tips",
+    "debt payoff",
+    "budgeting for beginners"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance",
+    "#creditcard",
+    "#debt"
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "say": "Paying seventy five bucks a month on a three grand credit card balance can cost you over six grand.",
+      "title": [
+        "$3,000 card debt",
+        "costs $6,000+"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "You borrowed",
+          "value": "$3,000"
+        },
+        "right": {
+          "label": "You pay back",
+          "value": "$6,096"
+        },
+        "winner": ""
+      },
+      "pose": "shock",
+      "talk": "point_you"
+    },
+    {
+      "say": "Say your card charges a hypothetical twenty four percent a year. That's two percent a month, so month one costs you sixty bucks in interest.",
+      "title": [
+        "Month one",
+        "interest"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$3,000",
+          "×",
+          "2%",
+          "=",
+          "$60"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "So you send in seventy five. Sixty goes to the bank, and only fifteen bucks touches your debt.",
+      "title": [
+        "Where your $75",
+        "really goes"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$75",
+          "−",
+          "$60",
+          "=",
+          "$15"
+        ]
+      },
+      "pose": "confused",
+      "talk": "me"
+    },
+    {
+      "say": "Keep paying seventy five a month and you're done in eighty two months. That's almost seven years.",
+      "title": [
+        "Debt free in",
+        "82 months"
+      ],
+      "graphic": {
+        "type": "number",
+        "value": "82",
+        "label": "months of $75 payments"
+      },
+      "pose": "sad",
+      "talk": "idle"
+    },
+    {
+      "say": "By then you've paid about thirty one hundred bucks in interest, more than you borrowed in the first place.",
+      "title": [
+        "Interest alone",
+        "beats the debt"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "$3,096",
+        "sub": "interest on a $3,000 balance"
+      },
+      "pose": "angry",
+      "talk": "open"
+    },
+    {
+      "say": "Now double the payment to one fifty. You're out in twenty six months, and the interest drops to around eight hundred seventy.",
+      "title": [
+        "Double it to",
+        "$150 a month"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "$75 a month",
+          "value": "$3,096"
+        },
+        "right": {
+          "label": "$150 a month",
+          "value": "$870"
+        },
+        "winner": "right"
+      },
+      "pose": "idea",
+      "talk": "point_you"
+    },
+    {
+      "say": "Same card, same balance. That extra seventy five a month saves you over twenty two hundred dollars.",
+      "title": [
+        "Interest",
+        "you keep"
+      ],
+      "graphic": {
+        "type": "number",
+        "value": "$2,226",
+        "label": "less interest paid"
+      },
+      "pose": "idle"
+    },
+    {
+      "say": "So find the interest charge on your statement, pay more than the minimum, and set it on autopay.",
+      "title": [
+        "Three moves",
+        "this week"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Find your interest charge",
+          "Pay more than the minimum",
+          "Set it on autopay"
+        ]
+      },
+      "pose": "open"
+    },
+    {
+      "say": "Follow the fox for more money math.",
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "point_you"
+    }
+  ]
+}
