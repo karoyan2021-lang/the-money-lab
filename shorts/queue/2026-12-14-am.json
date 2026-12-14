@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-14",
+  "slot": "am",
+  "topic": "Price tags in hours of work: at a hypothetical $20 an hour take-home, $120 sneakers cost 6 hours, a $1,200 phone 60 hours and a $15 workday lunch 195 hours a year",
+  "category": "money-basics",
+  "title": "Those $120 Sneakers Really Cost You 6 Hours",
+  "description": "Divide any price by what you take home per hour and you see what it costs in hours of work. At a hypothetical $20 an hour, $120 sneakers are 6 hours and a $1,200 phone is 60 hours.\n\nA $15 lunch on 260 workdays is $3,900 a year, or 195 hours. The pay rate is a made-up example, so run it with your own number and decide what's worth the time.",
+  "tags": [
+    "budgeting for beginners",
+    "spending habits",
+    "save money",
+    "money math",
+    "hourly wage",
+    "cost in hours",
+    "personal finance",
+    "money tips",
+    "impulse buying",
+    "money mindset"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance",
+    "#budgeting",
+    "#savemoney"
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "say": "Those hundred and twenty dollar sneakers cost you six hours of your life.",
+      "title": [
+        "$120 sneakers",
+        "6 hours of work"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "Price tag",
+          "value": "$120"
+        },
+        "right": {
+          "label": "Real price",
+          "value": "6 hours"
+        },
+        "winner": ""
+      },
+      "pose": "shock",
+      "talk": "point_you"
+    },
+    {
+      "say": "Say you take home a hypothetical twenty bucks an hour after taxes. Then every price tag is really a number of hours you worked.",
+      "title": [
+        "Your pay",
+        "per hour"
+      ],
+      "graphic": {
+        "type": "number",
+        "value": "$20",
+        "label": "an hour after taxes, hypothetical"
+      },
+      "pose": "idle"
+    },
+    {
+      "say": "Just divide the price by your hourly pay. A hundred twenty divided by twenty is six hours.",
+      "title": [
+        "Price ÷ pay",
+        "= hours"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$120",
+          "÷",
+          "$20",
+          "=",
+          "6 hours"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "A twelve hundred dollar phone? That's sixty hours, a week and a half of full time work.",
+      "title": [
+        "$1,200 phone",
+        "60 hours"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$1,200",
+          "÷",
+          "$20",
+          "=",
+          "60 hours"
+        ]
+      },
+      "pose": "confused",
+      "talk": "me"
+    },
+    {
+      "say": "Fifteen bucks for lunch every workday adds up to thirty nine hundred a year. That's a hundred ninety five hours at work, just to pay for lunch.",
+      "title": [
+        "Lunch for a year",
+        "195 hours"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$3,900",
+          "÷",
+          "$20",
+          "=",
+          "195 hours"
+        ]
+      },
+      "pose": "sad",
+      "talk": "open"
+    },
+    {
+      "say": "Some things are still worth it. If the sneakers feel worth six hours to you, buy them and enjoy them.",
+      "title": [
+        "Worth six",
+        "hours to you?"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "WORTH IT?",
+        "sub": "you decide, in hours"
+      },
+      "pose": "laugh",
+      "talk": "idle"
+    },
+    {
+      "say": "So before you tap your card, run the numbers. Price divided by what you make in an hour.",
+      "title": [
+        "Before you",
+        "tap your card"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Know your hourly take-home",
+          "Divide the price by it",
+          "Worth that many hours?"
+        ]
+      },
+      "pose": "idea",
+      "talk": "me"
+    },
+    {
+      "say": "Follow the fox for more money math.",
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "point_you"
+    }
+  ]
+}
