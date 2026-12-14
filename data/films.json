@@ -139,8 +139,22 @@
     "readcheck_ok": true
   },
   "2026-12-16-gift-card-factory:READY": {
-    "key": "ready 1|3011297",
-    "state": "failed",
-    "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-16-gift-card-factory/build.sh']' returned non-zero exit status 1."
+    "key": "ready 2|3011564",
+    "state": "success",
+    "qa": {
+      "file": "gift-card-factory.mp4",
+      "duration": 192.5,
+      "lufs": -14.2,
+      "black_s": 0,
+      "problems": []
+    },
+    "title": "Where Your Unused Gift Card Money Actually Goes",
+    "publish": {
+      "post_id": "6b1f6233449addb51fa3daaf",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "mode": "daily"
   }
 }

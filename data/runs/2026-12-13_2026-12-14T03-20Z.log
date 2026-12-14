@@ -1,0 +1,6 @@
+2026-12-14 03:20:10,969 INFO moneylab: === 2026-12-16-gift-card-factory READY
+2026-12-14 03:20:10,969 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-16-gift-card-factory/build.sh
+2026-12-14 03:27:15,915 INFO moneylab: QA film: {'file': 'gift-card-factory.mp4', 'duration': 192.5, 'lufs': -14.2, 'black_s': 0, 'problems': []}
+2026-12-14 03:27:33,291 INFO moneylab: OCR headline check 'THEY KEEP IT' -> False (read ['1', '4', 'AGE', 'EE', 'EEP', 'EY', 'I', 'IY', 'PA', 'PR', 'SS', 'TE', 'THEY'])
+2026-12-14 03:27:39,464 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 8.56), ('thumb_2.jpg', -91.91), ('thumb_3.jpg', 8.83)] -> chose thumb_3.jpg
+2026-12-14 03:27:50,072 INFO moneylab: Zernio main (public) 2026-12-16T15:00:00-05:00 (post 6b1f6233449addb51fa3daaf)
