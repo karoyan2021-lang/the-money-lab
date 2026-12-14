@@ -43,5 +43,55 @@
       "visibility": "public",
       "url": "https://www.youtube.com/watch?v=MXriRD9arWs"
     }
+  },
+  "2026-12-15-am": {
+    "status": "scheduled",
+    "attempts": 1,
+    "hash": "b62bf6dfcb5e",
+    "qa": {
+      "duration": 46.8,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -14.4,
+      "problems": []
+    },
+    "title": "The 3-Second Trick That Shows When Your Money Doubles",
+    "topic": "The rule of 72: divide 72 by a yearly rate to estimate how many years money takes to double, and the same shortcut shows how fast inflation halves your cash",
+    "chars": 891,
+    "mode": "daily",
+    "rendered_utc": "2026-12-14T18:46:21+00:00",
+    "publish": {
+      "post_id": "6b203980710cd4f5ef3800d3",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "scheduled_for": "2026-12-15 09:00 New York"
+  },
+  "2026-12-15-pm": {
+    "status": "scheduled",
+    "attempts": 1,
+    "hash": "a3b1b6fb096b",
+    "qa": {
+      "duration": 46.8,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -14.5,
+      "problems": []
+    },
+    "title": "Why the Medium Popcorn Is Priced to Lose",
+    "topic": "Decoy pricing: a hypothetical theater adds a $6.50 medium between a $4 small and a $7 large so the large looks like a 50 cent upgrade, and you spend $3 more than planned",
+    "chars": 819,
+    "mode": "daily",
+    "rendered_utc": "2026-12-14T18:49:12+00:00",
+    "publish": {
+      "post_id": "6b203a2ae2b13728ffac874d",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "scheduled_for": "2026-12-15 19:00 New York"
   }
 }
