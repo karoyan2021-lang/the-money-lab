@@ -35,7 +35,7 @@ function build() {
   k.tilt0 = q(En('v3') - .85); k.tilt1 = k.tilt0 + 1.25; k.s4 = q(wt('d1', .22)); k.stop = q(wt('d1', .34)); k.five = q(wt('d1', .7));
   k.fee = q(wt('d2', .28)); k.fee2 = q(wt('d2', .62)); k.state = q(A('d3') + .15);
   k.hush = q(En('d3') + .25); k.open = q(En('e1') + .5); k.s5 = q(A('e2') - .25); k.green = q(wt('e2', .3)); k.tagG = q(wt('e2', .46));
-  k.redShow = q(A('v4') + .1); k.redGo = q(A('e3') + .2); k.tank = q(wt('e3', .42)); k.tagR = q(A('e3') + .1); k.g222 = q(wt('e4', .3));
+  k.redShow = q(A('v4') + .1); k.redGo = q(A('e3') + .2); k.tank = q(wt('e3', .42)); k.tagR = q(wt('e3', .42) + .25); k.g222 = q(wt('e4', .3));
   k.blue = q(A('e5') - .8); k.valve = q(A('e5') + .25); k.blueGo = q(wt('e5', .24)); k.office = q(wt('e5', .6)); k.claim = q(wt('e5', .76));
   k.toShop = q(A('f1') - .9); k.greenGo = q(A('f1') + .2); k.shop = q(A('f2') - .1);
   k.h1 = q(A('f2') + .25); k.h2 = q(A('f3') + .25); k.h3 = q(A('f4') + .25); k.cup = q(A('v5') + .2);
@@ -49,7 +49,7 @@ function build() {
   c(k.s2, 1700, 432, 1.3); c(k.stamp + .8, 1710, 432, 1.34); c(k.gauge - .9, 1710, 432, 1.34); c(k.gauge, 1640, 432, 1.12); c(k.to3, 1640, 430, 1.14);
   c(k.s3, 2960, 432, 1.15); c(k.clock, 2960, 432, 1.15); c(k.wake, 2975, 425, 1.2); c(k.tilt0, 3200, 432, 1.2); c(k.tilt1, 3110, 1232, 1.2);
   c(k.stop, 3070, 1232, 1.25); c(k.hush, 3070, 1232, 1.27); c(k.open, 3090, 1262, 1.48); c(k.s5 - .1, 1730, 1240, 1.12); c(k.redShow, 1730, 1240, 1.13);
-  c(k.redGo, 1700, 1240, 1.16); c(k.tank, 560, 1240, 1.3); c(k.blue, 565, 1238, 1.33); c(k.blue + .65, 1730, 1220, 1.12); c(k.blueGo, 1730, 1200, 1.14);
+  c(k.redGo, 1700, 1240, 1.16); c(k.tank, 560, 1268, 1.3); c(k.blue, 565, 1266, 1.33); c(k.blue + .65, 1730, 1220, 1.12); c(k.blueGo, 1730, 1200, 1.14);
   c(lerp(k.blueGo, k.office, .32), 2000, 900, 1.25); c(lerp(k.blueGo, k.office, .7), 3500, 900, 1.25); c(k.office, 4240, 1500, 1.3); c(k.toShop, 4245, 1500, 1.32);
   c(k.toShop + .75, 1650, 1340, 1.15); c(k.greenGo, 1650, 1360, 1.17); c(lerp(k.greenGo, k.shop, .3), 1500, 1580, 1.3); c(lerp(k.greenGo, k.shop, .72), 250, 1620, 1.3);
   c(k.shop, -660, 1470, 1.2); c(k.pull, -660, 1466, 1.22); c(k.pull + 2.5, 1420, 800, .3); c(k.plate, 1420, 800, .305); c(k.plate + 1.7, -2180, 1450, 1.18); c(window.DUR, -2180, 1448, 1.2);
@@ -355,7 +355,7 @@ function rooms() {
     worker(1440, 1534, { s: 1.1, cap: C.gold, front: [run ? 70 + 20 * Math.sin(T * 6) : 150, -30] });
     // legend tags drop over their pipes
     const tg = (x, y, s, col, t0, id) => { const p = seg(T, t0, t0 + .6); if (p <= 0) return; g.save(); g.beginPath(); g.rect(x - 20, R5.y, 700, 700); g.clip(); const yy = lerp(R5.y - 80, y, bounce(p)); chains(x + 20, x + 40, R5.y, yy + 4); tag(x, yy, s, col, { id: p >= 1 ? id : 0, sh: C.wallS, size: 31 }); g.restore(); };
-    tg(1180, 1420, 'YOU SPEND $46', C.green, k.tagG, 'tagG'); tg(1170, 1140, 'STORE KEEPS $4', C.red, k.tagR, 'tagR'); tg(1760, 1010, 'OR THE STATE HOLDS IT', C.blue, k.valve + .2, 'tagB');
+    tg(1180, 1420, 'YOU SPEND $46', C.green, k.tagG, 'tagG'); tg(1760, 1010, 'OR THE STATE HOLDS IT', C.blue, k.valve + .2, 'tagB');
     plaque(R5.x + 14, R5.y - 62, 'SORTER', 'where your $50 ends up', { n: 5, on: on(k.s5), id: 'pl5' });
   }
   /* ---- the revenue tank ---- */
@@ -369,6 +369,7 @@ function rooms() {
     { const an = Math.PI * (1 + .1 + .78 * back(seg(T, k.g222, k.g222 + .8), 1.2)); line([[715, 1092], [715 + Math.cos(an) * 50, 1092 + Math.sin(an) * 50]], 4, C.red); shape(E(715, 1092, 8), C.ink, 0); }
     hangSign(170, 1010, 400, 136, k.g222, [{ s: '$222 MILLION', y: 62, size: 60, w: 900, c: C.redD }, { s: 'BREAKAGE, ONE YEAR', y: 108, size: 29 }], 'g222', { top: 944 });
     sourceCard(176, 1180, 300, 'one coffee chain, fiscal 2025', 'annual report: unused balances', 'src6', seg(T, k.g222 + .5, k.g222 + .9));
+    { const p = seg(T, k.tagR, k.tagR + .6); if (p > 0) { g.save(); g.beginPath(); g.rect(550, R6.y, 400, 400); g.clip(); const yy = lerp(R6.y - 80, 1180, bounce(p)); chains(596, 616, R6.y, yy + 4); tag(576, yy, 'STORE KEEPS $4', C.red, { id: p >= 1 ? 'tagR' : 0, sh: C.wallS, size: 31 }); g.restore(); } }
     worker(890, 1534, { s: 1.1, flip: 1, cap: C.red, front: [110, -70], prop: (hx, hy) => { shape(R(hx - 16, hy - 30, 30, 40, 3), C.cream, 2.4); } });
     plaque(R6.x + 14, R6.y - 62, 'REVENUE TANK', 'breakage', { id: 'pl6', pass: T < k.redGo });
   }
