@@ -1,0 +1,47 @@
+2026-12-14 20:02:54,288 INFO moneylab: cut silences: 12 cuts, 5.21s removed (11.2% of 46.6s)
+2026-12-14 20:02:54,317 INFO moneylab: HyperFrames: npx --yes hyperframes@0.10.43 render --quality delivery -o /home/runner/work/the-money-lab/the-money-lab/work/shorts/2026-12-14-am/2026-12-14-am.mp4
+2026-12-14 20:05:00,580 INFO moneylab: render output tail:
+ogress {"code":"capture","done":1232,"total":1263,"pct":88}
+  ██████████████████████░░░  89%  Streaming frame 1235/1263
+@hf-progress {"code":"capture","done":1235,"total":1263,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1238/1263
+@hf-progress {"code":"capture","done":1238,"total":1263,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1241/1263
+@hf-progress {"code":"capture","done":1241,"total":1263,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1244/1263
+@hf-progress {"code":"capture","done":1244,"total":1263,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1247/1263
+@hf-progress {"code":"capture","done":1247,"total":1263,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1250/1263
+@hf-progress {"code":"capture","done":1250,"total":1263,"pct":89}
+  ██████████████████████░░░  89%  Streaming frame 1253/1263
+@hf-progress {"code":"capture","done":1253,"total":1263,"pct":89}
+  ██████████████████████░░░  90%  Streaming frame 1256/1263
+@hf-progress {"code":"capture","done":1256,"total":1263,"pct":90}
+  ██████████████████████░░░  90%  Streaming frame 1259/1263
+@hf-progress {"code":"capture","done":1259,"total":1263,"pct":90}
+  ██████████████████████░░░  90%  Streaming frame 1263/1263
+@hf-progress {"code":"capture","done":1263,"total":1263,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1221/1263
+@hf-progress {"code":"encode","done":1221,"total":1263,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1256/1263
+@hf-progress {"code":"encode","done":1256,"total":1263,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1263/1263
+@hf-progress {"code":"encode","done":1263,"total":1263,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":42.07,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":42.07,"total":42.07,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /home/runner/work/the-money-lab/the-money-lab/work/shorts/2026-12-14-am/2026-12-14-am.mp4
+   35.0 MB · 42.1s video · rendered in 2m 3.7s
+   beginframe capture · software gpu · compile 0.8s · extract 0.0s · audio 1.6s · probe 0.1s · setup 2.5s · capture 1m 59.9s · encode (during capture) 1m 59.9s · assemble 0.2s
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[0,0,0]}}
+Checking browser...
+Browser: cache
+[WARN] [compile] Audio "voice" (assets/voice.mp3) is 41.37s but its data-duration is 42.07s, so the slot is shortened to the media length. Set data-duration to ~41.37s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"013e82e1-330a-41cd-b0f1-898440ff9cff"}
+[INFO] streaming-encode gate {"renderJobId":"013e82e1-330a-41cd-b0f1-898440ff9cff","enabled":true,"reason":"single_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":1,"durationSeconds":42.07,"maxDurationSeconds":240}
+
+2026-12-14 20:05:22,158 INFO moneylab: Zernio short_am (public) published now (post 6b204bfb203f43a154ea1a94)
+2026-12-14 20:05:22,604 INFO moneylab: 2026-12-14-am -> published
