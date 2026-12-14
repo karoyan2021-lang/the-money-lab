@@ -137,5 +137,10 @@
     "state": "success",
     "stills": 16,
     "readcheck_ok": true
+  },
+  "2026-12-16-gift-card-factory:READY": {
+    "key": "ready 1|3011297",
+    "state": "failed",
+    "error": "Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-16-gift-card-factory/build.sh']' returned non-zero exit status 1."
   }
 }

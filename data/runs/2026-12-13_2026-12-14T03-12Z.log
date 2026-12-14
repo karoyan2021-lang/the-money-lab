@@ -1,0 +1,73 @@
+2026-12-14 03:12:14,121 INFO moneylab: === 2026-12-16-gift-card-factory READY
+2026-12-14 03:12:14,122 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-16-gift-card-factory/build.sh
+2026-12-14 03:14:56,001 ERROR moneylab: command failed, last output:
+OK  pl6r               at 114.50s    8 chars  need 2.03s  got 16.40s  "breakage"
+OK  pl6                at 114.80s   11 chars  need 2.23s  got 16.00s  "REVENUE TANK"
+OK  g2220              at 125.30s   11 chars  need 2.23s  got 5.50s  "$222 MILLION"
+OK  g2221              at 125.30s   16 chars  need 2.57s  got 5.60s  "BREAKAGE, ONE YEAR"
+OK  src6               at 125.50s   25 chars  need 3.17s  got 5.30s  "one coffee chain, fiscal"
+OK  src6b              at 125.50s   27 chars  need 3.30s  got 5.30s  "annual report: unused ba"
+OK  tagB               at 132.40s   17 chars  need 2.63s  got 2.90s  "OR THE STATE HOLDS IT"
+OK  pl7                at 135.60s   11 chars  need 2.23s  got 6.80s  "STATE OFFICE"
+OK  pl7r               at 136.40s   17 chars  need 2.63s  got 5.90s  "unclaimed property"
+OK  tagB2              at 139.20s   17 chars  need 2.63s  got 3.10s  "STILL YOURS TO CLAIM"
+OK  habit00            at 149.30s   13 chars  need 2.37s  got 19.40s  "KEEP IT IN SIGHT"
+OK  habit10            at 154.50s   19 chars  need 2.77s  got 15.10s  "CARD FIRST, REST AFTER"
+OK  habit20            at 159.50s   19 chars  need 2.77s  got 10.10s  "LOST IT? ASK YOUR STATE"
+OK  plate              at 178.30s   11 chars  need 2.23s  got 9.57s  "THE MONEY LAB"
+OK  tagline            at 178.30s   16 chars  need 2.57s  got 9.57s  "EARN  ·  INVEST  ·  GROW"
+--  pl6                at 9.10s  passing (pass: true), not timed  "REVENUE TANK"
+--  pl6r               at 9.10s  passing (pass: true), not timed  "breakage"
+--  cg0                at 15.90s  passing (pass: true), not timed  "$0"
+--  cr0                at 15.90s  passing (pass: true), not timed  "$0"
+--  fiveL0             at 29.30s  passing (pass: true), not timed  "EXPIRY CALENDAR"
+--  five0              at 77.10s  passing (pass: true), not timed  "1"
+--  five0              at 77.20s  passing (pass: true), not timed  "2"
+--  five0              at 77.40s  passing (pass: true), not timed  "3"
+--  five0              at 77.50s  passing (pass: true), not timed  "4"
+--  five0              at 77.70s  passing (pass: true), not timed  "5"
+--  twelve0            at 83.30s  passing (pass: true), not timed  "1"
+--  twelve0            at 83.40s  passing (pass: true), not timed  "2"
+--  twelve0            at 83.50s  passing (pass: true), not timed  "3"
+--  twelve0            at 83.60s  passing (pass: true), not timed  "5"
+--  twelve0            at 83.70s  passing (pass: true), not timed  "6"
+--  twelve0            at 83.80s  passing (pass: true), not timed  "7"
+--  twelve0            at 83.90s  passing (pass: true), not timed  "9"
+--  twelve0            at 84.00s  passing (pass: true), not timed  "10"
+--  twelve0            at 84.10s  passing (pass: true), not timed  "11"
+--  cg1                at 104.30s  passing (pass: true), not timed  "$1"
+--  cg3                at 104.40s  passing (pass: true), not timed  "$3"
+--  cg5                at 104.50s  passing (pass: true), not timed  "$5"
+--  cg7                at 104.60s  passing (pass: true), not timed  "$7"
+--  cg9                at 104.70s  passing (pass: true), not timed  "$9"
+--  cg11               at 104.80s  passing (pass: true), not timed  "$11"
+--  cg14               at 104.90s  passing (pass: true), not timed  "$14"
+--  cg16               at 105.00s  passing (pass: true), not timed  "$16"
+--  cg18               at 105.10s  passing (pass: true), not timed  "$18"
+--  cg20               at 105.20s  passing (pass: true), not timed  "$20"
+--  cg22               at 105.30s  passing (pass: true), not timed  "$22"
+--  cg24               at 105.40s  passing (pass: true), not timed  "$24"
+--  cg26               at 105.50s  passing (pass: true), not timed  "$26"
+--  cg28               at 105.60s  passing (pass: true), not timed  "$28"
+--  cg30               at 105.70s  passing (pass: true), not timed  "$30"
+--  cg32               at 105.80s  passing (pass: true), not timed  "$32"
+--  cg34               at 105.90s  passing (pass: true), not timed  "$34"
+--  cg37               at 106.00s  passing (pass: true), not timed  "$37"
+--  cg39               at 106.10s  passing (pass: true), not timed  "$39"
+--  cg41               at 106.20s  passing (pass: true), not timed  "$41"
+--  cg43               at 106.30s  passing (pass: true), not timed  "$43"
+--  cg45               at 106.40s  passing (pass: true), not timed  "$45"
+--  cr1                at 110.60s  passing (pass: true), not timed  "$1"
+--  cr2                at 110.80s  passing (pass: true), not timed  "$2"
+--  cr3                at 110.90s  passing (pass: true), not timed  "$3"
+--  coffee             at 114.90s  passing (pass: true), not timed  "COFFEE"
+2026-12-14 03:14:56,001 ERROR moneylab: film job failed
+Traceback (most recent call last):
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 174, in main
+    res = {"SMOKE": do_smoke, "STILLS": do_stills, "READY": do_ready}[marker](film)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 107, in do_ready
+    sh(["sh", str(film / "build.sh")], cwd=film)
+  File "/home/runner/work/the-money-lab/the-money-lab/pipeline/film.py", line 51, in sh
+    raise subprocess.CalledProcessError(p.returncode, cmd)
+subprocess.CalledProcessError: Command '['sh', '/home/runner/work/the-money-lab/the-money-lab/films/2026-12-16-gift-card-factory/build.sh']' returned non-zero exit status 1.
