@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-15",
+  "slot": "pm",
+  "topic": "Decoy pricing: a hypothetical theater adds a $6.50 medium between a $4 small and a $7 large so the large looks like a 50 cent upgrade, and you spend $3 more than planned",
+  "category": "business-models",
+  "title": "Why the Medium Popcorn Is Priced to Lose",
+  "description": "A menu with a $4 small and a $7 large makes the large look expensive. Add a $6.50 medium and the large suddenly looks like a 50 cent upgrade. That's decoy pricing, and the fox walks through it with a made-up movie theater.\n\nYou'll find the same setup in coffee sizes, phone storage and subscription plans. One quick check: cover the middle option and see if you'd still pick the big one.",
+  "tags": [
+    "decoy pricing",
+    "decoy effect",
+    "pricing psychology",
+    "how businesses make money",
+    "popcorn prices",
+    "money traps",
+    "spending habits",
+    "personal finance",
+    "money tips",
+    "behavioral economics",
+    "save money"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance",
+    "#pricing",
+    "#psychology"
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "say": "That medium popcorn on the menu? It's probably not there for you to buy.",
+      "title": [
+        "The medium is",
+        "a decoy"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "MEDIUM",
+        "sub": "the size priced to lose"
+      },
+      "pose": "confused",
+      "talk": "point_you"
+    },
+    {
+      "say": "Picture a hypothetical movie theater. A small is four bucks and a large is seven. Three dollars more feels like a lot, so plenty of people grab the small.",
+      "title": [
+        "Two sizes,",
+        "$3 apart"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "Small",
+          "value": "$4"
+        },
+        "right": {
+          "label": "Large",
+          "value": "$7"
+        },
+        "winner": ""
+      },
+      "pose": "idle"
+    },
+    {
+      "say": "Then the theater adds a medium for six fifty.",
+      "title": [
+        "Enter the",
+        "medium"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Small  $4.00",
+          "Medium  $6.50",
+          "Large  $7.00"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "Now the large is only fifty cents more than the medium. Your brain yells deal, and you upgrade.",
+      "title": [
+        "Large for just",
+        "50 cents more"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$7.00",
+          "−",
+          "$6.50",
+          "=",
+          "$0.50"
+        ]
+      },
+      "pose": "hype",
+      "talk": "me"
+    },
+    {
+      "say": "That's decoy pricing. The medium only exists to make the large look cheap, and you just spent three bucks more than you planned.",
+      "title": [
+        "You planned $4,",
+        "you paid $7"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$7",
+          "−",
+          "$4",
+          "=",
+          "$3"
+        ]
+      },
+      "pose": "angry",
+      "talk": "open"
+    },
+    {
+      "say": "Once you see it, it's everywhere. Coffee sizes, phone storage, streaming plans.",
+      "title": [
+        "Same trick,",
+        "everywhere"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Coffee sizes",
+          "Phone storage",
+          "Streaming plans"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "So before you pick, cover the middle option with your thumb. Would you still buy the big one if those were the only two?",
+      "title": [
+        "Hide the",
+        "middle one"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "COVER IT",
+        "sub": "then choose between two"
+      },
+      "pose": "idea",
+      "talk": "point_you"
+    },
+    {
+      "say": "Sometimes the answer's yes, and that's fine. Now it's your call and not the menu's. Follow the fox for more money math.",
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "laugh",
+      "talk": "point_you"
+    }
+  ]
+}
