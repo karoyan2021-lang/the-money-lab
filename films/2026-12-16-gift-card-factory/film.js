@@ -181,13 +181,13 @@ function outside() {
   if (inView(3850, 1150, 900, 650)) {
     const ox = 3990;
     shape(R(ox, 1500, 520, GY - 1500), C.wall, 3); shape(PL([[ox - 30, 1500], [ox + 260, 1420], [ox + 550, 1500]], true), C.blue, 3);
-    for (const x of [ox + 40, ox + 430]) shape(R(x, 1530, 50, GY - 1530), C.cream, 2.6);
+    for (const x of [ox + 30, ox + 452]) shape(R(x, 1530, 44, GY - 1530), C.cream, 2.6);
     shape(R(ox + 130, 1560, 260, 130, 4), C.blueL, 3); shape(R(ox + 118, 1688, 284, 18, 3), C.cream, 2.6);       // the window
     line([[ox + 260, 1420], [ox + 260, 1340]], 3); shape(PL([[ox + 260, 1340], [ox + 330, 1356], [ox + 260, 1374]], true), C.blue, 2.6);
     worker(ox + 210, 1688, { s: .85, cap: C.blue, front: [130, T > k.claim ? -40 : 20] });
     plaque(ox - 20, 1262, 'STATE OFFICE', 'unclaimed property', { id: 'pl7', sh: C.shade });
     const cl2 = seg(T, k.claim - .9, k.claim);
-    if (T > k.office - 1) viewerFig(lerp(ox + 700, ox + 440, eo(cl2)), GY, 1.35, { arm: T > k.claim ? .8 : .2, prop: (hx, hy) => { if (T > k.claim + .1) coin(hx, hy - 8, 12, C.blue, C.blueD); } });
+    if (T > k.office - 1) viewerFig(lerp(ox + 700, ox + 408, eo(cl2)), GY, 1.35, { arm: T > k.claim ? .8 : .2, prop: (hx, hy) => { if (T > k.claim + .1) coin(hx, hy - 8, 12, C.blue, C.blueD); } });
     const tg = seg(T, k.claim + .1, k.claim + .6);
     if (tg > 0) { g.save(); g.translate(0, (1 - bounce(tg)) * -160); if (tg < 1) { g.beginPath(); g.rect(3800, 1170, 1200, 800); g.clip(); } tag(ox + 250, 1348, 'STILL YOURS TO CLAIM', C.blue, { id: tg >= 1 ? 'tagB2' : 0, sh: C.shade, size: 28 }); g.restore(); }
   }
@@ -276,8 +276,8 @@ function rooms() {
       board(1660, 186, 150, 150, { sh: C.wallS, r: 75 }); for (let i = 0; i <= 6; i++) { const an = Math.PI * (1 + i / 6); line([[1735 + Math.cos(an) * 52, 268 + Math.sin(an) * 52], [1735 + Math.cos(an) * 62, 268 + Math.sin(an) * 62]], 2.4); }
       const an = Math.PI * (1 + .06 + .8 * back(gp, 1.2)); line([[1735, 268], [1735 + Math.cos(an) * 50, 268 + Math.sin(an) * 50]], 4, C.red); shape(E(1735, 268, 8), C.ink, 0);
       g.restore();
-      hangSign(1946, 232, 176, 124, k.gauge + .2, [{ s: '$1.76', y: 56, size: 60, w: 900, c: C.redD }, { s: 'BILLION OWED', y: 100, size: 27 }], 'bn', { top: 164 });
-      sourceCard(1936, 386, 190, 'cards + other prepaid', 'one coffee chain, Sep 27, 2026', 'src2', seg(T, k.gauge + .5, k.gauge + .9));
+      hangSign(1946, 232, 176, 124, k.gauge + .2, [{ s: '$1.76', y: 56, size: 60, w: 900, c: C.redD }, { s: 'BILLION PREPAID', y: 100, size: 25 }], 'bn', { top: 164 });
+      sourceCard(1628, 352, 304, 'cards + other prepaid money', 'one coffee chain, Sep 27, 2026', 'src2', seg(T, k.gauge + .5, k.gauge + .9));
     }
     plaque(R2.x + 14, R2.y - 62, 'LEDGER', 'owed, not a sale yet', { n: 2, on: on(k.s2), id: 'pl2' });
   }
@@ -403,11 +403,11 @@ function kitchen(cx, cy, r, big) {                          // the outside world
   shape(E(-250, -210, 70), C.cream, 3.4); line([[-250, -210], [-250 + Math.sin(T * .2 + 1) * 34, -210 - Math.cos(T * .2 + 1) * 34]], 5); const sa = Math.floor(T * 1) * Math.PI / 30; line([[-250, -210], [-250 + Math.sin(sa) * 54, -210 - Math.cos(sa) * 54]], 3, C.red);
   // the junk drawer, pulled open
   const op = big ? eo(seg(T, .1, .7)) : 1;
-  shape(R(-440, 190, 480, 300, 6), C.gold, 3.4); shape(R(-420, 210 - 0, 440, 110, 4), C.goldL, 3); line([[-250, 264], [-150, 264]], 6);
-  shape(R(-420, 150 - op * 46, 440, 46 + op * 46, 4), C.wallS, 3);
-  if (op > .5) { shape(R(-390, 116, 90, 22, 4), C.blue, 2.6); shape(R(-280, 108, 22, 40, 4), C.red, 2.6); shape(E(-210, 126, 20), C.cream, 2.6); shape(R(-170, 112, 100, 14, 6), C.green, 2.6); shape(R(-56, 106, 56, 34, 4), C.cream, 2.6); }
+  shape(R(-460, 190, 420, 300, 6), C.gold, 3.4); shape(R(-440, 210 - 0, 380, 110, 4), C.goldL, 3); line([[-300, 264], [-200, 264]], 6);
+  shape(R(-440, 150 - op * 46, 380, 46 + op * 46, 4), C.wallS, 3);
+  if (op > .5) { shape(R(-410, 116, 80, 22, 4), C.blue, 2.6); shape(R(-314, 108, 22, 40, 4), C.red, 2.6); shape(E(-250, 126, 20), C.cream, 2.6); shape(R(-214, 112, 90, 14, 6), C.green, 2.6); shape(R(-112, 106, 44, 34, 4), C.cream, 2.6); }
   const lift = big ? eo(seg(T, .6, 1.5)) : 1;
-  viewerFig(215, 470, 2.7, { bust: 1, arm: .2 + .3 * lift, nod: big ? -.1 * lift : 0, prop: (hx, hy) => { g.save(); g.translate(hx, hy); g.scale(1 / 2.7, 1 / 2.7); giftcard(-120, 110, 230, -.1 + .04 * Math.sin(T * 2), { sh: 0 }); g.restore(); } });
+  viewerFig(175, 470, 3.3, { bust: 1, arm: .2 + .3 * lift, nod: big ? -.1 * lift : 0, prop: (hx, hy) => { g.save(); g.translate(hx, hy); g.scale(1 / 3.3, 1 / 3.3); giftcard(-125, 125, 280, -.1 + .04 * Math.sin(T * 2), { sh: 0 }); g.restore(); } });
   KS = SK; g.restore();
 }
 function porthole(cx, cy, r, big) {
@@ -463,8 +463,8 @@ function render(t) {
   }
   if (t >= k.title - .5 && t < k.title) {                     // the iris closing on the porthole
     opening(t); const r = 84 + (1 - eo(seg(t, k.title - .5, k.title))) * 1300;
-    g.save(); g.fillStyle = C.ground; g.beginPath(); g.rect(0, 0, W, H); g.moveTo(1240 + Math.max(r, .01), 730); g.arc(1240, 730, Math.max(r, .01), 0, 7, true); g.fill('evenodd'); g.restore();
-    g.lineWidth = 6; g.strokeStyle = C.ink; g.beginPath(); g.arc(1240, 730, r, 0, 7); g.stroke();
+    g.save(); g.fillStyle = C.ground; g.beginPath(); g.rect(0, 0, W, H); g.moveTo(1185 + Math.max(r, .01), 610); g.arc(1185, 610, Math.max(r, .01), 0, 7, true); g.fill('evenodd'); g.restore();
+    g.lineWidth = 6; g.strokeStyle = C.ink; g.beginPath(); g.arc(1185, 610, r, 0, 7); g.stroke();
   }
   inset(t); ticket(t); grain();
 }
