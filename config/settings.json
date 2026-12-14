@@ -72,5 +72,22 @@
     "economy-explained": "The Economy, Explained"
   },
   "retention_days": 14,
-  "keep_run_logs": 30
+  "keep_run_logs": 30,
+  "shorts": {
+    "mode": "render_only",
+    "_mode_help": "render_only = render and check only; zernio_private_test = private upload; daily = scheduled public uploads at the times below",
+    "times": {
+      "am": "09:00",
+      "pm": "19:00"
+    },
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam (ElevenLabs premade, energetic young American)",
+    "tts_model": "eleven_flash_v2_5",
+    "tts_speed": 1.06,
+    "words_min": 105,
+    "words_max": 190,
+    "max_seconds": 120,
+    "hyperframes_version": "0.10.43",
+    "render_quality": "delivery"
+  }
 }

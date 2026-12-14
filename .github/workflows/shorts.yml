@@ -1,0 +1,108 @@
+name: The Money Lab – fox Shorts (HyperFrames + ElevenLabs)
+
+# The daily Claude task writes two scripts to shorts/queue/<date>-am.json and <date>-pm.json and pushes them.
+# This workflow voices them (ElevenLabs), renders them (HyperFrames), checks them and schedules the uploads
+# (Zernio) for 09:00 and 19:00 America/New_York. The two crons are a safety net for anything still pending.
+on:
+  push:
+    branches: [main]
+    paths: ["shorts/queue/**"]
+  schedule:
+    - cron: "17 11 * * *"
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "One script to render (e.g. shorts/examples/latte-math.json); empty = the queue"
+        default: ""
+      mode:
+        description: "render_only | zernio_private_test | daily (empty = settings.json shorts.mode)"
+        default: ""
+      mock_voice:
+        description: "1 = no ElevenLabs, silent test voice (checks the render path only, never uploads)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: money-lab-shorts
+  cancel-in-progress: false
+
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      ZERNIO_YOUTUBE_ACCOUNT_ID: ${{ secrets.ZERNIO_YOUTUBE_ACCOUNT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MODE: ${{ github.event.inputs.mode }}
+      SHORTS_MOCK_TTS: ${{ github.event.inputs.mock_voice || '0' }}
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ffmpeg 7+ (static build)
+        run: |
+          curl -sSfL -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+          mkdir -p /tmp/ff && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1
+          sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          ffmpeg -version | head -1
+
+      - name: Cache HyperFrames and its browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/hyperframes
+            ~/.cache/puppeteer
+          key: hyperframes-${{ hashFiles('config/settings.json') }}-v1
+          restore-keys: hyperframes-
+
+      - name: Install HyperFrames CLI and browser
+        run: |
+          VER=$(python3 -c "import json;print(json.load(open('config/settings.json'))['shorts']['hyperframes_version'])")
+          npx -y -p @hyperframes/cli@$VER hyperframes --version || true
+          npx -y -p @hyperframes/cli@$VER hyperframes browser ensure || true
+          npx -y -p @hyperframes/cli@$VER hyperframes doctor --json | tail -40 || true
+
+      - name: Python packages
+        run: pip install -q requests numpy pillow
+
+      - name: Voice, render, check, schedule
+        run: |
+          if [ -n "${{ github.event.inputs.file }}" ]; then python -m pipeline.shorts --file "${{ github.event.inputs.file }}";
+          else python -m pipeline.shorts; fi
+
+      - name: Upload video files (kept 14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-${{ github.run_id }}
+          path: |
+            work/shorts/*/*_final.mp4
+            work/shorts/*/project/index.html
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Commit status and previews
+        if: always()
+        run: |
+          git config user.name "money-lab-bot"
+          git config user.email "money-lab-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "shorts: $(python3 -c "import json;d=json.load(open('data/shorts.json'));print(', '.join(f'{k}={v.get(\"status\")}' for k,v in list(d.items())[-2:]))" 2>/dev/null || echo update)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done

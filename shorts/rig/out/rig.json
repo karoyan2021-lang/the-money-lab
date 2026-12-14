@@ -1,0 +1,152 @@
+{
+  "poses": {
+    "idle": {
+      "size": [
+        1312,
+        1199
+      ],
+      "nose": [
+        675,
+        545
+      ],
+      "layers": {
+        "body": {
+          "file": "idle_body.png",
+          "x": 0,
+          "y": 0,
+          "w": 1274,
+          "h": 1199
+        }
+      },
+      "mouths": {
+        "A": {
+          "file": "idle_mouthA.png",
+          "x": 557,
+          "y": 577,
+          "w": 236,
+          "h": 117
+        },
+        "E": {
+          "file": "idle_mouthE.png",
+          "x": 545,
+          "y": 567,
+          "w": 260,
+          "h": 97
+        },
+        "O": {
+          "file": "idle_mouthO.png",
+          "x": 604,
+          "y": 615,
+          "w": 142,
+          "h": 70
+        },
+        "M": {
+          "file": "idle_mouthM.png",
+          "x": 581,
+          "y": 593,
+          "w": 188,
+          "h": 52
+        },
+        "F": {
+          "file": "idle_mouthF.png",
+          "x": 581,
+          "y": 593,
+          "w": 188,
+          "h": 64
+        }
+      },
+      "blink": {
+        "file": "idle_blink.png",
+        "x": 456,
+        "y": 392,
+        "w": 414,
+        "h": 92
+      }
+    },
+    "tpose": {
+      "size": [
+        1536,
+        1024
+      ],
+      "nose": [
+        773,
+        412
+      ],
+      "layers": {
+        "armL": {
+          "file": "tpose_armL.png",
+          "x": 3,
+          "y": 512,
+          "w": 660,
+          "h": 321,
+          "pivot": [
+            593,
+            156
+          ]
+        },
+        "armR": {
+          "file": "tpose_armR.png",
+          "x": 878,
+          "y": 512,
+          "w": 658,
+          "h": 321,
+          "pivot": [
+            66,
+            156
+          ]
+        },
+        "body": {
+          "file": "tpose_body.png",
+          "x": 0,
+          "y": 0,
+          "w": 1536,
+          "h": 1024
+        }
+      },
+      "mouths": {
+        "A": {
+          "file": "tpose_mouthA.png",
+          "x": 682,
+          "y": 424,
+          "w": 182,
+          "h": 91
+        },
+        "E": {
+          "file": "tpose_mouthE.png",
+          "x": 673,
+          "y": 417,
+          "w": 200,
+          "h": 74
+        },
+        "O": {
+          "file": "tpose_mouthO.png",
+          "x": 718,
+          "y": 449,
+          "w": 110,
+          "h": 57
+        },
+        "M": {
+          "file": "tpose_mouthM.png",
+          "x": 700,
+          "y": 435,
+          "w": 146,
+          "h": 42
+        },
+        "F": {
+          "file": "tpose_mouthF.png",
+          "x": 700,
+          "y": 435,
+          "w": 146,
+          "h": 51
+        }
+      },
+      "blink": {
+        "file": "tpose_blink.png",
+        "x": 610,
+        "y": 290,
+        "w": 321,
+        "h": 74
+      }
+    }
+  }
+}
