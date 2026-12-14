@@ -1,8 +1,23 @@
 {
   "latte-math": {
+    "status": "rendered",
+    "attempts": 2,
     "hash": "89684876524c",
-    "attempts": 1,
-    "status": "error",
-    "error": "HyperFrames render failed (code 1)"
+    "qa": {
+      "duration": 43.0,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -15.8,
+      "problems": []
+    },
+    "title": "Your $5 Coffee Costs More Than You Think",
+    "topic": "Small daily spending adds up: $5 a day for a year, and what the same money could grow to",
+    "chars": 609,
+    "mode": "render_only",
+    "rendered_utc": "2026-12-14T09:32:48+00:00",
+    "publish": {
+      "skipped": "mode render_only: no upload"
+    }
   }
 }

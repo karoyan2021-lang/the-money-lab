@@ -1,0 +1,27 @@
+2026-12-14 09:30:40,276 INFO moneylab: HyperFrames: npx --yes hyperframes@0.10.43 render --quality delivery -o /home/runner/work/the-money-lab/the-money-lab/work/shorts/latte-math/latte-math.mp4
+2026-12-14 09:32:42,670 INFO moneylab: render output tail:
+frame 1248/1290
+@hf-progress {"code":"encode","done":1248,"total":1290,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1290/1290
+@hf-progress {"code":"encode","done":1290,"total":1290,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":42.98,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":42.98,"total":42.98,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /home/runner/work/the-money-lab/the-money-lab/work/shorts/latte-math/latte-math.mp4
+   27.3 MB · 43.0s video · rendered in 1m 59.9s
+   beginframe capture · software gpu · compile 0.8s · extract 0.0s · audio 1.8s · probe 0.1s · setup 1.9s · capture 1m 56.8s · encode (during capture) 1m 56.8s · assemble 0.2s
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[0,0,0]}}
+Checking browser...
+Browser: cache
+[WARN] [compile] Audio "sfx0" (assets/whoosh.wav) is 0.35s but its data-duration is 0.60s, so the slot is shortened to the media length. Set data-duration to ~0.35s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"7206d3f1-c9df-422e-8f70-eeb3257bb475"}
+[WARN] [compile] Audio "sfx1" (assets/whoosh.wav) is 0.35s but its data-duration is 0.60s, so the slot is shortened to the media length. Set data-duration to ~0.35s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"7206d3f1-c9df-422e-8f70-eeb3257bb475"}
+[WARN] [compile] Audio "sfx2" (assets/whoosh.wav) is 0.35s but its data-duration is 0.60s, so the slot is shortened to the media length. Set data-duration to ~0.35s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"7206d3f1-c9df-422e-8f70-eeb3257bb475"}
+[WARN] [compile] Audio "sfx3" (assets/whoosh.wav) is 0.35s but its data-duration is 0.60s, so the slot is shortened to the media length. Set data-duration to ~0.35s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"7206d3f1-c9df-422e-8f70-eeb3257bb475"}
+[WARN] [compile] Audio "sfx4" (assets/whoosh.wav) is 0.35s but its data-duration is 0.60s, so the slot is shortened to the media length. Set data-duration to ~0.35s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"7206d3f1-c9df-422e-8f70-eeb3257bb475"}
+[WARN] [compile] Audio "sfx5" (assets/whoosh.wav) is 0.35s but its data-duration is 0.60s, so the slot is shortened to the media length. Set data-duration to ~0.35s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"7206d3f1-c9df-422e-8f70-eeb3257bb475"}
+[INFO] streaming-encode gate {"renderJobId":"7206d3f1-c9df-422e-8f70-eeb3257bb475","enabled":true,"reason":"single_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":1,"durationSeconds":42.98,"maxDurationSeconds":240}
+
+2026-12-14 09:32:49,198 INFO moneylab: latte-math -> rendered
