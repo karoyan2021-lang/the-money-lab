@@ -291,7 +291,7 @@ def build_project(spec: dict, out_dir: Path) -> Path:
         for _ in range(18))
     sfx_html = ""
     for k, (t, f) in enumerate(spec.get("sfx_events", [])):
-        sfx_html += (f'<audio id="sfx{k}" class="clip" src="assets/{f}" data-start="{t:.3f}" data-duration="0.6" '
+        sfx_html += (f'<audio id="sfx{k}" class="clip" src="assets/{f}" data-start="{t:.3f}" data-duration="0.35" '
                      f'data-volume="0.35" data-track-index="5"></audio>')
 
     page = PAGE.format(

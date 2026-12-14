@@ -357,6 +357,9 @@ def process(path: Path, mode: str) -> dict:
     final = loudnorm(raw)
     q = qa(final)
     contact_sheet(final, PREVIEWS / f"{key}.jpg", q["duration"])
+    # small preview video in the repo so the owner can watch it on GitHub (housekeeping removes old ones)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(final), "-vf", "scale=540:-2", "-c:v", "libx264",
+                    "-preset", "veryfast", "-crf", "30", "-c:a", "aac", "-b:a", "96k", str(PREVIEWS / f"{key}.mp4")], check=True)
     rec = {"status": "rendered", "attempts": rec.get("attempts", 1), "hash": rec["hash"], "qa": q, "title": script["title"], "topic": script.get("topic", ""),
            "chars": len(" ".join(s["say"] for s in script["scenes"])), "mode": mode,
            "rendered_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
@@ -419,6 +422,10 @@ def main() -> int:
             st = _state(); st[f.stem] = {**st.get(f.stem, {}), "status": "error", "error": str(exc)[:500]}; _save_state(st)
             log.info("attempts so far: %s", st[f.stem].get("attempts"))
             notify.send(f"🦊 Short {f.stem} Fehler: {str(exc)[:600]}")
+    # keep the newest 40 preview files (20 Shorts) in the repo
+    if PREVIEWS.exists():
+        for old in sorted(PREVIEWS.iterdir(), key=lambda x: x.name, reverse=True)[40:]:
+            old.unlink()
     return 1 if failed else 0
 
 
