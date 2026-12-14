@@ -38,7 +38,7 @@ You only write and push the scripts; you never render or upload yourself.
   "scenes": [
     {"say": "spoken text of this beat", "title": ["top line", "line in the gold box"],
      "graphic": {"type": "number", "value": "$1,825", "label": "short label"},
-     "gesture": "none"}
+     "pose": "point_you", "talk": "idle"}
   ]
 }
 ```
@@ -55,12 +55,24 @@ You only write and push the scripts; you never render or upload yourself.
     computed in code and shown on screen, so the narration must agree with it (compute it yourself first:
     each year value = value × (1 + rate) + monthly × 12). Rate is always hypothetical, at most 0.12.
   - `word`: `{"text": "ONE WORD OR NUMBER", "sub": "small line"}`
-- `gesture` (the fox): `raise` (big reveal), `open` (explaining), `wave` (hello / follow), `shrug` (trap / "oops"),
-  `none` (arms crossed, talking). Use a gesture on 3–5 scenes, never on two scenes in a row with the same one.
+- `pose` (the fox drawing for this beat; pick what the line FEELS like, the fox must act the script):
+  - talking poses (lip-sync, can hold a whole scene): `idle` (arms crossed, calm explaining), `me` (points at
+    himself: "I", "my trick"), `point_you` (points at the viewer: "you", challenges, call to action), `think`
+    (hand on chin: questions, "let's think"), `open` (arms wide: welcome, big picture)
+  - reaction poses (open mouth, shown ~1.5 s with a squash-and-stretch pop and a camera punch-in, then the fox
+    talks again in `talk`): `shock` (scary number, the trap), `idea` (light bulb: the hack, the solution),
+    `hype` (fists up: a win, big result), `laugh` (joke, relief, happy end), `angry` (scams, hidden fees),
+    `sad` (money lost), `confused` (myths, "wait, what?")
+  - optional `talk`: the talking pose after a reaction (default rotates idle/me/point_you/think)
+  - Use 3–5 reactions per Short, never the same pose twice in a row, start with a strong hook pose
+    (`shock`, `point_you` or `confused` work well) and end with `point_you` or `laugh` on the call to action.
 - Voice (ElevenLabs "Liam", young and upbeat): write for the ear. Casual American English, contractions, "bucks",
   "grand", short sentences, the viewer is "you". Spell numbers the way they should be spoken when it matters
   ("eighteen hundred and twenty five dollars"); on-screen numbers go in the graphics. No dashes, no emojis, no
-  stage directions. Run the Humanizer pass (`tools/humanizer/SKILL.md`) over every `say` line.
+  stage directions. Run the Humanizer pass (`tools/humanizer/SKILL.md`, blader/humanizer) over every `say` line:
+  read the skill and apply it, keeping every number and the casual spoken register.
+- Pauses are cut automatically after voicing (`tools/cut-video` rules, aggressive table: gaps over 0.25 s become
+  0.1 s mid-sentence, 0.22 s at a full stop), so write in full sentences and let punctuation carry the rhythm.
 - Every number on screen and in the narration must be correct and consistent with each other.
 
 ## 3. Check and push

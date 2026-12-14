@@ -1,0 +1,415 @@
+{
+  "idle_nose": [
+    675,
+    545
+  ],
+  "poses": {
+    "idle": {
+      "file": "idle.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 782,
+      "h": 736,
+      "nose": [
+        414.4,
+        335.2
+      ],
+      "scale": 1.01,
+      "fs": 0.6139,
+      "talk": true,
+      "mood": "calm explaining, arms crossed (default talking pose)",
+      "mouths": {
+        "A": {
+          "file": "idle_mA.png",
+          "x": 341.3,
+          "y": 354.8,
+          "w": 146,
+          "h": 73
+        },
+        "E": {
+          "file": "idle_mE.png",
+          "x": 333.3,
+          "y": 348.7,
+          "w": 162,
+          "h": 61
+        },
+        "O": {
+          "file": "idle_mO.png",
+          "x": 370.8,
+          "y": 378.8,
+          "w": 87,
+          "h": 43
+        },
+        "M": {
+          "file": "idle_mM.png",
+          "x": 356.0,
+          "y": 364.6,
+          "w": 117,
+          "h": 33
+        },
+        "F": {
+          "file": "idle_mF.png",
+          "x": 356.0,
+          "y": 364.6,
+          "w": 117,
+          "h": 40
+        }
+      },
+      "blink": {
+        "file": "idle_blink.png",
+        "x": 278.7,
+        "y": 240.6,
+        "w": 257,
+        "h": 56
+      }
+    },
+    "me": {
+      "file": "me.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 846,
+      "h": 783,
+      "nose": [
+        437.3,
+        334.1
+      ],
+      "scale": 0.95,
+      "fs": 0.6526,
+      "talk": true,
+      "mood": "pointing at himself: 'I', 'my tip', 'here's what I do'",
+      "mouths": {
+        "A": {
+          "file": "me_mA.png",
+          "x": 364.2,
+          "y": 353.7,
+          "w": 146,
+          "h": 73
+        },
+        "E": {
+          "file": "me_mE.png",
+          "x": 356.3,
+          "y": 347.2,
+          "w": 162,
+          "h": 61
+        },
+        "O": {
+          "file": "me_mO.png",
+          "x": 392.9,
+          "y": 377.2,
+          "w": 89,
+          "h": 44
+        },
+        "M": {
+          "file": "me_mM.png",
+          "x": 378.5,
+          "y": 363.5,
+          "w": 117,
+          "h": 33
+        },
+        "F": {
+          "file": "me_mF.png",
+          "x": 378.5,
+          "y": 363.5,
+          "w": 117,
+          "h": 40
+        }
+      },
+      "blink": {
+        "file": "me_blink.png",
+        "x": 301.5,
+        "y": 238.9,
+        "w": 257,
+        "h": 57
+      }
+    },
+    "point_you": {
+      "file": "point_you.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 838,
+      "h": 783,
+      "nose": [
+        430.7,
+        343.9
+      ],
+      "scale": 0.95,
+      "fs": 0.6526,
+      "talk": true,
+      "mood": "pointing at the viewer: 'you', a direct challenge or call to action",
+      "mouths": {
+        "A": {
+          "file": "point_you_mA.png",
+          "x": 357.6,
+          "y": 363.5,
+          "w": 146,
+          "h": 73
+        },
+        "E": {
+          "file": "point_you_mE.png",
+          "x": 349.8,
+          "y": 357.0,
+          "w": 162,
+          "h": 61
+        },
+        "O": {
+          "file": "point_you_mO.png",
+          "x": 386.4,
+          "y": 387.0,
+          "w": 89,
+          "h": 44
+        },
+        "M": {
+          "file": "point_you_mM.png",
+          "x": 372.0,
+          "y": 373.3,
+          "w": 117,
+          "h": 33
+        },
+        "F": {
+          "file": "point_you_mF.png",
+          "x": 372.0,
+          "y": 373.3,
+          "w": 117,
+          "h": 40
+        }
+      },
+      "blink": {
+        "file": "point_you_blink.png",
+        "x": 295.0,
+        "y": 248.7,
+        "w": 257,
+        "h": 57
+      }
+    },
+    "think": {
+      "file": "think.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1041,
+      "h": 1561,
+      "nose": [
+        529.5,
+        365.9
+      ],
+      "scale": 0.61,
+      "fs": 1.0164,
+      "talk": true,
+      "mood": "hand on chin, thinking: questions, 'let's think about it'",
+      "mouths": {
+        "A": {
+          "file": "think_mA.png",
+          "x": 453.3,
+          "y": 382.2,
+          "w": 152,
+          "h": 57
+        },
+        "E": {
+          "file": "think_mE.png",
+          "x": 445.2,
+          "y": 376.1,
+          "w": 169,
+          "h": 55
+        },
+        "O": {
+          "file": "think_mO.png",
+          "x": 482.8,
+          "y": 404.5,
+          "w": 94,
+          "h": 29
+        },
+        "M": {
+          "file": "think_mM.png",
+          "x": 467.5,
+          "y": 391.3,
+          "w": 124,
+          "h": 38
+        },
+        "F": {
+          "file": "think_mF.png",
+          "x": 467.5,
+          "y": 391.3,
+          "w": 124,
+          "h": 39
+        }
+      },
+      "blink": {
+        "file": "think_blink.png",
+        "x": 391.3,
+        "y": 268.3,
+        "w": 261,
+        "h": 62
+      }
+    },
+    "open": {
+      "file": "open.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1237,
+      "h": 825,
+      "nose": [
+        621.6,
+        320.5
+      ],
+      "scale": 0.77,
+      "fs": 0.8052,
+      "talk": true,
+      "mood": "arms wide open: welcome, 'the whole thing', big picture",
+      "mouths": {
+        "A": {
+          "file": "open_mA.png",
+          "x": 546.7,
+          "y": 338.2,
+          "w": 150,
+          "h": 76
+        },
+        "E": {
+          "file": "open_mE.png",
+          "x": 539.5,
+          "y": 332.5,
+          "w": 164,
+          "h": 63
+        },
+        "O": {
+          "file": "open_mO.png",
+          "x": 576.5,
+          "y": 361.5,
+          "w": 90,
+          "h": 46
+        },
+        "M": {
+          "file": "open_mM.png",
+          "x": 562.0,
+          "y": 348.6,
+          "w": 119,
+          "h": 35
+        },
+        "F": {
+          "file": "open_mF.png",
+          "x": 562.0,
+          "y": 348.6,
+          "w": 119,
+          "h": 43
+        }
+      },
+      "blink": {
+        "file": "open_blink.png",
+        "x": 484.7,
+        "y": 224.6,
+        "w": 259,
+        "h": 59
+      }
+    },
+    "idea": {
+      "file": "idea.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 965,
+      "h": 896,
+      "nose": [
+        519.9,
+        371.3
+      ],
+      "scale": 0.83,
+      "fs": 0.747,
+      "talk": false,
+      "mood": "light bulb, excited: the trick, the solution, 'here's the hack'",
+      "mouths": {}
+    },
+    "hype": {
+      "file": "hype.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 903,
+      "h": 835,
+      "nose": [
+        487.6,
+        351.8
+      ],
+      "scale": 0.89,
+      "fs": 0.6966,
+      "talk": false,
+      "mood": "fists up, fired up: a win, a big number, motivation",
+      "mouths": {}
+    },
+    "laugh": {
+      "file": "laugh.png",
+      "x": 13.2,
+      "y": 0.0,
+      "w": 1193,
+      "h": 1334,
+      "nose": [
+        619.0,
+        310.0
+      ],
+      "scale": 0.61,
+      "fs": 1.0164,
+      "talk": false,
+      "mood": "laughing, arms open: joke, relief, happy ending",
+      "mouths": {}
+    },
+    "shock": {
+      "file": "shock.png",
+      "x": 69.9,
+      "y": 0.0,
+      "w": 1246,
+      "h": 1468,
+      "nose": [
+        675.2,
+        350.6
+      ],
+      "scale": 0.55,
+      "fs": 1.1273,
+      "talk": false,
+      "mood": "shocked, hands up: surprising cost, scary number, the trap",
+      "mouths": {}
+    },
+    "angry": {
+      "file": "angry.png",
+      "x": 41.0,
+      "y": 0.0,
+      "w": 949,
+      "h": 1387,
+      "nose": [
+        526.5,
+        373.0
+      ],
+      "scale": 0.65,
+      "fs": 0.9538,
+      "talk": false,
+      "mood": "angry fists: scams, hidden fees, unfair tricks",
+      "mouths": {}
+    },
+    "sad": {
+      "file": "sad.png",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 894,
+      "h": 1341,
+      "nose": [
+        447.1,
+        360.6
+      ],
+      "scale": 0.71,
+      "fs": 0.8732,
+      "talk": false,
+      "mood": "sad, arms hanging: money lost, bad outcome",
+      "mouths": {}
+    },
+    "confused": {
+      "file": "confused.png",
+      "x": 16.7,
+      "y": 0.0,
+      "w": 1118,
+      "h": 1329,
+      "nose": [
+        567.8,
+        343.5
+      ],
+      "scale": 0.63,
+      "fs": 0.9841,
+      "talk": false,
+      "mood": "shrug with question mark: myths, 'wait, what?', confusing rules",
+      "mouths": {}
+    }
+  }
+}

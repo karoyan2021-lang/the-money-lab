@@ -74,8 +74,8 @@
   "retention_days": 14,
   "keep_run_logs": 30,
   "shorts": {
-    "mode": "render_only",
-    "_mode_help": "render_only = render and check only; zernio_private_test = private upload; daily = scheduled public uploads at the times below",
+    "mode": "daily",
+    "_mode_help": "render_only = render and check only; zernio_private_test = private upload; daily = scheduled public uploads at the times below; publish_now = public at once (manual runs only)",
     "times": {
       "am": "09:00",
       "pm": "19:00"

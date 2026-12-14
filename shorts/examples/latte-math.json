@@ -5,51 +5,131 @@
   "category": "money-basics",
   "title": "Your $5 Coffee Costs More Than You Think",
   "description": "Five bucks a day feels like nothing. The fox runs the numbers on a year of daily coffee and shows what the same money could become if you invested it instead, using a clearly hypothetical 7% yearly return.\n\nNo shame about coffee here: the point is to know what a habit really costs, then decide on purpose.",
-  "tags": ["money tips", "saving money", "compound interest", "budgeting", "personal finance"],
-  "hashtags": ["#moneytips", "#personalfinance"],
+  "tags": [
+    "money tips",
+    "saving money",
+    "compound interest",
+    "budgeting",
+    "personal finance"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance"
+  ],
   "sources": [],
   "scenes": [
     {
       "say": "Your five dollar coffee is way more expensive than you think.",
-      "title": ["Your $5 coffee", "costs more"],
-      "graphic": {"type": "number", "value": "$5", "label": "a day, every day"},
-      "gesture": "none"
+      "title": [
+        "Your $5 coffee",
+        "costs more"
+      ],
+      "graphic": {
+        "type": "number",
+        "value": "$5",
+        "label": "a day, every day"
+      },
+      "pose": "point_you"
     },
     {
       "say": "Watch. Five bucks times three hundred sixty five days is eighteen hundred and twenty five dollars a year.",
-      "title": ["Do the", "math"],
-      "graphic": {"type": "equation", "parts": ["$5", "×", "365", "=", "$1,825"]},
-      "gesture": "raise"
+      "title": [
+        "Do the",
+        "math"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$5",
+          "×",
+          "365",
+          "=",
+          "$1,825"
+        ]
+      },
+      "pose": "idea",
+      "talk": "idle"
     },
     {
       "say": "That's a plane ticket. Or half a used car payment for a whole year. Gone, one cup at a time.",
-      "title": ["That's a", "vacation"],
-      "graphic": {"type": "word", "text": "$1,825", "sub": "every single year"},
-      "gesture": "shrug"
+      "title": [
+        "That's a",
+        "vacation"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "$1,825",
+        "sub": "every single year"
+      },
+      "pose": "shock",
+      "talk": "me"
     },
     {
       "say": "Now flip it. Say you invest that money instead. About a hundred fifty bucks a month.",
-      "title": ["Now", "flip it"],
-      "graphic": {"type": "compare", "left": {"label": "Coffee", "value": "$0"}, "right": {"label": "Invested", "value": "$152/mo"}, "winner": "right"},
-      "gesture": "open"
+      "title": [
+        "Now",
+        "flip it"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "Coffee",
+          "value": "$0"
+        },
+        "right": {
+          "label": "Invested",
+          "value": "$152/mo"
+        },
+        "winner": "right"
+      },
+      "pose": "think"
     },
     {
       "say": "With a hypothetical seven percent a year, after thirty years that habit turns into well over a hundred and fifty thousand dollars.",
-      "title": ["30 years", "later"],
-      "graphic": {"type": "growth", "start": 0, "rate": 0.07, "years": 30, "monthly": 152, "label": "investing $152 a month"},
-      "gesture": "raise"
+      "title": [
+        "30 years",
+        "later"
+      ],
+      "graphic": {
+        "type": "growth",
+        "start": 0,
+        "rate": 0.07,
+        "years": 30,
+        "monthly": 152,
+        "label": "investing $152 a month"
+      },
+      "pose": "hype",
+      "talk": "idle"
     },
     {
       "say": "I'm not saying never buy coffee. I'm saying know the price. Three quick moves.",
-      "title": ["Not no coffee", "know the price"],
-      "graphic": {"type": "steps", "items": ["Brew at home 3 days a week", "Auto-invest what you save", "Enjoy the other days guilt-free"]},
-      "gesture": "wave"
+      "title": [
+        "Not no coffee",
+        "know the price"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Brew at home 3 days a week",
+          "Auto-invest what you save",
+          "Enjoy the other days guilt-free"
+        ]
+      },
+      "pose": "me"
     },
     {
       "say": "Follow the fox for more money math in under a minute.",
-      "title": ["Follow for", "more"],
-      "graphic": {"type": "word", "text": "Follow", "sub": "money math in 60 seconds"},
-      "gesture": "wave"
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "laugh",
+      "talk": "point_you"
     }
   ]
 }

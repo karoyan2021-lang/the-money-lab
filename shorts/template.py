@@ -1,7 +1,8 @@
 """Turn a short's spec (script + word timings) into a HyperFrames project (index.html + assets/).
 
-The fox is a code puppet built from shorts/rig/out (see build_rig.py): an idle talking pose (arms crossed) and a
-gesture pose (arms rotate at the shoulders). Mouth shapes follow the narration's word timings; blinks are seeded.
+The fox is a pose library built from the owner's drawings (shorts/rig/build_poses.py): talking poses carry mouth
+shapes for lip-sync and blinks; reaction poses (shock, idea, laugh...) pop in with squash and stretch. Mouth shapes
+follow the narration's word timings; blinks are seeded.
 Everything is a function of the paused GSAP timeline, as HyperFrames requires.
 """
 from __future__ import annotations
@@ -15,7 +16,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RIG = ROOT / "shorts" / "rig" / "out"
+RIG = ROOT / "shorts" / "rig" / "out" / "poses"
 GSAP = ROOT / "shorts" / "vendor" / "gsap.min.js"
 FONTS = ROOT / "brand" / "fonts"
 
@@ -25,13 +26,37 @@ CENTER_X = W / 2
 NOSE_Y = 1500               # where the fox's nose sits in the frame
 GOLD, CHALK, GREEN = "#F2C14E", "#F4F1E8", "#0E2B22"
 
-GESTURES = {
-    # lift angle per arm in degrees (positive = up), and an optional wave on the right arm
-    "raise": {"L": 42, "R": 42, "wave": 0},
-    "open": {"L": -38, "R": -38, "wave": 0},
-    "wave": {"L": -50, "R": 48, "wave": 12},
-    "shrug": {"L": -30, "R": -30, "wave": 0, "bounce": True},
-}
+LEGACY_GESTURE = {"raise": "hype", "open": "open", "wave": "point_you", "shrug": "confused", "none": "idle"}
+TALK_ROTATION = ["idle", "me", "idle", "point_you", "idle", "think"]
+REACTION_HOLD = 1.5   # a reaction drawing (open mouth) holds this long, then the fox talks again
+
+
+def pose_plan(scenes: list[dict], dur: float) -> list[tuple[float, str]]:
+    """[(time, pose)] for the whole video. A scene names `pose` (any drawing) and optionally `talk` (a talking
+    pose for the rest of the scene after a reaction)."""
+    import json as _j
+    lib = _j.loads((RIG / "poses.json").read_text())["poses"]
+    plan: list[tuple[float, str]] = []
+    for i, sc in enumerate(scenes):
+        st, en = sc["start"], sc["end"]
+        p = sc.get("pose") or LEGACY_GESTURE.get(sc.get("gesture", "none"), "idle")
+        if p not in lib:
+            p = "idle"
+        talk = sc.get("talk") if sc.get("talk") in lib and lib[sc.get("talk")]["talk"] else None
+        if not lib[p]["talk"]:
+            plan.append((st, p))
+            if en - st > REACTION_HOLD + 0.5:
+                plan.append((st + REACTION_HOLD, talk or TALK_ROTATION[i % len(TALK_ROTATION)]))
+        else:
+            plan.append((st, p))
+            if talk and talk != p and en - st > 3.0:
+                plan.append((st + (en - st) / 2, talk))
+    out: list[tuple[float, str]] = []
+    for t, p in plan:
+        if out and out[-1][1] == p:
+            continue
+        out.append((round(t, 3), p))
+    return out
 
 
 # ---------------------------------------------------------------- lip-sync
@@ -189,9 +214,7 @@ def build_project(spec: dict, out_dir: Path) -> Path:
         shutil.rmtree(out_dir)
     (out_dir / "assets" / "rig").mkdir(parents=True)
     (out_dir / "assets" / "fonts").mkdir(parents=True)
-    rig = json.loads((RIG / "rig.json").read_text())
-    for f in RIG.glob("*.png"):
-        shutil.copy(f, out_dir / "assets" / "rig" / f.name)
+    lib = json.loads((RIG / "poses.json").read_text())["poses"]
     shutil.copy(GSAP, out_dir / "assets" / "gsap.min.js")
     shutil.copy(FONTS / "Anton-Regular.ttf", out_dir / "assets" / "fonts" / "Anton-Regular.ttf")
     shutil.copy(spec["audio"], out_dir / "assets" / "voice.mp3")
@@ -201,33 +224,31 @@ def build_project(spec: dict, out_dir: Path) -> Path:
     dur = round(float(spec["duration"]), 2)
     seed = int(spec.get("seed", 7))
 
-    # --- fox: both poses share the same head size and nose position
-    idle, tpose = rig["poses"]["idle"], rig["poses"]["tpose"]
-    s_idle = IDLE_SCALE
-    s_t = s_idle * 258 / 197  # match the eye span of the two drawings
-    def origin(p, s):
-        return CENTER_X - p["nose"][0] * s, NOSE_Y - p["nose"][1] * s
-    io = origin(idle, s_idle)
-    to = origin(tpose, s_t)
+    # --- fox: one layer per pose, all with the same head size and the nose on the same spot
+    plan = pose_plan(spec["scenes"], dur)
+    used = sorted({p for _, p in plan} | {"idle"})
     parts = []
-    parts.append('<div id="pose-idle" class="pose">')
-    parts.append(_layer("idle", "body", idle["layers"]["body"], s_idle, *io))
-    for v, L in idle["mouths"].items():
-        parts.append(_layer("idle", f"m{v}", L, s_idle, *io, "opacity:0", f"mouth m-{v}"))
-    parts.append(_layer("idle", "blink", idle["blink"], s_idle, *io, "opacity:0", "blink"))
-    parts.append("</div>")
-    parts.append('<div id="pose-gest" class="pose" style="opacity:0">')
-    parts.append(_layer("tpose", "body", tpose["layers"]["body"], s_t, *to))
-    for side in ("L", "R"):
-        L = tpose["layers"][f"arm{side}"]
-        px, py = L["pivot"]
-        parts.append(_layer("tpose", f"arm{side}", L, s_t, *to,
-                            f"transform-origin:{px * s_t:.1f}px {py * s_t:.1f}px", "arm"))
-    for v, L in tpose["mouths"].items():
-        parts.append(_layer("tpose", f"m{v}", L, s_t, *to, "opacity:0", f"mouth m-{v}"))
-    parts.append(_layer("tpose", "blink", tpose["blink"], s_t, *to, "opacity:0", "blink"))
-    parts.append("</div>")
+    for name in used:
+        P = lib[name]
+        ox, oy = CENTER_X - P["nose"][0], NOSE_Y - P["nose"][1]
+        for f in [P["file"]] + [m["file"] for m in P["mouths"].values()] + ([P["blink"]["file"]] if P.get("blink") else []):
+            shutil.copy(RIG / f, out_dir / "assets" / "rig" / f)
+        first = 1 if name == plan[0][1] else 0   # the opening pose is visible on frame 0 without a tween
+        parts.append(f'<div id="pose-{name}" class="pose" style="opacity:{first};transform-origin:{CENTER_X}px {NOSE_Y + 260}px">')
+        parts.append(_layer(name, "body", P, 1.0, ox, oy))
+        for v, L in P["mouths"].items():
+            parts.append(_layer(name, f"m{v}", L, 1.0, ox, oy, "opacity:0", f"mouth m-{v}"))
+        if P.get("blink"):
+            parts.append(_layer(name, "blink", P["blink"], 1.0, ox, oy, "opacity:0", "blink"))
+        parts.append("</div>")
     fox_html = "\n".join(parts)
+    pose_js = [f"showPose({t:.3f}, '{p}', {str(lib[p]['talk']).lower()});" for t, p in plan]
+    for t, p in plan:
+        if not lib[p]["talk"]:
+            pose_js.append(f"punch({t:.3f});")
+    # small nods on stressed words (numbers, long words, ends of sentences)
+    nod_js = [f"nod({w['start']:.3f});" for w in spec["words"]
+              if re.search(r"[\d$%]", w["w"]) or len(re.sub(r"\W", "", w["w"])) >= 7 or w["w"][-1:] in "!?"]
 
     # --- scenes: title + graphic
     scene_html, scene_js = [], []
@@ -247,11 +268,6 @@ def build_project(spec: dict, out_dir: Path) -> Path:
         js += g_js
         js.append("} FAST=false;")
         scene_js.append("\n".join(js))
-        gest = sc.get("gesture") or "none"
-        if gest in GESTURES and d > 1.4:
-            g = GESTURES[gest]
-            hold = min(2.2, d - 0.4)
-            scene_js.append(f"gesture({st + 0.15}, {hold:.2f}, {g['L']}, {g['R']}, {g.get('wave', 0)}, {str(bool(g.get('bounce'))).lower()});")
 
     # --- captions: groups of up to 3 words, active word in gold
     words = spec["words"]
@@ -297,8 +313,8 @@ def build_project(spec: dict, out_dir: Path) -> Path:
     page = PAGE.format(
         W=W, H=H, DUR=dur, GOLD=GOLD, CHALK=CHALK, GREEN=GREEN, BOKEH=bokeh, FOX=fox_html,
         SCENES="\n".join(scene_html), CAPS="\n".join(cap_html), SFX=sfx_html,
-        JS="\n".join(scene_js + cap_js + mouth_js + blink_js),
-        BREATH_REPEATS=max(1, int(dur / 1.8)), CX=CENTER_X,
+        JS="\n".join(pose_js + nod_js + scene_js + cap_js + mouth_js + blink_js),
+        BREATH_REPEATS=max(1, int(dur / 1.8)), SWAY_REPEATS=max(1, int(dur / 2.6)), FLOAT_REPEATS=max(1, int(dur / 1.7)), CX=CENTER_X,
     )
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     return out_dir
@@ -357,8 +373,12 @@ html, body {{ margin:0; padding:0; background:#000; }}
 .gsvg {{ width:860px; height:200px; overflow:visible; margin-top:6px; }}
 .gaxis {{ stroke: rgba(244,241,232,0.35); stroke-width:4; }}
 .gline {{ fill:none; stroke:{GOLD}; stroke-width:12; stroke-linecap:round; stroke-linejoin:round; }}
-#fox {{ position:absolute; inset:0; }}
-.pose {{ position:absolute; inset:0; transform-origin: {CX}px 1920px; }}
+#fox, #foxsway, #foxzoom, #foxnod {{ position:absolute; inset:0; }}
+#fox {{ transform-origin: {CX}px 1920px; }}
+#foxsway {{ transform-origin: {CX}px 1920px; }}
+#foxzoom {{ transform-origin: {CX}px 1500px; }}
+#foxnod {{ transform-origin: {CX}px 1700px; }}
+.pose {{ position:absolute; inset:0; }}
 .part {{ position:absolute; }}
 #caps {{ position:absolute; left:50px; right:50px; top:905px; height:140px; }}
 .cap {{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }}
@@ -372,7 +392,7 @@ html, body {{ margin:0; padding:0; background:#000; }}
   <div id="bg"></div><div id="chalk"></div>
   <div id="bokeh">{BOKEH}</div>
   <div id="brand">THE MONEY <b>LAB</b></div>
-  <div id="fox">{FOX}</div>
+  <div id="fox"><div id="foxsway"><div id="foxzoom"><div id="foxnod">{FOX}</div></div></div></div>
   {SCENES}
   <div id="caps">{CAPS}</div>
   <audio id="voice" class="clip" src="assets/voice.mp3" data-start="0" data-duration="{DUR}" data-track-index="4"></audio>
@@ -401,25 +421,31 @@ function mouth(t, v) {{
   mouthNow = v;
 }}
 function blink(t) {{ tl.set('.blink', {{opacity:1}}, t); tl.set('.blink', {{opacity:0}}, t + 0.12); }}
-function gesture(t, hold, aL, aR, wave, bounce) {{
-  // switch to the gesture pose with a small squash, move the arms, come back
-  tl.set('#pose-idle', {{opacity:0}}, t); tl.set('#pose-gest', {{opacity:1}}, t);
-  tl.fromTo('#pose-gest', {{scaleY:0.96, scaleX:1.03}}, {{scaleY:1, scaleX:1, duration:0.22, ease:'back.out(3)'}}, t);
-  tl.fromTo('#tpose-armL', {{rotation:-50}}, {{rotation:aL, duration:0.35, ease:'back.out(1.8)'}}, t);
-  tl.fromTo('#tpose-armR', {{rotation:50}}, {{rotation:-aR, duration:0.35, ease:'back.out(1.8)'}}, t);
-  if (wave) {{
-    const n = Math.max(1, Math.floor((hold - 0.5) / 0.36));
-    tl.to('#tpose-armR', {{rotation:-aR - wave, duration:0.18, ease:'sine.inOut', yoyo:true, repeat:n*2-1}}, t + 0.4);
-  }}
-  if (bounce) tl.fromTo('#pose-gest', {{y:0}}, {{y:-14, duration:0.16, ease:'power2.out', yoyo:true, repeat:1}}, t + 0.4);
-  tl.to('#tpose-armL', {{rotation:-50, duration:0.25, ease:'power2.in'}}, t + hold - 0.25);
-  tl.to('#tpose-armR', {{rotation:50, duration:0.25, ease:'power2.in'}}, t + hold - 0.25);
-  tl.set('#pose-gest', {{opacity:0}}, t + hold); tl.set('#pose-idle', {{opacity:1}}, t + hold);
-  tl.fromTo('#pose-idle', {{scaleY:0.97}}, {{scaleY:1, duration:0.2, ease:'back.out(3)'}}, t + hold);
+let poseNow = null;
+function showPose(t, name, talk) {{
+  // cut to another drawing with squash and stretch, like a hand-animated key pose
+  if (poseNow) tl.set('#pose-' + poseNow, {{opacity:0}}, t);
+  tl.set('#pose-' + name, {{opacity:1}}, t);
+  if (t > 0) tl.fromTo('#pose-' + name, {{scaleX:1.07, scaleY:0.9, y:26, rotation: talk ? -1.5 : -3}},
+     {{scaleX:1, scaleY:1, y:0, rotation:0, duration: talk ? 0.28 : 0.42, ease:'elastic.out(1.1, 0.45)'}}, t);
+  if (!talk && t > 0) tl.fromTo('#pose-' + name, {{x:0}}, {{x:6, duration:0.05, yoyo:true, repeat:5, ease:'none'}}, t + 0.02);
+  poseNow = name;
+}}
+function punch(t) {{
+  // camera leans in on a reaction, then eases back
+  tl.fromTo('#foxzoom', {{scale:1}}, {{scale:1.07, duration:0.25, ease:'power3.out'}}, t);
+  tl.to('#foxzoom', {{scale:1, duration:0.5, ease:'power2.inOut'}}, t + 1.2);
+}}
+let lastNod = -1;
+function nod(t) {{
+  if (t - lastNod < 0.45) return;
+  lastNod = t;
+  tl.fromTo('#foxnod', {{y:0, rotation:0}}, {{y:-9, rotation:(Math.round(t*10)%2 ? 0.8 : -0.8), duration:0.12, ease:'power2.out', yoyo:true, repeat:1}}, t);
 }}
 // idle life: breathing and a slow sway (finite repeats, no infinite loops)
-tl.fromTo('#fox', {{scaleY:1, y:0}}, {{scaleY:1.012, y:-4, duration:0.9, ease:'sine.inOut', yoyo:true, repeat:{BREATH_REPEATS}}}, 0);
-tl.set('#tpose-armL', {{rotation:-50}}, 0); tl.set('#tpose-armR', {{rotation:50}}, 0);
+tl.fromTo('#fox', {{scaleY:1}}, {{scaleY:1.012, duration:0.9, ease:'sine.inOut', yoyo:true, repeat:{BREATH_REPEATS}}}, 0);
+tl.fromTo('#foxsway', {{rotation:-1.1}}, {{rotation:1.1, duration:2.6, ease:'sine.inOut', yoyo:true, repeat:{SWAY_REPEATS}}}, 0);
+tl.fromTo('.graphic', {{y:0}}, {{y:-10, duration:1.7, ease:'sine.inOut', yoyo:true, repeat:{FLOAT_REPEATS}}}, 0);
 tl.fromTo('#bokeh', {{y:0}}, {{y:-60, duration:{DUR}, ease:'none'}}, 0);
 {JS}
 window.__timelines = window.__timelines || {{}};

@@ -31,7 +31,8 @@ STATE = DATA / "shorts.json"            # per short: status, post id, QA
 PREVIEWS = DATA / "previews" / "shorts"
 SC = CONFIG.get("shorts", {})
 GRAPHIC_TYPES = {"number", "compare", "steps", "equation", "growth", "word"}
-GESTURES = {"raise", "open", "wave", "shrug", "none"}
+POSES = set(json.loads((ROOT / "shorts" / "rig" / "out" / "poses" / "poses.json").read_text())["poses"])
+TALK_POSES = {k for k, v in json.loads((ROOT / "shorts" / "rig" / "out" / "poses" / "poses.json").read_text())["poses"].items() if v["talk"]}
 DISCLAIMER = ("Education only, not personalised financial advice. Hypothetical examples are illustrations, "
               "not promises. Narration uses a synthetic voice; the fox is an animated character.")
 
@@ -66,8 +67,10 @@ def validate(script: dict) -> list[str]:
         g = s.get("graphic") or {}
         if g.get("type") not in GRAPHIC_TYPES:
             errs.append(f"scene {i}: graphic type {g.get('type')!r}")
-        if s.get("gesture", "none") not in GESTURES:
-            errs.append(f"scene {i}: gesture {s.get('gesture')!r}")
+        if s.get("pose", "idle") not in POSES:
+            errs.append(f"scene {i}: pose {s.get('pose')!r} (use one of {sorted(POSES)})")
+        if s.get("talk") and s["talk"] not in TALK_POSES:
+            errs.append(f"scene {i}: talk pose {s.get('talk')!r} (use one of {sorted(TALK_POSES)})")
         if not isinstance(s.get("title"), list) or len(s["title"]) != 2:
             errs.append(f"scene {i}: title must be [line, highlighted line]")
         if g.get("type") == "growth":
@@ -192,6 +195,66 @@ def speak(text: str, out_mp3: Path) -> list[dict]:
     return words
 
 
+# ------------------------------------------------------------------ cut silences (tools/cut-video, aggressive table)
+
+def _gap_target(gap: float, sentence_end: bool) -> float:
+    """cut-video's 'aggressive' silence table, softened at sentence ends so a TTS voice can still breathe."""
+    if gap < 0.25:
+        return gap
+    if gap <= 1.0:
+        return 0.22 if sentence_end else 0.1
+    return 0.3 if sentence_end else 0.2
+
+
+def cut_silences(mp3: Path, words: list[dict]) -> tuple[Path, list[dict], float]:
+    """Remove dead air between words (word boundaries come straight from ElevenLabs' character alignment, which is
+    what cut-video gets from forced alignment). Returns the tightened mp3, re-timed words and seconds removed."""
+    sr = 44100
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, dtype=np.float32).copy()
+    cuts: list[tuple[float, float]] = []
+    lead = words[0]["start"]
+    if lead > 0.12:
+        cuts.append((0.0, lead - 0.06))
+    for a, b in zip(words, words[1:]):
+        gap = b["start"] - a["end"]
+        tgt = _gap_target(gap, a["w"][-1:] in ".!?")
+        if gap - tgt > 0.03:
+            pad = tgt / 2
+            cuts.append((a["end"] + pad, b["start"] - pad))
+    tail_end = words[-1]["end"] + 0.35
+    total = len(y) / sr
+    if total > tail_end:
+        cuts.append((tail_end, total))
+    keep, pos = [], 0.0
+    for c0, c1 in cuts:
+        keep.append((pos, c0)); pos = c1
+    keep.append((pos, total))
+    fade = int(0.008 * sr)
+    pieces = []
+    for k0, k1 in keep:
+        seg = y[int(k0 * sr):int(k1 * sr)].copy()
+        if len(seg) > 2 * fade:
+            seg[:fade] *= np.linspace(0, 1, fade); seg[-fade:] *= np.linspace(1, 0, fade)
+        pieces.append(seg)
+    out = np.concatenate(pieces) if pieces else y
+
+    def remap(t: float) -> float:
+        removed = sum(min(c1, t) - c0 for c0, c1 in cuts if t > c0)
+        return max(0.0, t - removed)
+    new_words = [{**w, "start": round(remap(w["start"]), 3), "end": round(remap(w["end"]), 3)} for w in words]
+    wav = mp3.with_name("voice_tight.wav")
+    with wave.open(str(wav), "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        wf.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())
+    tight = mp3.with_name("voice_tight.mp3")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-b:a", "192k", str(tight)], check=True)
+    removed = sum(c1 - c0 for c0, c1 in cuts)
+    log.info("cut silences: %d cuts, %.2fs removed (%.1f%% of %.1fs)", len(cuts), removed, 100 * removed / total, total)
+    return tight, new_words, removed
+
+
 # ------------------------------------------------------------------ sound effects (made in code, no licences needed)
 
 def make_sfx(folder: Path) -> list[str]:
@@ -224,6 +287,7 @@ def build_spec(script: dict, work: Path) -> dict:
     words = speak(full, work / "voice.mp3")
     if not words:
         raise RuntimeError("no word timings from ElevenLabs")
+    audio, words, removed = cut_silences(work / "voice.mp3", words)
     # scene starts = the time of the first word of each scene's text
     offsets, pos = [], 0
     for t in texts:
@@ -240,10 +304,10 @@ def build_spec(script: dict, work: Path) -> dict:
     for i, s in enumerate(scenes):
         end = starts[i + 1] if i + 1 < len(scenes) else duration
         spec_scenes.append({"start": starts[i], "end": end, "title": s["title"], "graphic": s["graphic"],
-                            "gesture": s.get("gesture", "none")})
+                            "pose": s.get("pose"), "talk": s.get("talk"), "gesture": s.get("gesture", "none")})
     sfx = make_sfx(work)
     events = [(st, "whoosh.wav") for st in starts[1:]]
-    return {"duration": duration, "audio": str(work / "voice.mp3"), "words": words, "scenes": spec_scenes,
+    return {"duration": duration, "audio": str(audio), "silence_removed": round(removed, 2), "words": words, "scenes": spec_scenes,
             "seed": sum(map(ord, script["date"] + script["slot"])), "sfx": sfx, "sfx_events": events}
 
 
@@ -317,6 +381,8 @@ def publish(script: dict, video: Path, mode: str) -> dict:
     if mode == "daily":
         when = schedule_time(SC["times"][slot], script["date"])
         return zernio_schedule(kind, video, None, meta, when, None, script["date"], "public")
+    if mode == "publish_now":
+        return zernio_schedule(kind, video, None, meta, None, None, script["date"], "public")
     if mode == "zernio_private_test":
         return zernio_schedule(kind + "_test", video, None, meta, None, None, script["date"], "private")
     return {"skipped": f"mode {mode}: no upload"}
@@ -373,6 +439,8 @@ def process(path: Path, mode: str) -> dict:
     if mode == "daily":
         rec["status"] = "scheduled"
         rec["scheduled_for"] = f"{script['date']} {SC['times'][script['slot']]} New York"
+    elif mode == "publish_now":
+        rec["status"] = "published"
     elif mode == "zernio_private_test":
         rec["status"] = "private_test"
     st[key] = rec; _save_state(st)
