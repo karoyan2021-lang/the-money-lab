@@ -1,0 +1,125 @@
+{
+ "publish_date": "2026-12-16",
+ "topic": "What happens to gift card money: the store is paid up front, owes you until you spend, and unused balances become its revenue (breakage) or go to the state",
+ "category": "how-businesses-make-money",
+ "style": "assembly-line-diagram",
+ "titles": [
+  "Where Your Unused Gift Card Money Actually Goes",
+  "Stores Get Paid for Gift Cards You Never Use. Here's How",
+  "I Sent a $50 Gift Card Through the Factory. Follow the Money"
+ ],
+ "recommended_title_index": 0,
+ "title_reason": "It asks the exact question people have when they find an old card, in the words they would search for, and the film answers it in full: the register, the ledger, breakage and the state.",
+ "description": "Gift cards top holiday wish lists again this year, and a lot of them end up in a drawer. In this episode the Money Professor sends one 50 dollar gift card through a factory to see where the cash goes. The store gets paid on day one, it owes you until you spend, and federal rules keep the money from expiring for at least five years. Then comes the part most people never hear about: the dollars nobody spends. Stores can count an estimated share of them as revenue, which accountants call breakage, and in some states old balances go to the state's unclaimed property office, where you can still claim them.\n\nThe survey numbers come from Bankrate and YouGov (August 2024), the rules from the Consumer Financial Protection Bureau and the federal gift card regulation, and the company figures from one large coffee chain's public filings for fiscal 2025 and September 2026. The 50 dollar card with 46 spent and 4 left over is a made-up example. This is education, not financial or legal advice, and state rules differ.",
+ "chapters": [
+  {
+   "t": 0,
+   "title": "The gift card in the drawer"
+  },
+  {
+   "t": 22,
+   "title": "Station 1: the store gets paid first"
+  },
+  {
+   "t": 38,
+   "title": "Station 2: it owes you, so it's not a sale yet"
+  },
+  {
+   "t": 62,
+   "title": "Station 3: the drawer"
+  },
+  {
+   "t": 92,
+   "title": "Station 4: can a gift card expire?"
+  },
+  {
+   "t": 127,
+   "title": "Who gets the money nobody spends?"
+  },
+  {
+   "t": 152,
+   "title": "Breakage: the store's share"
+  },
+  {
+   "t": 176,
+   "title": "The state's share"
+  },
+  {
+   "t": 194,
+   "title": "How to keep your $50"
+  },
+  {
+   "t": 226,
+   "title": "The whole line"
+  }
+ ],
+ "tags": [
+  "gift cards",
+  "unused gift cards",
+  "gift card breakage",
+  "how stores make money",
+  "business models",
+  "unclaimed property",
+  "gift card expiration",
+  "holiday money tips",
+  "personal finance for beginners",
+  "how businesses make money",
+  "The Money Lab",
+  "Money Professor"
+ ],
+ "hashtags": [
+  "#GiftCards",
+  "#PersonalFinance",
+  "#HowBusinessWorks"
+ ],
+ "sources": [
+  "https://www.bankrate.com/f/102997/x/c53caa68d4/gift-card-survey-press-release.pdf",
+  "https://www.bankrate.com/credit-cards/news/gift-cards-survey/",
+  "https://www.consumerfinance.gov/about-us/blog/giving-or-receiving-gift-cards-know-the-terms-and-avoid-surprises/",
+  "https://www.law.cornell.edu/cfr/text/12/1005.20",
+  "https://s203.q4cdn.com/326826266/files/doc_financials/2025/q4/SBUX-9-28-2025-10-K-FINAL.pdf",
+  "https://investor.starbucks.com/news/financial-releases/news-details/2026/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2026-Results/",
+  "https://www.nbcnews.com/news/us-news/happens-billions-unspent-gift-cards-rcna131129",
+  "https://nrf.com/media-center/press-releases/affordability-shapes-winter-holiday-shopping-according-to-nrf-holiday-survey"
+ ],
+ "playlist": "business-models",
+ "thumbnail_concepts": [
+  {
+   "scene": "A young woman in a green sweater at a kitchen drawer stares in shock at a dusty golden gift card she just pulled out, mouth open, one hand on her forehead. Warm kitchen light from the left, dark teal wall behind her, the upper right of the frame is a plain calm wall.",
+   "text": "WHO KEPT IT?",
+   "ai_text": false,
+   "photo_query": "surprised woman"
+  },
+  {
+   "scene": "A giant golden gift card with a ribbon is being fed into a heavy industrial shredder-like machine that spits out glowing coins into three pipes, dramatic rim light on a dark green factory background, sparks flying. The headline is painted in huge bold cream letters across the top of the frame.",
+   "text": "THEY KEEP IT",
+   "ai_text": true,
+   "photo_query": "gift card"
+  },
+  {
+   "scene": "A single shiny gold gift card with a white ribbon stands upright in an open junk drawer among batteries and old keys, hard light, strong shadow, bright red background wall above the drawer, extreme colour contrast.",
+   "text": "$27 BILLION FORGOTTEN",
+   "ai_text": false,
+   "photo_query": "junk drawer"
+  }
+ ],
+ "review_times": [
+  1.6,
+  13.1,
+  14.5,
+  30,
+  47,
+  58,
+  88,
+  104,
+  118,
+  143,
+  152,
+  171,
+  189,
+  232,
+  238,
+  249
+ ],
+ "duration_estimate": 251
+}

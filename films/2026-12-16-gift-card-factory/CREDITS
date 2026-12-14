@@ -1,0 +1,11 @@
+The Money Lab — "The Gift Card Factory" (publish date 2026-12-16)
+Host: the Money Professor (brand/avatar.png, the channel's own artwork, unchanged; copied here as avatar.png)
+Picture: made entirely in code (Canvas 2D, lib.js and film.js), in the Assembly-Line Diagram grammar of the Lemo-Opuscar
+  library (github.com/lemomo-ai/lemo-opuscar). No footage, no photos, no logos. No company is named or drawn; the company
+  whose public filings are cited is listed in FACTS.md and meta.json only.
+Fonts: Big Shoulders Display (Patric King / Big Shoulders Project Authors) and Archivo (Omnibus-Type) — SIL Open Font
+  License 1.1, fetched from the Google Fonts repository by prepare.sh (the licence texts are saved beside them in fonts/)
+Voices: Kokoro-82M (kokoro-onnx), voices am_puck (the Money Professor) and af_heart (the viewer) — Apache License 2.0;
+  synthetic voices of fictional speakers. Speech check: faster-whisper (MIT)
+Music and sound effects: original, synthesised in mix.py and the library's core/audio/sfx.py — no third-party recordings
+Facts: see FACTS.md. The $50 / $46 / $4 card is an EXAMPLE computed in hypo.py.

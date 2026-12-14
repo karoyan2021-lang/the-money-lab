@@ -1,0 +1,14 @@
+{
+ "card": 50.0,
+ "spent": 46.0,
+ "left": 4.0,
+ "share_unused": 43,
+ "avg_unused": 244,
+ "total_unused_bn": 27,
+ "breakage_mn": 222.4,
+ "breakage_mn_round": 222,
+ "prepaid_bn": 1.76,
+ "prepaid_bn_spoken": 1.8,
+ "expire_years": 5,
+ "fee_free_months": 12
+}
