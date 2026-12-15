@@ -1,4 +1,0 @@
-2026-12-12 05:03:50,239 INFO moneylab: === smoke-mini SMOKE
-2026-12-12 05:03:50,239 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/smoke-mini/build.sh
-2026-12-12 05:04:13,127 INFO moneylab: QA any: {'file': 'smoke-mini.mp4', 'duration': 8.0, 'lufs': -14.2, 'black_s': 0, 'problems': []}
-2026-12-12 05:04:13,824 INFO moneylab: Telegram not configured; message: ✅ The Money Lab – SMOKE smoke-mini: {"smoke": "local", "qa": {"file": "smoke-mini.mp4", "duration": 8.0, "lufs": -14.2, "black_s": 0, "problems": []}}
