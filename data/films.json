@@ -162,5 +162,24 @@
     "state": "success",
     "stills": 16,
     "readcheck_ok": true
+  },
+  "2026-12-17-minimum-payment-sheet:READY": {
+    "key": "ready 1|3032561",
+    "state": "success",
+    "qa": {
+      "file": "minimum-payment.mp4",
+      "duration": 215.0,
+      "lufs": -14.2,
+      "black_s": 0,
+      "problems": []
+    },
+    "title": "What a $43 Minimum Payment Really Costs, Month by Month",
+    "publish": {
+      "post_id": "6b20b220686d40b1f055aa4b",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "mode": "daily"
   }
 }

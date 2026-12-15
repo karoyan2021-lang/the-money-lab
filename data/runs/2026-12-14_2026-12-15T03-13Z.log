@@ -1,0 +1,6 @@
+2026-12-15 03:13:56,843 INFO moneylab: === 2026-12-17-minimum-payment-sheet READY
+2026-12-15 03:13:56,844 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-17-minimum-payment-sheet/build.sh
+2026-12-15 03:20:43,209 INFO moneylab: QA film: {'file': 'minimum-payment.mp4', 'duration': 215.0, 'lufs': -14.2, 'black_s': 0, 'problems': []}
+2026-12-15 03:20:49,143 INFO moneylab: OCR headline check 'FIVE YEARS LATER' -> True (read ['AL', 'FI', 'FIVE', 'HED', 'JANWENE', 'LATER', 'OH', 'VV', 'Y', 'YEARS'])
+2026-12-15 03:20:51,596 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 7.83), ('thumb_2.jpg', 9.73), ('thumb_3.jpg', 8.3)] -> chose thumb_2.jpg
+2026-12-15 03:21:06,909 INFO moneylab: Zernio main (public) 2026-12-17T15:00:00-05:00 (post 6b20b220686d40b1f055aa4b)
