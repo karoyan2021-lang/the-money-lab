@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-16",
+  "slot": "pm",
+  "topic": "Payday loan fees: the CFPB calls $15 per $100 a common fee, which is almost 400% APR on a two-week loan; borrowing $300 costs $345, and one rollover means $90 in fees with the $300 still owed",
+  "category": "money-traps",
+  "title": "The $15 Fee That's Really an Almost 400% Loan",
+  "description": "A payday loan fee of $15 for every $100 sounds small. But it covers about two weeks, and a year has 26 of those, which is why the CFPB puts the yearly rate at almost 400 percent. The fox runs the numbers on a $300 loan, using the CFPB's own example.\n\nFees and rollover rules depend on your state. This is general education, not financial advice. The takeaway is to look at the APR and not only the fee before you borrow.",
+  "tags": [
+    "payday loans",
+    "payday loan fees",
+    "APR explained",
+    "money traps",
+    "debt trap",
+    "rollover",
+    "CFPB",
+    "personal finance",
+    "money tips",
+    "borrowing money",
+    "credit and debt"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance",
+    "#paydayloans",
+    "#debt"
+  ],
+  "sources": [
+    "https://www.consumerfinance.gov/ask-cfpb/what-are-the-costs-and-fees-for-a-payday-loan-en-1589/"
+  ],
+  "scenes": [
+    {
+      "say": "A fifteen dollar fee doesn't sound like much. On a payday loan, it works out to almost four hundred percent a year.",
+      "title": [
+        "A $15 fee,",
+        "almost 400% APR"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "ALMOST 400%",
+        "sub": "a year, on a two-week loan"
+      },
+      "pose": "shock",
+      "talk": "idle"
+    },
+    {
+      "say": "As of December twenty twenty six, the CFPB says a common fee is fifteen bucks per hundred borrowed, due in about two weeks.",
+      "title": [
+        "A common fee:",
+        "$15 per $100"
+      ],
+      "graphic": {
+        "type": "number",
+        "value": "$15",
+        "label": "per $100 borrowed, about 2 weeks"
+      },
+      "pose": "open"
+    },
+    {
+      "say": "So you borrow three hundred, and two weeks later you owe three forty five.",
+      "title": [
+        "Borrow $300,",
+        "repay $345"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$300",
+          "+",
+          "$45",
+          "=",
+          "$345"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "Fifteen percent sounds okay, right? But that's for two weeks, and a year has twenty six of those.",
+      "title": [
+        "15% every",
+        "two weeks"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "15%",
+          "×",
+          "26",
+          "=",
+          "390%"
+        ]
+      },
+      "pose": "confused",
+      "talk": "me"
+    },
+    {
+      "say": "It gets worse if you can't repay. Where state law allows it, you pay only the forty five dollar fee and the loan rolls over.",
+      "title": [
+        "Can't repay?",
+        "It rolls over"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "ROLLOVER",
+        "sub": "pay $45, still owe $300"
+      },
+      "pose": "sad",
+      "talk": "open"
+    },
+    {
+      "say": "Two weeks later, another forty five. That's ninety bucks in fees, and you still owe the full three hundred.",
+      "title": [
+        "One month in,",
+        "$90 in fees"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$45",
+          "+",
+          "$45",
+          "=",
+          "$90"
+        ]
+      },
+      "pose": "angry",
+      "talk": "idle"
+    },
+    {
+      "say": "So before you borrow anywhere, ask for the APR along with the fee. It's the number you can compare across lenders.",
+      "title": [
+        "Ask for",
+        "the APR"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Ask for the APR",
+          "Compare lenders",
+          "Check your state's rules"
+        ]
+      },
+      "pose": "idea",
+      "talk": "me"
+    },
+    {
+      "say": "The yearly rate shows what a loan really costs. Follow the fox for more money math.",
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "point_you"
+    }
+  ]
+}

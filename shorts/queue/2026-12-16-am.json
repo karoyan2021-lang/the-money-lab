@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-16",
+  "slot": "am",
+  "topic": "The 2,080 trick: a full-time year is 40 hours x 52 weeks = 2,080 hours, so a $1 an hour raise is $2,080 a year before taxes, and a hypothetical $60,000 job at 50 hours a week pays less per hour than $52,000 at 40",
+  "category": "earning-honestly",
+  "title": "What a $1 Raise Is Really Worth (the 2,080 Trick)",
+  "description": "A full-time year is 40 hours a week for 52 weeks, which is 2,080 hours. So every extra dollar an hour adds up to $2,080 a year before taxes, and you can flip any salary back into an hourly rate.\n\nThe fox uses the same number on a hypothetical job offer: $60,000 at 50 hours a week works out to less per hour than $52,000 at 40. All figures are before taxes and assume you're paid for all 52 weeks.",
+  "tags": [
+    "hourly to salary",
+    "salary math",
+    "pay raise",
+    "2080 hours",
+    "hourly wage",
+    "job offer",
+    "how to compare job offers",
+    "personal finance",
+    "money tips",
+    "money math",
+    "career money"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance",
+    "#salary",
+    "#moneymath"
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "say": "A one dollar raise sounds tiny. It's actually worth about two grand a year.",
+      "title": [
+        "A $1 raise is",
+        "about $2,000"
+      ],
+      "graphic": {
+        "type": "number",
+        "value": "$2,080",
+        "label": "a year from +$1 an hour"
+      },
+      "pose": "point_you"
+    },
+    {
+      "say": "Here's the math. A full time job is forty hours a week, fifty two weeks a year. That's two thousand and eighty hours.",
+      "title": [
+        "One work year",
+        "2,080 hours"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "40",
+          "×",
+          "52",
+          "=",
+          "2,080"
+        ]
+      },
+      "pose": "idle"
+    },
+    {
+      "say": "So every extra dollar an hour is two thousand and eighty dollars a year, before taxes.",
+      "title": [
+        "$1 more an hour",
+        "$2,080 a year"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$1",
+          "×",
+          "2,080",
+          "=",
+          "$2,080"
+        ]
+      },
+      "pose": "idea",
+      "talk": "me"
+    },
+    {
+      "say": "Here's a shortcut. Double your hourly pay and add three zeros. Twenty five an hour is roughly fifty grand. The exact number is fifty two thousand.",
+      "title": [
+        "$25 an hour is",
+        "about $50k"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "Shortcut",
+          "value": "$50,000"
+        },
+        "right": {
+          "label": "Exact",
+          "value": "$52,000"
+        },
+        "winner": "right"
+      },
+      "pose": "think"
+    },
+    {
+      "say": "Now flip it. Say a hypothetical job offers sixty grand but expects fifty hour weeks. That's twenty six hundred hours a year.",
+      "title": [
+        "50 hours a week",
+        "2,600 hours"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "50",
+          "×",
+          "52",
+          "=",
+          "2,600"
+        ]
+      },
+      "pose": "shock",
+      "talk": "open"
+    },
+    {
+      "say": "That works out to about twenty three bucks an hour, less than fifty two grand at forty hours.",
+      "title": [
+        "Bigger salary,",
+        "smaller hourly"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "$60k at 50 hrs",
+          "value": "$23.08/hr"
+        },
+        "right": {
+          "label": "$52k at 40 hrs",
+          "value": "$25.00/hr"
+        },
+        "winner": "right"
+      },
+      "pose": "confused",
+      "talk": "think"
+    },
+    {
+      "say": "So before you compare offers, put everything in the same unit. Divide the salary by the hours you'd really work.",
+      "title": [
+        "Same unit,",
+        "then compare"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Hourly × 2,080 = yearly",
+          "Salary ÷ hours = hourly",
+          "All before taxes"
+        ]
+      },
+      "pose": "idle"
+    },
+    {
+      "say": "A dollar an hour is bigger than it sounds. Follow the fox for more money math.",
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "laugh",
+      "talk": "point_you"
+    }
+  ]
+}
