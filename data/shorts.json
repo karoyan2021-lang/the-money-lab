@@ -117,5 +117,55 @@
       "visibility": "public",
       "url": "https://www.youtube.com/watch?v=5be4Z6ZdRfU"
     }
+  },
+  "2026-12-16-am": {
+    "status": "scheduled",
+    "attempts": 1,
+    "hash": "e662afd48ef8",
+    "qa": {
+      "duration": 49.4,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -14.4,
+      "problems": []
+    },
+    "title": "What a $1 Raise Is Really Worth (the 2,080 Trick)",
+    "topic": "The 2,080 trick: a full-time year is 40 hours x 52 weeks = 2,080 hours, so a $1 an hour raise is $2,080 a year before taxes, and a hypothetical $60,000 job at 50 hours a week pays less per hour than $52,000 at 40",
+    "chars": 838,
+    "mode": "daily",
+    "rendered_utc": "2026-12-15T18:46:48+00:00",
+    "publish": {
+      "post_id": "6b218b1adcdf55159560b8d6",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "scheduled_for": "2026-12-16 09:00 New York"
+  },
+  "2026-12-16-pm": {
+    "status": "scheduled",
+    "attempts": 1,
+    "hash": "cab068d78770",
+    "qa": {
+      "duration": 48.7,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -14.3,
+      "problems": []
+    },
+    "title": "The $15 Fee That's Really an Almost 400% Loan",
+    "topic": "Payday loan fees: the CFPB calls $15 per $100 a common fee, which is almost 400% APR on a two-week loan; borrowing $300 costs $345, and one rollover means $90 in fees with the $300 still owed",
+    "chars": 844,
+    "mode": "daily",
+    "rendered_utc": "2026-12-15T18:49:34+00:00",
+    "publish": {
+      "post_id": "6b218bc1c2e9d1fb3bac4d01",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "scheduled_for": "2026-12-16 19:00 New York"
   }
 }
