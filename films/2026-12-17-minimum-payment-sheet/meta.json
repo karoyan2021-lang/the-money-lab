@@ -1,0 +1,119 @@
+{
+ "publish_date": "2026-12-17",
+ "topic": "Paying only the minimum on a holiday credit card balance: a $1,500 example at the Fed's average 22.36% APR takes 65 months and $1,074 of interest, and the statement itself prints a faster number",
+ "category": "budgeting-and-debt",
+ "style": "spreadsheet",
+ "titles": [
+  "I Put a $1,500 Holiday Balance in a Spreadsheet. Minimum Payments Only",
+  "What a $43 Minimum Payment Really Costs, Month by Month",
+  "The Box on Your Credit Card Statement Most People Never Read"
+ ],
+ "recommended_title_index": 1,
+ "title_reason": "It starts from the number a viewer sees on their own January statement and promises the month-by-month answer the film delivers, without claiming more than the example shows.",
+ "description": "A credit card statement after the holidays asks for a small minimum payment, and it feels manageable. In this episode the Money Professor puts a made-up 1,500 dollar balance into a spreadsheet and follows it one month at a time. At the Federal Reserve's average rate for cards that were charged interest (22.36 percent in August 2026), and with a minimum of 1 percent of the balance plus interest or 40 dollars, the first payment is about 43 dollars, and 28 of it is interest. Paying only the minimum takes 65 months and adds 1,074 dollars of interest. Then we open the part of the statement most people skip: the box that shows how long the minimum takes and what to pay to be done in three years.\n\nThe card in this film is an example computed in a spreadsheet, not anyone's real bill. It assumes no new charges and no late fees, and your card may work out its minimum another way, so your real numbers are the ones printed on your statement. The interest rate comes from the Federal Reserve's G.19 release of December 7, 2026, the national card balance from the New York Fed's Household Debt and Credit Report for the third quarter of 2026, and the statement rules from the Consumer Financial Protection Bureau. This is education, not financial advice.",
+ "chapters": [
+  {
+   "t": 0,
+   "title": "A $43 minimum payment"
+  },
+  {
+   "t": 19,
+   "title": "The example card: $1,500 at 22.36%"
+  },
+  {
+   "t": 46,
+   "title": "Month 1: where a $43 payment goes"
+  },
+  {
+   "t": 81,
+   "title": "One year of minimum payments"
+  },
+  {
+   "t": 103,
+   "title": "The whole debt: 65 months"
+  },
+  {
+   "t": 126,
+   "title": "The box on your statement"
+  },
+  {
+   "t": 150,
+   "title": "Three plans on a calendar"
+  },
+  {
+   "t": 172,
+   "title": "What if you can only pay $75?"
+  },
+  {
+   "t": 185,
+   "title": "Caveats and the takeaway"
+  }
+ ],
+ "tags": [
+  "minimum payment",
+  "credit card debt",
+  "credit card interest",
+  "holiday debt",
+  "how credit card interest works",
+  "pay off credit card",
+  "APR explained",
+  "credit card statement",
+  "debt payoff",
+  "personal finance for beginners",
+  "budgeting",
+  "The Money Lab",
+  "Money Professor"
+ ],
+ "hashtags": [
+  "#CreditCards",
+  "#DebtPayoff",
+  "#PersonalFinance"
+ ],
+ "sources": [
+  "https://www.federalreserve.gov/releases/g19/20261207/g19.pdf",
+  "https://www.newyorkfed.org/newsevents/news/research/2026/20261110",
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-the-minimum-payment-on-a-credit-card-en-36/",
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-the-three-year-payment-information-on-a-credit-card-statement-en-36/",
+  "https://www.nerdwallet.com/credit-cards/learn/credit-card-issuer-minimum-payment"
+ ],
+ "playlist": "money-basics",
+ "thumbnail_concepts": [
+  {
+   "scene": "A young woman at a kitchen table at night holds a paper bill in both hands and stares at it with wide, shocked eyes, mouth slightly open, a laptop glowing beside her and a few wrapped gifts blurred in the dark background. Warm lamp light on her face, deep teal shadows; the upper right of the picture is a calm dark wall.",
+   "text": "ONLY THE MINIMUM?",
+   "ai_text": false,
+   "photo_query": "shocked woman bill"
+  },
+  {
+   "scene": "A single plain credit card with no logo, chained by a heavy iron chain to a huge wall calendar whose pages stretch away into the distance, dramatic side light, dark navy background with a red glow. The headline FIVE YEARS LATER is written in large bold yellow capital letters across the top of the picture.",
+   "text": "FIVE YEARS LATER",
+   "ai_text": true,
+   "photo_query": "credit card chain"
+  },
+  {
+   "scene": "A bold still life on a bright red background: a small wrapped Christmas gift with a gold ribbon sits on top of a tall, leaning stack of white paper bills, hard studio light and a sharp shadow, with empty red space in the upper right.",
+   "text": "$43 A MONTH",
+   "ai_text": false,
+   "photo_query": "gift bills"
+  }
+ ],
+ "review_times": [
+  3,
+  9,
+  18,
+  33,
+  44,
+  66,
+  77,
+  95,
+  109,
+  120,
+  124,
+  139,
+  146,
+  168,
+  190,
+  212
+ ],
+ "duration_estimate": 215
+}

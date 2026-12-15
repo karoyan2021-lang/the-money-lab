@@ -1,0 +1,195 @@
+1
+00:00:00,900 --> 00:00:05,098
+VIEWER: Minimum payment, $43? Okay. I can do that.
+
+2
+00:00:05,298 --> 00:00:08,354
+You can. But pay only that, every month, and
+
+3
+00:00:08,394 --> 00:00:11,490
+this Christmas gets paid off in May of 2032.
+
+4
+00:00:12,190 --> 00:00:15,553
+I'm the Money Professor. Let's put a holiday credit card
+
+5
+00:00:15,593 --> 00:00:18,875
+balance in a spreadsheet and follow it month by month.
+
+6
+00:00:19,775 --> 00:00:23,692
+Here's our card. It's a made-up example, nobody's
+
+7
+00:00:23,732 --> 00:00:27,932
+real bill. The balance after the holidays is $1,500.
+
+8
+00:00:28,032 --> 00:00:32,199
+The rate is 22.36%. That was the Federal Reserve's
+
+9
+00:00:32,239 --> 00:00:36,866
+average in August for cards that were charged interest.
+
+10
+00:00:36,966 --> 00:00:41,718
+Plenty of people are in the same spot. At the end of September,
+
+11
+00:00:41,758 --> 00:00:45,865
+Americans owed a record $1.29 trillion on their cards.
+
+12
+00:00:46,765 --> 00:00:52,995
+Month 1. Take a year of interest and split it in 12. That comes to about $28.
+
+13
+00:00:53,195 --> 00:00:58,436
+Now the minimum. A lot of big card companies ask for 1% of what you owe,
+
+14
+00:00:58,476 --> 00:01:03,683
+plus that month's interest. Our card also never asks for less than $40.
+
+15
+00:01:03,733 --> 00:01:07,304
+So the first bill asks for about $43.
+
+16
+00:01:07,604 --> 00:01:10,857
+VIEWER: Wait. 28 of my 43 is interest?
+
+17
+00:01:10,957 --> 00:01:15,520
+Right. Only $15 goes to the debt. Let's draw it, with one little box
+
+18
+00:01:15,560 --> 00:01:20,230
+for every dollar. Red went to the bank, green paid down what you owe.
+
+19
+00:01:21,130 --> 00:01:24,662
+Now copy that row down. Month 2, month 3. The balance
+
+20
+00:01:24,702 --> 00:01:28,611
+barely moves, so next month's interest is almost the same.
+
+21
+00:01:28,811 --> 00:01:33,184
+After 12 payments you've sent the bank $492.
+
+22
+00:01:33,234 --> 00:01:36,996
+And the balance is still $1,326.
+
+23
+00:01:37,396 --> 00:01:42,194
+VIEWER: A whole year, and I only got it down by $174?
+
+24
+00:01:43,594 --> 00:01:46,022
+Keep copying. This is the whole debt.
+
+25
+00:01:47,022 --> 00:01:52,327
+65 rows. That's five years and five months of payments for one December.
+
+26
+00:01:52,627 --> 00:01:56,760
+Now add up the red. Hang on, the column's too narrow for that number.
+
+27
+00:01:57,560 --> 00:02:00,762
+$1,074 of interest.
+
+28
+00:02:01,062 --> 00:02:05,369
+VIEWER: So those gifts ended up costing me over $2,500?
+
+29
+00:02:06,769 --> 00:02:11,062
+Most people never read the small print on a statement. Card companies
+
+30
+00:02:11,102 --> 00:02:15,686
+have to print this math there, including how long the minimum would take.
+
+31
+00:02:15,786 --> 00:02:18,621
+Right beside it there's a second number, the payment
+
+32
+00:02:18,661 --> 00:02:21,094
+that would clear the balance in three years.
+
+33
+00:02:21,294 --> 00:02:25,546
+On our card that's about $58 a month, $15 more
+
+34
+00:02:25,586 --> 00:02:29,785
+than the minimum. The interest drops to $572.
+
+35
+00:02:30,685 --> 00:02:33,811
+Let's put the plans on a calendar. Every box is one
+
+36
+00:02:33,851 --> 00:02:36,893
+month, and the gold box is the month you're free.
+
+37
+00:02:37,093 --> 00:02:40,594
+With the minimum only, that's May of 2032. With
+
+38
+00:02:40,634 --> 00:02:44,025
+the three-year number, it's December of 2029.
+
+39
+00:02:44,225 --> 00:02:48,563
+And a flat $100 a month? 18 months. You're done
+
+40
+00:02:48,603 --> 00:02:52,515
+in June of 2028, and the interest is $276.
+
+41
+00:02:52,915 --> 00:02:55,588
+VIEWER: What if I can only do 75?
+
+42
+00:02:55,888 --> 00:03:00,223
+Type it in. 26 months, and $394 of interest. Any
+
+43
+00:03:00,263 --> 00:03:05,002
+number above the minimum moves that gold box closer.
+
+44
+00:03:05,902 --> 00:03:10,362
+This sheet assumes no new charges and no late fees, and your card may work
+
+45
+00:03:10,402 --> 00:03:14,598
+out its minimum another way. Your real numbers are on your statement.
+
+46
+00:03:14,898 --> 00:03:18,528
+The minimum keeps your account in good standing. How fast
+
+47
+00:03:18,568 --> 00:03:21,917
+the debt goes away depends on the number you choose.
+
+48
+00:03:22,317 --> 00:03:25,240
+I'm the Money Professor, and this is The Money
+
+49
+00:03:25,280 --> 00:03:28,179
+Lab. Go find that box on your next statement.
