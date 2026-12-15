@@ -84,7 +84,7 @@ const K = (t, f, e) => ({ t, at: f.at, z: f.z, e });
 const zk = (f, k) => ({ at: f.at, z: f.z * k });
 const F = {
   hero: fit('S', 1, 3, 4, 8, 0, { zmax: 2.55 }), heroPO: fit('S', 1, 3, 5, 13, 0, { zmax: 2.45 }), stWide: fit('S', 0, 9, 0, 16, 0, { zmax: 1.95 }),
-  inputs: fit('P', 0, 5, 0, 4, 0, { zmax: 2.7 }), ctx: fit('P', 13, 24, 0, 4, 0, { zmax: 2.6 }), row1: fit('P', 0, 5, 4, 8, 0, { zmax: 2.5 }), minCell: fit('P', 2, 4, 5, 7, 0, { zmax: 3.3 }),
+  inputs: fit('P', 0, 5, 0, 4, 0, { zmax: 2.7 }), ctx: fit('P', 13, 24, 0, 4, 0, { zmax: 2.6 }), row1: fit('P', 0, 5, 4, 8, 0, { zmax: 2.5 }), minCell: fit('P', 0, 4, 4, 8, 0, { zmax: 3.3 }),
   barA: fit('P', 3, 15, 4, 8, 0, { zmax: 2.9 }), barB: fit('P', 36, 48, 4, 8, 0, { zmax: 2.9 }), year: fit('P', 0, 48, 0, 18, 0, {}),
   all: fit('P', 0, VC, 0, 72, 1e9, { py: 6 }), vint: fit('P', 36, VC, 19, 41, 1e9, { dy: 120 }),
   seam: fit('S', 0, 3, 4, 16, 0, { zmax: 2.5 }), box: fit('S', 0, 5, 3, 15, 1e9, { zmax: 2.35 }), boxRow: fit('S', 1, 3, 9, 13, 1e9, { zmax: 2.7 }),
