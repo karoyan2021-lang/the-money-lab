@@ -137,6 +137,7 @@ green (the salary) · pivot #F2B632 warm gold (the company's money) · secondary
 
 ## Departures, stated
 
+- Fix round after the STILLS review (December 16): the salary square now arrives with the first words of its scene, scenes 4, 5 and the end card are framed closer, several labels were shortened or shown earlier for reading time.
 - Length: the style's range ends near 50 s; the channel needs 3–5 minutes, so the film is ten shots with the same grammar.
 - The demo source was not downloaded; STYLE.md names the demo's opening (the snowball), turn (ruler, cut and tangent) and
   ending (grid sets the type). This film opens on a swept area, turns on the ghost, enters scenes through a shape and by

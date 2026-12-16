@@ -15,6 +15,38 @@
   {
    "t": 0,
    "title": "One box on a form"
+  },
+  {
+   "t": 22,
+   "title": "The example: a $50,000 salary"
+  },
+  {
+   "t": 39,
+   "title": "How the match works"
+  },
+  {
+   "t": 57,
+   "title": "The half you didn't claim"
+  },
+  {
+   "t": 70,
+   "title": "Moving the box to 6%"
+  },
+  {
+   "t": 95,
+   "title": "Vesting: when the match is yours"
+  },
+  {
+   "t": 130,
+   "title": "The 2027 limit: $25,500"
+  },
+  {
+   "t": 147,
+   "title": "Forty years of a missed match (a what-if)"
+  },
+  {
+   "t": 175,
+   "title": "Tonight's homework"
   }
  ],
  "tags": [
@@ -83,5 +115,5 @@
   151,
   168.5
  ],
- "duration_estimate": 197
+ "duration_estimate": 197.5
 }

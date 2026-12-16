@@ -31,9 +31,9 @@ T.sweep0 = L('v1') + 2.4; T.sweep1 = L('v1') + 3.8; T.three = q(T.sweep1);
 T.gold = q(L('h1') + 2.6);
 T.c1 = q(L('h2') - 0.9); T.av = q(L('h2') - 0.25); T.title = q(L('h2') + 2.0);
 T.w2 = q(L('a1') - 0.85);
-T.sq = q(L('a1') + 3.0); T.cut1 = q(L('a2') + 2.4); T.out1 = T.cut1 + 0.9;
+T.sq = q(L('a1') + 0.25); T.sqL = q(L('a1') + 3.75); T.cut1 = q(L('a2') + 2.4); T.out1 = T.cut1 + 0.9;
 T.plane = q(L('a3') + 1.2); T.formula = q(L('a3') + 2.6);
-T.cut2 = q(L('a4') + 1.5); T.out2 = T.cut2 + 0.8; T.src = q(L('a4') + 5.0); T.fifty = q(L('a4') + 7.75);
+T.cut2 = q(L('a4') + 1.5); T.out2 = T.cut2 + 0.8; T.src = q(L('a4') + 5.0); T.fifty = q(L('a4') + 7.25);
 T.gm = q(L('v2') - 0.5);
 T.ruler = q(L('b1') + 0.3); T.upto = q(L('b1') + 2.25); T.you3 = q(L('b1') + 3.5);
 T.ol1 = q(L('b2') + 0.3); T.ol2 = T.ol1 + 0.5; T.empty = q(L('b2') + 2.25);
@@ -44,18 +44,18 @@ T.g6 = q(E('b4') + 0.5); T.x6 = T.g6 + 1.0;
 T.drain = q(L('c1') + 1.9);
 T.vest = q(L('c2') + 0.5); T.yours = q(L('c2') + 2.5); T.sched = q(L('c2') + 6.5);
 T.cliff = q(L('c3') + 0.25); T.cl0 = q(L('c3') + 2.0); T.clFill = q(L('c3') + 4.0); T.graded = q(L('c3') + 5.5); T.grFill = q(L('c3') + 6.75);
-T.quit = q(L('v4') + 0.5); T.plan = q(L('c4') + 1.25);
+T.quit = q(L('v4') + 0.5); T.plan = q(L('c4') + 1.0);
 T.c7 = q(L('d1') - 0.9); T.sq2 = T.c7 + 0.9;
 T.limLbl = q(L('d1') + 2.0); T.limC = q(L('d1') + 1.75); T.limFill = q(L('d1') + 5.0);
-T.half = q(L('d2') + 1.5); T.line6 = q(L('d2') + 4.75);
+T.half = q(L('d2') + 1.5); T.line6 = q(L('d2') + 4.25);
 T.w8 = q(L('e1') - 0.9);
 T.d40 = q(L('e1') + 1.0); T.dStep = 3.0 / HY.years; T.stamp = q(E('e1') + 0.25);
 T.wif = q(L('e2') + 1.0); T.ghost = q(L('e2') + 1.5);
 T.ring = q(L('e3') + 3.25); T.l1 = q(L('e3') + 5.5); T.l2 = q(L('e3') + 7.5);
-T.youDot = q(L('v5') - 0.5);
+T.youDot = q(L('v5') - 1.0);
 T.g9 = q(E('v5') + 0.25); T.x9 = T.g9 + 0.6;
 T.n1 = q(L('f1') + 1.5); T.n2 = q(L('f1') + 2.75); T.n3 = q(L('f1') + 4.0); T.to6 = q(L('f1') + 4.25);
-T.cav = q(L('f2')); T.end = q(L('f2') + 4.25); T.card = q(L('f2') + 6.25);
+T.cav = q(L('f2')); T.end = q(L('f2') + 4.5); T.card = q(L('f2') + 6.25);
 
 // ---------------- sound events (exported by events.mjs, read by mix.py) ----------------
 const EV = [];
@@ -162,7 +162,7 @@ function worldAB(t) {
     CAP('rate', 'CONTRIBUTION RATE', 1100, 296, { s: 30, ls: 5, a: q(L('v1') + 2.0), b: T.c1 - .1 });
     txt('three', '3%', 1094, 540, { s: 280, w: 800, ls: -6, a: T.three, b: T.c1 - .1 });
     txt('g750', '$750', 1226, 714, { s: 130, w: 800, ls: -3, a: T.gold + .5, b: T.c1 - .1 });
-    CAP('extra', 'FROM YOUR COMPANY, THIS YEAR?', 1100, 782, { s: 24, ls: 3, a: T.gold + .6, b: T.c1 - .1 });
+    CAP('extra', 'FROM YOUR COMPANY?', 1100, 782, { s: 24, ls: 3, a: T.gold + .6, b: T.c1 - .1 });
   }
   if (t >= T.av) {                      // the title: the host's plate, her money, their money, on one line
     const k = back(seg(t, T.av, T.av + .7), 1.4), ax = lerp(-260, 330, k);
@@ -177,7 +177,7 @@ function worldAB(t) {
 // ================= world C: cut and tangent, the ghost, the fill =================
 const SX = 150, SY = 130, HOLE = [640, 720], ACC = 600, GP = [1180, ACC - R3], YP = [GP[0] + R3 + RM3, ACC - RM3], PH = [1700, 150];
 const G4 = [640, 430], Y4 = [1240, 430], RX = p => 340 + 200 * p, RY = 800;
-ev(T.sq + .5, 'clack', { v: 1.2 }); ev(T.cut1, 'compass', { d: .7 }); ev(T.out1, 'slide'); ev(T.out1 + 1.1, 'clack'); ev(T.out1 + 1.2, 'hiss', { d: .4 }); ev(T.out1 + 1.1, 'note', { i: 0 });
+ev(T.sq + .5, 'clack', { v: 1.2 }); ev(T.sqL, 'slot', { i: 1 }); ev(T.cut1, 'compass', { d: .7 }); ev(T.out1, 'slide'); ev(T.out1 + 1.1, 'clack'); ev(T.out1 + 1.2, 'hiss', { d: .4 }); ev(T.out1 + 1.1, 'note', { i: 0 });
 ev(T.plane, 'slide'); ev(T.plane + .5, 'clack', { v: .8 }); ev(T.formula, 'hiss', { d: .5 }); ev(T.cut2, 'compass', { d: .6 }); ev(T.out2, 'slide'); ev(T.out2 + 1.1, 'clack'); ev(T.out2 + 1.1, 'note', { i: 2 });
 ev(T.out2 + 1.2, 'hiss', { d: .4 }); ev(T.fifty, 'slot', { i: 4 }); ev(T.fifty, 'chord', { k: 0 });
 ev(T.gm, 'slide'); ev(T.gm + .9, 'clack', { v: .7 }); ev(T.ruler, 'hiss', { d: .5 }); ev(T.ruler + .9 + .4, 'thud', { v: .3 }); ev(T.ol1, 'compass', { d: .6 }); ev(T.ol2, 'compass', { d: .6 }); ev(T.empty, 'hiss', { d: .3 }); ev(T.empty, 'vib', { i: 0 });
@@ -197,8 +197,8 @@ function worldC(t) {
       const hx = HOLE[0] - SX + sx;
       if (t >= T.out1) disc(hx, HOLE[1], R3, PAPER);
       if (t < T.out1) compass(hx, HOLE[1], R3, T.cut1, 1e9, { c: PAPER, d: .7 });
-      txt('sal', usd(HY.salary), 196, 290, { s: 112, w: 800, ls: -3, c: PAPER, a: T.sq + .8, b: T.gm - .3 });
-      CAP('sal2', 'SALARY, ONE YEAR', 202, 338, { c: PAPER, a: T.sq + 1.1, b: T.gm - .3 });
+      txt('sal', usd(HY.salary), 196, 290, { s: 112, w: 800, ls: -3, c: PAPER, a: T.sqL, b: T.gm - .3 });
+      CAP('sal2', 'SALARY, ONE YEAR', 202, 338, { c: PAPER, a: T.sqL + .3, b: T.gm - .3 });
     }
     CAP('ex', 'EXAMPLE · NOT A REAL PAYCHECK', 960, 176, { s: 24, a: q(L('a1') + .5), b: T.gm - .3, m: 'reveal' });
     // the company: a gold plane that runs out of frame
@@ -314,7 +314,7 @@ function worldD(t) {
     if (t > E7) rect(1190, 196, 34, 100, PAPER);
   }
   CAP('m1', 'THE MATCH', VM[0], VM[1] - 92, { s: 20, al: 'c', a: T.x6 + .9, b: T.vest - .3 });
-  CAP('m2', 'NOT YOURS YET?', VM[0], VM[1] + 112, { s: 20, al: 'c', a: T.drain + .5, b: T.vest - .2 });
+  CAP('m2', 'YOURS YET?', VM[0], VM[1] + 112, { s: 20, al: 'c', a: T.drain + .4, b: T.vest - .15 });
   txt('vest', 'VESTING', 144, 290, { s: 132, w: 800, ls: -4, a: T.vest, b: E7 });
   txt('vest2', 'MEANS OWNERSHIP', 152, 350, { s: 40, w: 300, ls: 12, a: T.vest + .9, b: E7 });
   CAP('yp', 'YOUR PART · ALWAYS 100% YOURS', 1230, 222, { a: T.yours + .2, b: E7, m: 'slide' });
@@ -329,7 +329,7 @@ function worldD(t) {
     txt('pg' + i, Math.round(gr * 100) + '%', VX(i), GY + 106, { s: 28, w: 700, al: 'c', a: gr ? T.grFill + (i - 1) * .25 + .1 : T.graded + .5, b: E7, pass: true });
   }
   CAP('quit', 'QUIT IN YEAR 1: 0% OF THE MATCH, EITHER WAY', VX(0) - 95, 928, { s: 24, a: T.quit + .5, b: E7, m: 'reveal', d: .7 });
-  txt('plan', 'Your plan summary says which schedule you have.', 150, 992, { s: 30, w: 500, a: T.plan, b: E7, m: 'reveal', d: .8 });
+  txt('plan', 'Your plan summary says which schedule.', 150, 992, { s: 30, w: 500, a: T.plan, b: E7, m: 'reveal', d: .8 });
   // --- the limit ---
   if (t >= T.sq2) {
     const sy = lerp(-800, SY, back(seg(t, T.sq2, T.sq2 + .55), 1.1)), E8 = T.w8 - .25;
@@ -345,7 +345,7 @@ function worldD(t) {
     CAP('half', '51% OF THIS SALARY', LC[0], 392, { s: 28, al: 'c', a: T.half, b: E8 });
     gline(LC[0] + R6 + 8, gy6, 944, gy6, T.line6 + .5, E8, { c: INK });
     txt('six', usd(HY.you6), 954, gy6 + 28, { s: 100, w: 800, ls: -3, a: T.line6 + .7, b: E8 });
-    CAP('six2', 'THE MATCH LINE: 6%', 962, gy6 + 72, { a: T.line6 + .8, b: E8, m: 'reveal' });
+    CAP('six2', 'THE MATCH LINE: 6%', 962, gy6 + 72, { a: T.line6 + .6, b: E8, m: 'reveal' });
   }
 }
 
@@ -399,7 +399,7 @@ function worldG(t) {
     plate(ax, yb - 190, 190);
     txt('end1', 'THE MONEY LAB', 726, 480, { s: 124, w: 800, ls: -3, a: T.card });
     txt('end2', 'EARN · INVEST · GROW', 734, 560, { s: 44, w: 300, ls: 13, a: T.card + .8 });
-    drop(1660, yb - 60, 60, GREEN, T.card + 1.2); drop(1762, yb - 42, 42, GOLD, T.card + 1.4);
+    drop(1560, yb - 60, 60, GREEN, T.card + 1.2); drop(1662, yb - 42, 42, GOLD, T.card + 1.4);
     CAP('end3', 'EDUCATION, NOT PERSONAL ADVICE · SOURCES BELOW', 734, 652, { s: 21, w: 600, ls: 3, a: T.card + 1.8, m: 'reveal', d: .8 });
   }
 }
@@ -407,7 +407,7 @@ function worldG(t) {
 // ---------------- cameras ----------------
 const BASE = { cx: 960, cy: 540, s: 1, ox: 0 };
 const creep = (t, a, b, k = .035) => ({ ...BASE, s: 1 + k * seg(t, a, b) });
-function camC(t) { const b = creep(t, T.w2, T.g6, .025); return t < T.g6 ? b : zoomTo(b, Y4, 34, eio(seg(t, T.g6, T.x6))); }
+function camC(t) { const k = eio(seg(t, T.gm + .1, T.gm + 1.3)), c0 = creep(t, T.w2, T.g6, .025), b = { cx: 960, cy: lerp(c0.cy, 575, k), s: c0.s + .07 * k, ox: 0 }; return t < T.g6 ? b : zoomTo(b, Y4, 34, eio(seg(t, T.g6, T.x6))); }
 function camD(t) {
   const near = { cx: VM[0], cy: VM[1] + 10, s: 2.3, ox: 0 };
   if (t < T.x6 + 1.0) return zoomTo(near, VM, 26, 1 - eo(seg(t, T.x6, T.x6 + 1.0)));
@@ -418,7 +418,7 @@ function camF(t) {
   const k = eio(seg(t, T.ring - .5, T.ring + 2.2)), b = { cx: lerp(900, 960, k), cy: lerp(520, 540, k), s: lerp(1.09, 1, k), ox: 0 };
   return t < T.g9 ? b : zoomTo(b, FC, 9, eio(seg(t, T.g9, T.x9)));
 }
-function camG(t) { return t < T.x9 + .7 ? zoomTo(BASE, [DC[0] + DR, DC[1]], 34, 1 - eo(seg(t, T.x9, T.x9 + .7))) : creep(t, T.end, DUR, .04); }
+function camG(t) { return t < T.x9 + .7 ? zoomTo(BASE, [DC[0] + DR, DC[1]], 34, 1 - eo(seg(t, T.x9, T.x9 + .7))) : (() => { const k = eio(seg(t, T.end + .3, T.end + 1.5)); return { cx: 960, cy: lerp(540, 505, k), s: 1 + .17 * k + .03 * seg(t, T.end + 1.5, DUR), ox: 0 }; })(); }
 
 // ---------------- paper: tooth and fibre, static ----------------
 const TOOTH = document.createElement('canvas'); TOOTH.width = W; TOOTH.height = H;
