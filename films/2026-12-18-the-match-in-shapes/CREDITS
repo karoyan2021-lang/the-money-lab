@@ -1,0 +1,10 @@
+The Money Lab — "The Match, in Circles and Squares" (publish date 2026-12-18)
+Host: the Money Professor (brand/avatar.png, the channel's own artwork, unchanged; copied here as avatar.png)
+Picture: made entirely in code (Canvas 2D, film.js), in the Bauhaus Shapes grammar of the Lemo-Opuscar library
+  (github.com/lemomo-ai/lemo-opuscar). No footage, no photos, no logos. No company is named or drawn.
+Font: Jost (The Jost Project Authors, github.com/indestructible-type/Jost) — SIL Open Font License 1.1, variable file
+  fetched from the Google Fonts repository by prepare.sh (the licence text is saved beside it in fonts/)
+Voices: Kokoro-82M (kokoro-onnx), voices am_puck (the Money Professor) and af_heart (the viewer) — Apache License 2.0;
+  synthetic voices of fictional speakers. Speech check: faster-whisper (MIT)
+Music and sound effects: original, synthesised in mix.py and the library's core/audio/sfx.py — no third-party recordings
+Facts: see FACTS.md. The $50,000 worker, the match formula and the 6% growth are an EXAMPLE / WHAT-IF computed in hypo.py.

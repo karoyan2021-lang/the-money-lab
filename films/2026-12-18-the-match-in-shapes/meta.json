@@ -1,0 +1,87 @@
+{
+ "publish_date": "2026-12-18",
+ "topic": "The employer retirement match: on a $50,000 example, a default 3% claims only half of a 50%-up-to-6% match ($750 a year unclaimed), plus vesting schedules and the 2027 limit of $25,500",
+ "category": "investing-and-compounding",
+ "style": "bauhaus-shapes",
+ "titles": [
+  "The One Box on Your Job Form That Could Be Worth $750 a Year",
+  "Your Job May Offer a Match. Here's the Half Most Forms Skip",
+  "A 401(k) Match, Drawn in Circles (and the Catch Called Vesting)"
+ ],
+ "recommended_title_index": 0,
+ "title_reason": "It points at something the viewer has in front of them (the contribution box) and a concrete number the film derives from a labelled example, without promising a return.",
+ "description": "On your first day at a job, a form asks for a contribution rate and often starts you at a small number. In this episode the Money Professor draws that choice with circles and squares, where the area of every shape is the amount of money. In a made-up example with a 50,000 dollar salary, a 3 percent rate puts in 1,500 dollars a year and pulls in 750 from a company that matches 50 cents per dollar up to 6 percent of pay. The outline of the full match stays half empty. Moving the box to 6 percent fills it, and costs 125 dollars more a month, so the film shows both sides of that choice.\n\nThen comes the part forms rarely explain: vesting. The IRS says your own contributions are always yours, while the company's part can follow a cliff or a graded schedule, so leaving early can mean losing it. We also look at the 2027 limit of 25,500 dollars (IRS, November 12, 2026) and a forty-year what-if for the unclaimed match at 6 percent growth a year, which is arithmetic and not a forecast. The worker, the salary and the match formula are an example; your plan's own documents have your real numbers. Not every job offers a match. This is education, not financial advice.",
+ "chapters": [
+  {
+   "t": 0,
+   "title": "One box on a form"
+  }
+ ],
+ "tags": [
+  "401k match",
+  "employer match",
+  "401k for beginners",
+  "vesting explained",
+  "401k contribution limit 2027",
+  "first job money",
+  "retirement savings",
+  "free money 401k",
+  "how a 401k match works",
+  "investing for beginners",
+  "personal finance",
+  "The Money Lab",
+  "Money Professor"
+ ],
+ "hashtags": [
+  "#401k",
+  "#Investing",
+  "#PersonalFinance"
+ ],
+ "sources": [
+  "https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+  "https://investor.gov/additional-resources/spotlight/directors-take/free-money",
+  "https://irs.gov/retirement-plans/matching-contributions-help-you-save-more-for-retirement",
+  "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-vesting",
+  "https://www.finra.org/investors/insights/401k-plan-matches"
+ ],
+ "playlist": "investing-101",
+ "thumbnail_concepts": [
+  {
+   "scene": "A young man in a plain office on his first day holds a pen over a paper form on a clipboard and looks up with a puzzled, slightly alarmed face, eyebrows raised, as if he just noticed something. Cool blue office light, a warm orange desk lamp on his face; the upper right of the picture is a calm, empty blue wall.",
+   "text": "ONE BOX. $750?",
+   "ai_text": false,
+   "photo_query": "confused new employee form"
+  },
+  {
+   "scene": "A giant gold coin cut exactly in half, one half shining on a dark green table, the other half missing and drawn only as a glowing dotted outline, dramatic spotlight from above, deep green background. The headline THE MISSING HALF is written in large bold white capital letters across the top of the picture.",
+   "text": "THE MISSING HALF",
+   "ai_text": true,
+   "photo_query": "half coin"
+  },
+  {
+   "scene": "A bold still life on a bright yellow background: a single empty checkbox drawn on a white sheet of paper with a green pen lying across it and a small stack of coins beside it, hard studio light, sharp shadows, empty yellow space in the upper right.",
+   "text": "CHECK THIS BOX",
+   "ai_text": false,
+   "photo_query": "checkbox form pen"
+  }
+ ],
+ "review_times": [
+  4,
+  11.5,
+  19,
+  28,
+  36,
+  56.5,
+  69.5,
+  77,
+  82,
+  92.5,
+  99.5,
+  119.5,
+  129.5,
+  145.5,
+  151,
+  168.5
+ ],
+ "duration_estimate": 197
+}

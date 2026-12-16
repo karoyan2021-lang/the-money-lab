@@ -1,0 +1,262 @@
+[
+ {
+  "id": "v1",
+  "gap": 0.6,
+  "who": "VIEWER",
+  "voice": "af_heart",
+  "speed": 0.98,
+  "text": "First day at the new job. The form says contribution rate, three percent. Sure, fine.",
+  "sub": "VIEWER: First day at the new job. The form says contribution rate, 3%. Sure, fine.",
+  "asr": "First day at the new job. The form says contribution rate, 3%. Sure, fine."
+ },
+ {
+  "id": "h1",
+  "gap": 0.7,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "Hold on. That one box decides whether your company hands you seven hundred fifty extra dollars this year.",
+  "sub": "Hold on. That one box decides whether your company hands you $750 extra this year.",
+  "asr": "Hold on. That one box decides whether your company hands you 750 extra dollars this year."
+ },
+ {
+  "id": "h2",
+  "gap": 1.3,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.97,
+  "text": "I'm the Money Professor. Today we draw a retirement plan match with circles and squares, so you can see where the money goes.",
+  "sub": "I'm the Money Professor. Today we draw a retirement plan match with circles and squares, so you can see where the money goes.",
+  "asr": "I'm the Money Professor. Today we draw a retirement plan match with circles and squares, so you can see where the money goes."
+ },
+ {
+  "id": "a1",
+  "gap": 1.5,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "This is a made-up example, nobody's real paycheck. The square is a salary of fifty thousand dollars a year.",
+  "sub": "This is a made-up example, nobody's real paycheck. The square is a salary of $50,000 a year.",
+  "asr": "This is a made-up example, nobody's real paycheck. The square is a salary of $50,000 a year."
+ },
+ {
+  "id": "a2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "The form starts you at three percent. That's fifteen hundred dollars a year, moving out of your pay and into your retirement account.",
+  "sub": "The form starts you at 3%. That's $1,500 a year, moving out of your pay and into your retirement account.",
+  "asr": "The form starts you at 3%. That's $1,500 a year, moving out of your pay and into your retirement account."
+ },
+ {
+  "id": "a3",
+  "gap": 1.3,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.93,
+  "text": "Now the match. In our example, the company adds fifty cents for every dollar you put in, up to six percent of your pay.",
+  "sub": "Now the match. In our example, the company adds 50 cents for every dollar you put in, up to 6% of your pay.",
+  "asr": "Now the match. In our example, the company adds 50 cents for every dollar you put in, up to 6% of your pay."
+ },
+ {
+  "id": "a4",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.92,
+  "text": "So your fifteen hundred pulls in seven hundred fifty from them. The government's investor site calls a match like that an immediate fifty percent return on your money.",
+  "sub": "So your $1,500 pulls in $750 from them. The government's investor site calls a match like that an immediate 50% return on your money.",
+  "asr": "So your 1500 pulls in 750 from them. The government's investor site calls a match like that an immediate 50% return on your money."
+ },
+ {
+  "id": "v2",
+  "gap": 1.0,
+  "who": "VIEWER",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "text": "Okay, nice. So I'm all set?",
+  "sub": "VIEWER: Okay, nice. So I'm all set?",
+  "asr": "Okay, nice. So I'm all set?"
+ },
+ {
+  "id": "b1",
+  "gap": 0.7,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "You stopped halfway. The company offered to match up to six percent, and you gave it three.",
+  "sub": "You stopped halfway. The company offered to match up to 6%, and you gave it 3.",
+  "asr": "You stopped halfway. The company offered to match up to 6%, and you gave it 3."
+ },
+ {
+  "id": "b2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.93,
+  "text": "Look at the outline. That's the match you could have had, and half of it is empty.",
+  "sub": "Look at the outline. That's the match you could have had, and half of it is empty.",
+  "asr": "Look at the outline. That's the match you could have had, and half of it is empty."
+ },
+ {
+  "id": "b3",
+  "gap": 1.3,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "Move the box to six percent. You put in three thousand dollars, they put in fifteen hundred, and the outline fills up.",
+  "sub": "Move the box to 6%. You put in $3,000, they put in $1,500, and the outline fills up.",
+  "asr": "Move the box to 6%. You put in $3,000, they put in $1,500, and the outline fills up."
+ },
+ {
+  "id": "v3",
+  "gap": 1.0,
+  "who": "VIEWER",
+  "voice": "af_heart",
+  "speed": 0.97,
+  "text": "But that's another hundred twenty-five dollars a month out of my paycheck.",
+  "sub": "VIEWER: But that's another $125 a month out of my paycheck.",
+  "asr": "But that's another $125 a month out of my paycheck."
+ },
+ {
+  "id": "b4",
+  "gap": 0.8,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "It is, and some months you won't have it. Three percent still beats zero. Just know the price of the empty half: seven hundred fifty dollars a year that stays with the company.",
+  "sub": "It is, and some months you won't have it. 3% still beats zero. Just know the price of the empty half: $750 a year that stays with the company.",
+  "asr": "It is, and some months you won't have it. 3% still beats zero. Just know the price of the empty half: $750 a year that stays with the company."
+ },
+ {
+  "id": "c1",
+  "gap": 1.9,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.9,
+  "text": "The form leaves one thing out. The match might not be yours yet.",
+  "sub": "The form leaves one thing out. The match might not be yours yet.",
+  "asr": "The form leaves one thing out. The match might not be yours yet."
+ },
+ {
+  "id": "c2",
+  "gap": 1.1,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "It's called vesting. The tax agency says your own contributions are always one hundred percent yours. The company's part can follow a schedule.",
+  "sub": "It's called vesting. The tax agency says your own contributions are always 100% yours. The company's part can follow a schedule.",
+  "asr": "It's called vesting. The tax agency says your own contributions are always 100% yours. The company's part can follow a schedule."
+ },
+ {
+  "id": "c3",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.93,
+  "text": "One kind is a cliff. You own nothing for two years, then all of it in year three. Another kind adds twenty percent a year and gets you to the full amount in year six.",
+  "sub": "One kind is a cliff. You own nothing for two years, then all of it in year 3. Another kind adds 20% a year and gets you to the full amount in year 6.",
+  "asr": "One kind is a cliff. You own nothing for two years, then all of it in year 3. Another kind adds 20% a year and gets you to the full amount in year 6."
+ },
+ {
+  "id": "v4",
+  "gap": 1.0,
+  "who": "VIEWER",
+  "voice": "af_heart",
+  "speed": 0.98,
+  "text": "So if I quit after one year, I could lose their part?",
+  "sub": "VIEWER: So if I quit after one year, I could lose their part?",
+  "asr": "So if I quit after one year, I could lose their part?"
+ },
+ {
+  "id": "c4",
+  "gap": 0.7,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "On some plans, yes. Your plan summary says which schedule you have, so read it before you resign.",
+  "sub": "On some plans, yes. Your plan summary says which schedule you have, so read it before you resign.",
+  "asr": "On some plans, yes. Your plan summary says which schedule you have, so read it before you resign."
+ },
+ {
+  "id": "d1",
+  "gap": 1.5,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.93,
+  "text": "What about the ceiling? For twenty twenty-seven, the most a worker can put in went up to twenty-five thousand five hundred dollars.",
+  "sub": "What about the ceiling? For 2027, the most a worker can put in went up to $25,500.",
+  "asr": "What about the ceiling? For 2027, the most a worker can put in went up to $25,500."
+ },
+ {
+  "id": "d2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "That's a big circle. On our salary it covers more than half the square. You don't have to fill it. The first line to reach is the match.",
+  "sub": "That's a big circle. On our salary it covers more than half the square. You don't have to fill it. The first line to reach is the match.",
+  "asr": "That's a big circle. On our salary it covers more than half the square. You don't have to fill it. The first line to reach is the match."
+ },
+ {
+  "id": "e1",
+  "gap": 2.2,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "Next, think about time. Suppose you miss that seven hundred fifty dollars every year for forty years.",
+  "sub": "Next, think about time. Suppose you miss that $750 every year for 40 years.",
+  "asr": "Next, think about time. Suppose you miss that $750 every year for 40 years."
+ },
+ {
+  "id": "e2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "And say, as a pure what-if, it had grown six percent a year. Markets don't promise that, and some years they fall.",
+  "sub": "And say, as a pure what-if, it had grown 6% a year. Markets don't promise that, and some years they fall.",
+  "asr": "And say, as a pure what-if, it had grown 6% a year. Markets don't promise that, and some years they fall."
+ },
+ {
+  "id": "e3",
+  "gap": 1.4,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.9,
+  "text": "In that what-if, the missing match adds up to about one hundred sixteen thousand dollars. Thirty thousand is the match itself. The rest is growth.",
+  "sub": "In that what-if, the missing match adds up to about $116,000. $30,000 is the match itself. The rest is growth.",
+  "asr": "In that what-if, the missing match adds up to about $116,000. $30,000 is the match itself. The rest is growth."
+ },
+ {
+  "id": "v5",
+  "gap": 1.5,
+  "who": "VIEWER",
+  "voice": "af_heart",
+  "speed": 0.93,
+  "text": "All from one box on a form.",
+  "sub": "VIEWER: All from one box on a form.",
+  "asr": "All from one box on a form."
+ },
+ {
+  "id": "f1",
+  "gap": 0.9,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "Yep. So tonight, look up your match formula and your vesting schedule, then check the number in that box.",
+  "sub": "Yep. So tonight, look up your match formula and your vesting schedule, then check the number in that box.",
+  "asr": "Yep. So tonight, look up your match formula and your vesting schedule, then check the number in that box."
+ },
+ {
+  "id": "f2",
+  "gap": 1.2,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "Not every job offers a match, and this is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab.",
+  "sub": "Not every job offers a match, and this is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab.",
+  "asr": "Not every job offers a match, and this is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab."
+ }
+]

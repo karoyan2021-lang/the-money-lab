@@ -1,0 +1,63 @@
+"""Writes lines.json (kept in the repo). who, voice, speed, gap, spoken text, subtitle text (digits), what Whisper should hear."""
+import json, os
+P, V = ("PROF", "am_puck"), ("VIEWER", "af_heart")
+L = [
+ ("v1", V, .6, .98, "First day at the new job. The form says contribution rate, three percent. Sure, fine.",
+  "First day at the new job. The form says contribution rate, 3%. Sure, fine."),
+ ("h1", P, .7, .95, "Hold on. That one box decides whether your company hands you seven hundred fifty extra dollars this year.",
+  "Hold on. That one box decides whether your company hands you $750 extra this year.",
+  "Hold on. That one box decides whether your company hands you 750 extra dollars this year."),
+ ("h2", P, 1.3, .97, "I'm the Money Professor. Today we draw a retirement plan match with circles and squares, so you can see where the money goes.",
+  "I'm the Money Professor. Today we draw a retirement plan match with circles and squares, so you can see where the money goes."),
+ ("a1", P, 1.5, .95, "This is a made-up example, nobody's real paycheck. The square is a salary of fifty thousand dollars a year.",
+  "This is a made-up example, nobody's real paycheck. The square is a salary of $50,000 a year."),
+ ("a2", P, 1.0, .94, "The form starts you at three percent. That's fifteen hundred dollars a year, moving out of your pay and into your retirement account.",
+  "The form starts you at 3%. That's $1,500 a year, moving out of your pay and into your retirement account."),
+ ("a3", P, 1.3, .93, "Now the match. In our example, the company adds fifty cents for every dollar you put in, up to six percent of your pay.",
+  "Now the match. In our example, the company adds 50 cents for every dollar you put in, up to 6% of your pay."),
+ ("a4", P, 1.0, .92, "So your fifteen hundred pulls in seven hundred fifty from them. The government's investor site calls a match like that an immediate fifty percent return on your money.",
+  "So your $1,500 pulls in $750 from them. The government's investor site calls a match like that an immediate 50% return on your money.",
+  "So your 1500 pulls in 750 from them. The government's investor site calls a match like that an immediate 50% return on your money."),
+ ("v2", V, 1.0, 1.0, "Okay, nice. So I'm all set?", "Okay, nice. So I'm all set?"),
+ ("b1", P, .7, .96, "You stopped halfway. The company offered to match up to six percent, and you gave it three.",
+  "You stopped halfway. The company offered to match up to 6%, and you gave it 3."),
+ ("b2", P, 1.0, .93, "Look at the outline. That's the match you could have had, and half of it is empty.",
+  "Look at the outline. That's the match you could have had, and half of it is empty."),
+ ("b3", P, 1.3, .94, "Move the box to six percent. You put in three thousand dollars, they put in fifteen hundred, and the outline fills up.",
+  "Move the box to 6%. You put in $3,000, they put in $1,500, and the outline fills up."),
+ ("v3", V, 1.0, .97, "But that's another hundred twenty-five dollars a month out of my paycheck.",
+  "But that's another $125 a month out of my paycheck."),
+ ("b4", P, .8, .94, "It is, and some months you won't have it. Three percent still beats zero. Just know the price of the empty half: seven hundred fifty dollars a year that stays with the company.",
+  "It is, and some months you won't have it. 3% still beats zero. Just know the price of the empty half: $750 a year that stays with the company."),
+ ("c1", P, 1.9, .9, "The form leaves one thing out. The match might not be yours yet.",
+  "The form leaves one thing out. The match might not be yours yet."),
+ ("c2", P, 1.1, .94, "It's called vesting. The tax agency says your own contributions are always one hundred percent yours. The company's part can follow a schedule.",
+  "It's called vesting. The tax agency says your own contributions are always 100% yours. The company's part can follow a schedule."),
+ ("c3", P, 1.0, .93, "One kind is a cliff. You own nothing for two years, then all of it in year three. Another kind adds twenty percent a year and gets you to the full amount in year six.",
+  "One kind is a cliff. You own nothing for two years, then all of it in year 3. Another kind adds 20% a year and gets you to the full amount in year 6."),
+ ("v4", V, 1.0, .98, "So if I quit after one year, I could lose their part?", "So if I quit after one year, I could lose their part?"),
+ ("c4", P, .7, .95, "On some plans, yes. Your plan summary says which schedule you have, so read it before you resign.",
+  "On some plans, yes. Your plan summary says which schedule you have, so read it before you resign."),
+ ("d1", P, 1.5, .93, "What about the ceiling? For twenty twenty-seven, the most a worker can put in went up to twenty-five thousand five hundred dollars.",
+  "What about the ceiling? For 2027, the most a worker can put in went up to $25,500."),
+ ("d2", P, 1.0, .95, "That's a big circle. On our salary it covers more than half the square. You don't have to fill it. The first line to reach is the match.",
+  "That's a big circle. On our salary it covers more than half the square. You don't have to fill it. The first line to reach is the match."),
+ ("e1", P, 2.2, .94, "Next, think about time. Suppose you miss that seven hundred fifty dollars every year for forty years.",
+  "Next, think about time. Suppose you miss that $750 every year for 40 years."),
+ ("e2", P, 1.0, .94, "And say, as a pure what-if, it had grown six percent a year. Markets don't promise that, and some years they fall.",
+  "And say, as a pure what-if, it had grown 6% a year. Markets don't promise that, and some years they fall."),
+ ("e3", P, 1.4, .9, "In that what-if, the missing match adds up to about one hundred sixteen thousand dollars. Thirty thousand is the match itself. The rest is growth.",
+  "In that what-if, the missing match adds up to about $116,000. $30,000 is the match itself. The rest is growth."),
+ ("v5", V, 1.5, .93, "All from one box on a form.", "All from one box on a form."),
+ ("f1", P, .9, .96, "Yep. So tonight, look up your match formula and your vesting schedule, then check the number in that box.",
+  "Yep. So tonight, look up your match formula and your vesting schedule, then check the number in that box."),
+ ("f2", P, 1.2, .96, "Not every job offers a match, and this is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab.",
+  "Not every job offers a match, and this is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab."),
+]
+out = []
+for row in L:
+    i, (who, voice), gap, speed, text, sub = row[:6]; asr = row[6] if len(row) > 6 else sub
+    out.append({"id": i, "gap": gap, "who": who, "voice": voice, "speed": speed, "text": text,
+                "sub": ("VIEWER: " if who == "VIEWER" else "") + sub, "asr": ("" if who != "VIEWER" else "") + asr})
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lines.json"), "w"), indent=1)
+print(len(out), "lines,", sum(len(x["text"].split()) for x in out), "words")
