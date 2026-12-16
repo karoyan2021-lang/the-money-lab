@@ -1,5 +1,0 @@
-2026-12-12 07:59:38,362 INFO moneylab: === 2026-12-12-pay-in-four-xray READY
-2026-12-12 07:59:38,363 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-12-pay-in-four-xray/build.sh
-2026-12-12 08:23:18,556 INFO moneylab: QA film: {'file': 'pay-in-four-xray.mp4', 'duration': 202.4, 'lufs': -14.4, 'black_s': 0, 'problems': []}
-2026-12-12 08:23:18,844 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 6.9), ('thumb_2.jpg', 6.4), ('thumb_3.jpg', 6.55)] -> chose thumb_1.jpg
-2026-12-12 08:23:49,470 INFO moneylab: Telegram not configured; message: ✅ The Money Lab – READY 2026-12-12-pay-in-four-xray: {"qa": {"file": "pay-in-four-xray.mp4", "duration": 202.4, "lufs": -14.4, "black_s": 0, "problems": []}, "title": "I X-Rayed a Holiday Cart Bought 

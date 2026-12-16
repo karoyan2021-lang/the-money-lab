@@ -187,5 +187,24 @@
     "state": "success",
     "stills": 16,
     "readcheck_ok": false
+  },
+  "2026-12-18-the-match-in-shapes:READY": {
+    "key": "ready 2026-12-16T03:06:29Z|3003762",
+    "state": "success",
+    "qa": {
+      "file": "the-match.mp4",
+      "duration": 197.5,
+      "lufs": -14.1,
+      "black_s": 0,
+      "problems": []
+    },
+    "title": "The One Box on Your Job Form That Could Be Worth $750 a Year",
+    "publish": {
+      "post_id": "6b220318a20e4ba23c0eaaf6",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "mode": "daily"
   }
 }

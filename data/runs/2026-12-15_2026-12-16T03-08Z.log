@@ -1,0 +1,6 @@
+2026-12-16 03:08:38,029 INFO moneylab: === 2026-12-18-the-match-in-shapes READY
+2026-12-16 03:08:38,030 INFO moneylab: $ sh /home/runner/work/the-money-lab/the-money-lab/films/2026-12-18-the-match-in-shapes/build.sh
+2026-12-16 03:18:36,223 INFO moneylab: QA film: {'file': 'the-match.mp4', 'duration': 197.5, 'lufs': -14.1, 'black_s': 0, 'problems': []}
+2026-12-16 03:18:41,290 INFO moneylab: OCR headline check 'THE MISSING HALF' -> True (read ['HALF', 'MISSING', 'SOCOO', 'THE', 'WERE'])
+2026-12-16 03:18:43,910 INFO moneylab: Thumbnail variants: [('thumb_1.jpg', 7.53), ('thumb_2.jpg', 8.82), ('thumb_3.jpg', 7.37)] -> chose thumb_2.jpg
+2026-12-16 03:18:51,091 INFO moneylab: Zernio main (public) 2026-12-18T15:00:00-05:00 (post 6b220318a20e4ba23c0eaaf6)
