@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-17",
+  "slot": "pm",
+  "topic": "How banks earn on your savings: a hypothetical account pays 0.5% on $1,000 ($5) while the bank lends at 7% (about $70), keeping a $65 spread; a hypothetical 4% account would pay $40, eight times more",
+  "category": "business-models",
+  "title": "Your Bank Pays You $5 and Earns $70 on Your Money",
+  "description": "Your savings don't sit in a vault. The bank lends them out and keeps the gap between what borrowers pay and what you get. The fox walks through a hypothetical $1,000: half a percent for you, seven percent for the bank.\n\nAll rates here are made-up examples to show how the spread works. Real rates differ from bank to bank and change over time, so it's worth knowing what your own account pays. General education, not financial advice.",
+  "tags": [
+    "how banks make money",
+    "savings account",
+    "interest rates",
+    "bank spread",
+    "high yield savings",
+    "business models",
+    "how money works",
+    "personal finance",
+    "money tips",
+    "saving money"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance",
+    "#banking",
+    "#savings"
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "say": "Your bank is making money off your savings right now. Probably a lot more than it's paying you.",
+      "title": [
+        "Your savings,",
+        "their profit"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "YOUR MONEY",
+        "sub": "is busy working for the bank"
+      },
+      "pose": "point_you"
+    },
+    {
+      "say": "Say you park a thousand bucks in a savings account that pays half a percent. After a year, you've earned five dollars.",
+      "title": [
+        "You earn",
+        "$5 a year"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$1,000",
+          "×",
+          "0.5%",
+          "=",
+          "$5"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "But your money doesn't sit in a vault. The bank lends it out.",
+      "title": [
+        "Not in a vault,",
+        "lent out"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "LENT OUT",
+        "sub": "deposits fund loans"
+      },
+      "pose": "confused",
+      "talk": "idle"
+    },
+    {
+      "say": "Say it goes into car loans at seven percent. A thousand dollars lent out brings in about seventy dollars a year.",
+      "title": [
+        "The bank earns",
+        "about $70"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$1,000",
+          "×",
+          "7%",
+          "=",
+          "$70"
+        ]
+      },
+      "pose": "shock",
+      "talk": "me"
+    },
+    {
+      "say": "Seventy in, five out. That sixty five dollar gap is called the spread. It pays the bank's costs, covers loans that go bad, and what's left is profit.",
+      "title": [
+        "The gap is",
+        "the spread"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$70",
+          "−",
+          "$5",
+          "=",
+          "$65"
+        ]
+      },
+      "pose": "open"
+    },
+    {
+      "say": "You control one side of that. Savings rates differ a lot between banks. At a hypothetical four percent, the same thousand earns forty dollars.",
+      "title": [
+        "Same $1,000,",
+        "better rate"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "0.5% account",
+          "value": "$5"
+        },
+        "right": {
+          "label": "4% account",
+          "value": "$40"
+        },
+        "winner": "right"
+      },
+      "pose": "idea",
+      "talk": "point_you"
+    },
+    {
+      "say": "That's eight times more for the same money.",
+      "title": [
+        "Eight times",
+        "more interest"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$40",
+          "÷",
+          "$5",
+          "=",
+          "8"
+        ]
+      },
+      "pose": "hype",
+      "talk": "idle"
+    },
+    {
+      "say": "So look up what your savings account pays, and compare a few banks.",
+      "title": [
+        "Check your",
+        "savings rate"
+      ],
+      "graphic": {
+        "type": "steps",
+        "items": [
+          "Find your savings rate",
+          "Compare a few banks",
+          "Check deposit insurance"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "Your bank earns on your money, and you should too. Follow the fox for more money math.",
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "point_you"
+    }
+  ]
+}

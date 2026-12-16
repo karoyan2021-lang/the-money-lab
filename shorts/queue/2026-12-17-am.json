@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-17",
+  "slot": "am",
+  "topic": "Dollar-cost averaging: $100 a month into a hypothetical fund priced $10, $5, $10 buys 40 shares at an average cost of $7.50, so a price drop buys more shares; all in on day one buys only 30, and nothing here is guaranteed",
+  "category": "investing-101",
+  "title": "The Price Dropped 50% and You Came Out Ahead?",
+  "description": "Put the same amount in every month and a price drop buys you more shares. The fox runs a made-up three month example: $100 a month while a share goes from $10 to $5 and back to $10. You end up with 40 shares at an average cost of $7.50.\n\nThis is called dollar-cost averaging. The example is hypothetical and it can't guarantee a profit, because prices can stay down, and when prices only climb, investing everything early comes out ahead. General education, not financial advice.",
+  "tags": [
+    "dollar cost averaging",
+    "investing for beginners",
+    "investing basics",
+    "how to invest",
+    "index funds",
+    "stock market dip",
+    "money math",
+    "personal finance",
+    "money tips",
+    "investing 101"
+  ],
+  "hashtags": [
+    "#moneytips",
+    "#personalfinance",
+    "#investing",
+    "#dollarcostaveraging"
+  ],
+  "sources": [],
+  "scenes": [
+    {
+      "say": "The price of your investment got cut in half. And you still came out ahead. Wait, what?",
+      "title": [
+        "Price cut in half,",
+        "and you're ahead?"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "-50%",
+        "sub": "and that helped?"
+      },
+      "pose": "confused",
+      "talk": "idle"
+    },
+    {
+      "say": "Say you put a hundred bucks a month into a made up fund. Month one, a share costs ten dollars, so you get ten shares.",
+      "title": [
+        "Month 1:",
+        "10 shares"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$100",
+          "÷",
+          "$10",
+          "=",
+          "10"
+        ]
+      },
+      "pose": "think"
+    },
+    {
+      "say": "Month two, the price crashes to five. Scary. But your hundred bucks now buys twenty shares.",
+      "title": [
+        "Month 2:",
+        "20 shares"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$100",
+          "÷",
+          "$5",
+          "=",
+          "20"
+        ]
+      },
+      "pose": "shock",
+      "talk": "idle"
+    },
+    {
+      "say": "Month three, it's back to ten, and you buy ten more. That's forty shares for three hundred dollars.",
+      "title": [
+        "Three months,",
+        "40 shares"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "10",
+          "+",
+          "20",
+          "+",
+          "10",
+          "=",
+          "40"
+        ]
+      },
+      "pose": "open"
+    },
+    {
+      "say": "So you paid seven fifty a share on average, and the price was ten for two of those three months.",
+      "title": [
+        "Your average:",
+        "$7.50 a share"
+      ],
+      "graphic": {
+        "type": "equation",
+        "parts": [
+          "$300",
+          "÷",
+          "40",
+          "=",
+          "$7.50"
+        ]
+      },
+      "pose": "idea",
+      "talk": "me"
+    },
+    {
+      "say": "At ten dollars, your forty shares are worth four hundred. Put all three hundred in on day one, and you'd have thirty shares worth three hundred.",
+      "title": [
+        "Same $300,",
+        "different result"
+      ],
+      "graphic": {
+        "type": "compare",
+        "left": {
+          "label": "All in on day one",
+          "value": "$300"
+        },
+        "right": {
+          "label": "$100 a month",
+          "value": "$400"
+        },
+        "winner": "right"
+      },
+      "pose": "hype",
+      "talk": "point_you"
+    },
+    {
+      "say": "It's called dollar cost averaging. This example is made up, and it can't guarantee a profit. Prices can stay down, and when they only climb, going all in early wins.",
+      "title": [
+        "Dollar-cost",
+        "averaging"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "NO GUARANTEE",
+        "sub": "hypothetical example"
+      },
+      "pose": "idle"
+    },
+    {
+      "say": "But with a steady amount, a dip buys you more shares. Follow the fox for more money math.",
+      "title": [
+        "Follow for",
+        "more"
+      ],
+      "graphic": {
+        "type": "word",
+        "text": "Follow",
+        "sub": "money math in 60 seconds"
+      },
+      "pose": "point_you"
+    }
+  ]
+}
