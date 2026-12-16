@@ -181,5 +181,11 @@
       "url": null
     },
     "mode": "daily"
+  },
+  "2026-12-18-the-match-in-shapes:STILLS": {
+    "key": "review stills requested 2026-12-16T03:00:30Z|3002779",
+    "state": "success",
+    "stills": 16,
+    "readcheck_ok": false
   }
 }
