@@ -167,5 +167,55 @@
       "url": null
     },
     "scheduled_for": "2026-12-16 19:00 New York"
+  },
+  "2026-12-17-am": {
+    "status": "scheduled",
+    "attempts": 1,
+    "hash": "c472cdebdb29",
+    "qa": {
+      "duration": 51.3,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -14.4,
+      "problems": []
+    },
+    "title": "The Price Dropped 50% and You Came Out Ahead?",
+    "topic": "Dollar-cost averaging: $100 a month into a hypothetical fund priced $10, $5, $10 buys 40 shares at an average cost of $7.50, so a price drop buys more shares; all in on day one buys only 30, and nothing here is guaranteed",
+    "chars": 895,
+    "mode": "daily",
+    "rendered_utc": "2026-12-16T18:45:33+00:00",
+    "publish": {
+      "post_id": "6b22dc50236c2bbf9fec22a9",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "scheduled_for": "2026-12-17 09:00 New York"
+  },
+  "2026-12-17-pm": {
+    "status": "scheduled",
+    "attempts": 1,
+    "hash": "280918e93654",
+    "qa": {
+      "duration": 50.7,
+      "width": 1080,
+      "height": 1920,
+      "audio": true,
+      "lufs": -14.5,
+      "problems": []
+    },
+    "title": "Your Bank Pays You $5 and Earns $70 on Your Money",
+    "topic": "How banks earn on your savings: a hypothetical account pays 0.5% on $1,000 ($5) while the bank lends at 7% (about $70), keeping a $65 spread; a hypothetical 4% account would pay $40, eight times more",
+    "chars": 881,
+    "mode": "daily",
+    "rendered_utc": "2026-12-16T18:47:37+00:00",
+    "publish": {
+      "post_id": "6b22dccd593a9fc8f1ce8c14",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "scheduled_for": "2026-12-17 19:00 New York"
   }
 }
