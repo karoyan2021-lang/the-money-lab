@@ -206,5 +206,11 @@
       "url": null
     },
     "mode": "daily"
+  },
+  "2026-12-19-the-package-text-file:STILLS": {
+    "key": "review stills requested 2026-12-17T03:09:44Z|3024011",
+    "state": "success",
+    "stills": 16,
+    "readcheck_ok": true
   }
 }
