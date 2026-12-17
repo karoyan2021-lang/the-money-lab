@@ -302,7 +302,7 @@ scene('file', 'CASE 1219 · OPENED', false, () => push(T.c3, T.c4, 1.06), t => {
   if (e > .98) {
     headline('ttl', ['THE PACKAGE', 'THAT NEVER', 'EXISTED'], 240, 440, 112, L('h2') + 1.1, { gap: .5 });
     photo(1440, 500, 170, .05, L('h2') + .3, { plate: 'THE MONEY PROFESSOR' });
-    stamp('opened', 'OPENED', 1440, 838, 64, -.07, L('h2') + 3.4);
+    stamp('opened', 'OPENED', 1120, 748, 58, -.1, L('h2') + 3.4);
     tag('ftc24', 'FTC: THE MOST REPORTED TEXT SCAM OF 2024', 240, 850, { a: L('h2') + 4.8, s: 36, fill: PAPER });
   }
 });
@@ -324,8 +324,8 @@ scene('ex1', 'EXHIBIT 1 · THE TEXT', false, () => ({ cx: 960, cy: 540, s: lerp(
   txt('e1b', 'THE TEXT', 96, 330, { s: 76, f: 'S', a: L('a1') + .9, sh: null });
   const TG = [['A CARRIER YOU KNOW', 444, 286], ['A PROBLEM', 574, 342], ['A LINK + A DEADLINE', 704, 420]];
   TG.forEach(([s, y, ty], i) => { const a = L('a2') + [.25, 2.3, 4.0][i]; if (t < a) return; const p = eo(seg(t, a, a + .3)); stroke([[620, y], [lerp(620, 1060, p), lerp(y, ty + 0, p)]], 5, RED); g.fillStyle = RED; g.beginPath(); g.arc(lerp(620, 1060, p), lerp(y, ty, p), 9, 0, TAU); g.fill(); tag('tg' + i, s, 120, y, { a, s: 38 }); });
-  shopper(250, 1045, .85, 'worry', L('s2') - .15, { blinks: BL });
-  [0, 1, 2].forEach(i => parcel(610 + (i === 1 ? 14 : 0), 928 - i * 70, .62, L('s2') + 1.9 + i * .2, { rot: (i - 1) * .05 }));
+  shopper(240, 1000, .85, 'worry', L('s2') - .15, { blinks: BL });
+  [0, 1, 2].forEach(i => parcel(470 + i * 92, 884 - (i === 1 ? 8 : 0), .56, L('s2') + 1.9 + i * .2, { rot: (i - 1) * .06 }));
 });
 // 5 · the wall of phones: it is a guess
 ev(T.c5 - .3, 'whoosh', { v: .8 }); ev(T.c5, 'sec', { id: 'wall' }); ev(T.c5 + .3, 'buzzes'); ev(L('a3') + 4.4, 'glyphs', { n: 11, d: .055 });
@@ -503,7 +503,7 @@ const PT = [.6, 4.0, 5.3]; PT.forEach((d, i) => ev(L('e4') + d, 'tagc', { i }));
 scene('paid', 'IF YOU ALREADY PAID', false, () => push(T.c12, T.c13, 1.05), t => {
   halftone(SKY, 24, .3, edge(240, .85)); halftone(GOLD, 26, 1.0, radial(1400, 320, 150, 700, .6), { mult: true });
   headline('alr', ['ALREADY', 'TYPED IT IN?'], 90, 220, 104, L('s4') + .15, { gap: .5 });
-  shopper(300, 1000, 1.05, t > L('e4') + 4 ? 'calm' : 'worry', L('s4') - .1, { blinks: BL });
+  shopper(310, 985, 1.2, t > L('e4') + 4 ? 'calm' : 'worry', L('s4') - .1, { blinks: BL });
   const fa = L('e4') + .35, fp = seg(t, fa, fa + .5), sx = Math.abs(Math.cos(fp * PI)), backSide = fp > .5;
   at(1420, 300, 1, -.04, () => {
     g.scale(Math.max(.03, sx), 1); box(-290, -170, 580, 340, backSide ? PAPER_S : GOLD, 8, 30);
@@ -528,7 +528,7 @@ scene('close', 'CASE 1219 · CLOSING', false, () => ({ cx: 960, cy: 540, s: lerp
   tag('fwd', 'FORWARDED TO 7726 · DELETED', 1000, 240, { a: ba + .2, s: 36, al: 'c', fill: PAPER });
   parcel(1000, 760, 1.7, L('s5') + 2.9, { fall: true });
   tag('thu', 'THE REAL ONE: THURSDAY', 1000, 800, { a: L('s5') + 3.5, s: 30, f: 'M', al: 'c', fill: INK, c: PAPER });
-  stamp('closed', 'CASE CLOSED', 1000, 500, 150, -.08, T.closed);
+  stamp('closed', 'CASE CLOSED', 1090, 480, 140, -.08, T.closed);
 });
 // 14 · the drawer and the card
 ev(T.c14 - .3, 'whoosh', { v: .8 }); ev(T.c14, 'sec', { id: 'card' }); ev(T.c14 + .4, 'slide'); ev(T.c14 + 1.15, 'shut'); shake(T.c14 + 1.15, 8, .3); ev(T.c14 + 1.5, 'bellarp'); ev(T.c14 + 1.9, 'glyphs', { n: 11, d: .055 });

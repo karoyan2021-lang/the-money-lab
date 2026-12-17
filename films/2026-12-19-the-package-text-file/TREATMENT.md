@@ -158,6 +158,10 @@ printed as it is, with a paper border.
   one path per layer, boil as vertex jitter reseeded ten times a second on characters and props only.
 - The demo was read only after this treatment; the comparison is at the end of this file.
 
+- Fix round after the STILLS review (December 17): the OPENED stamp moved off the title onto free folder space, the
+  shopper and her three parcels in exhibit 1 were moved clear of the third tag and the caption bar, the shopper in
+  "already typed it in" is larger, and CASE CLOSED sits clear of her face.
+
 ## After the treatment: the demo, compared (DIRECTOR.md §11)
 
 Demo (read afterwards): a 30 s mock case against a cat; title → accusation → mugshot → three counts → verdict stamp →

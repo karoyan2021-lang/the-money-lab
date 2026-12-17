@@ -1,0 +1,227 @@
+1
+00:00:00,900 --> 00:00:04,191
+SHOPPER: Ugh. "Your package is on hold. Pay $1.99 to
+
+2
+00:00:04,231 --> 00:00:07,484
+get it redelivered." Fine, it's two bucks.
+
+3
+00:00:07,534 --> 00:00:10,559
+Hold on. Don't tap that. The two bucks is bait.
+
+4
+00:00:11,259 --> 00:00:14,191
+I'm the Money Professor. Today we open a
+
+5
+00:00:14,231 --> 00:00:17,311
+case file on the text scam people reported
+
+6
+00:00:17,351 --> 00:00:20,248
+to the FTC more than any other in 2024.
+
+7
+00:00:21,248 --> 00:00:23,466
+Exhibit one, the text. I wrote this
+
+8
+00:00:23,506 --> 00:00:25,918
+one for the film, from the pattern the
+
+9
+00:00:25,958 --> 00:00:28,216
+Federal Trade Commission describes.
+
+10
+00:00:28,616 --> 00:00:31,773
+It names a carrier you know. It says a delivery has
+
+11
+00:00:31,812 --> 00:00:35,009
+a problem. Then it hands you a link and a deadline.
+
+12
+00:00:35,309 --> 00:00:38,998
+SHOPPER: But I really am waiting on a package. Three, actually.
+
+13
+00:00:39,098 --> 00:00:41,517
+So is almost everybody in December. The
+
+14
+00:00:41,557 --> 00:00:44,103
+sender has no idea what you ordered. It's
+
+15
+00:00:44,143 --> 00:00:46,665
+a guess, and this month it's a good one.
+
+16
+00:00:47,665 --> 00:00:50,664
+Exhibit two, the rules. This is what the real
+
+17
+00:00:50,704 --> 00:00:53,878
+Postal Service says on its inspectors' website.
+
+18
+00:00:54,278 --> 00:00:57,064
+It won't text you unless you asked for tracking
+
+19
+00:00:57,104 --> 00:01:00,312
+first, with a tracking number. Its texts won't contain
+
+20
+00:01:00,352 --> 00:01:03,118
+a link. And it doesn't charge for the service.
+
+21
+00:01:03,618 --> 00:01:07,174
+Our text showed up uninvited, with a link, asking for
+
+22
+00:01:07,214 --> 00:01:10,607
+money. That's three rules broken in two sentences.
+
+23
+00:01:13,007 --> 00:01:16,354
+Exhibit three, the page behind the link. It's a copy of
+
+24
+00:01:16,394 --> 00:01:19,597
+a carrier's site, at an address that's almost right.
+
+25
+00:01:19,997 --> 00:01:22,862
+It asks for your name, your address and a
+
+26
+00:01:22,902 --> 00:01:25,766
+card for the fee. The FTC says pages like
+
+27
+00:01:25,806 --> 00:01:28,600
+this can end with you giving up a credit
+
+28
+00:01:28,640 --> 00:01:31,474
+card number or a Social Security number.
+
+29
+00:01:31,874 --> 00:01:34,775
+SHOPPER: Wait. So the two bucks was never the point?
+
+30
+00:01:36,075 --> 00:01:38,205
+It never was. They wanted the 16
+
+31
+00:01:38,245 --> 00:01:40,279
+digits you typed in to pay it.
+
+32
+00:01:41,479 --> 00:01:45,535
+And it works. People told the FTC they lost $470
+
+33
+00:01:45,575 --> 00:01:49,802
+million in 2024 to scams that started with a text.
+
+34
+00:01:49,842 --> 00:01:53,938
+That's more than five times the total from 2020.
+
+35
+00:01:54,538 --> 00:01:58,360
+Across every kind of fraud, the reported losses for
+
+36
+00:01:58,400 --> 00:02:02,146
+2025 came to $15.9 billion, and more people said a
+
+37
+00:02:02,186 --> 00:02:05,821
+scammer reached them by text than any other way.
+
+38
+00:02:06,121 --> 00:02:08,190
+The FTC adds that most fraud
+
+39
+00:02:08,230 --> 00:02:10,263
+never gets reported at all.
+
+40
+00:02:11,463 --> 00:02:13,977
+So here's how you close this case. First,
+
+41
+00:02:14,017 --> 00:02:16,259
+don't tap the link, and don't reply.
+
+42
+00:02:16,659 --> 00:02:19,148
+Second, check on the package yourself.
+
+43
+00:02:19,188 --> 00:02:21,543
+Open the store's order page, or type
+
+44
+00:02:21,583 --> 00:02:23,779
+the carrier's address in by hand.
+
+45
+00:02:24,179 --> 00:02:27,333
+Third, forward the text to 7726. That spells
+
+46
+00:02:27,373 --> 00:02:30,308
+SPAM on a keypad, and it helps your phone
+
+47
+00:02:30,348 --> 00:02:33,542
+company block texts like it. Then delete it.
+
+48
+00:02:34,042 --> 00:02:36,867
+SHOPPER: And if I already typed in my card number?
+
+49
+00:02:37,067 --> 00:02:40,263
+Then call the number on the back of that card right
+
+50
+00:02:40,303 --> 00:02:43,499
+away. Tell them it was fraud and ask for your money
+
+51
+00:02:43,539 --> 00:02:46,545
+back. Federal law protects you from unauthorized
+
+52
+00:02:46,585 --> 00:02:49,631
+charges, and you can report the scam to the FTC.
+
+53
+00:02:50,631 --> 00:02:53,561
+SHOPPER: Okay. Forwarded and deleted. And the store
+
+54
+00:02:53,601 --> 00:02:56,146
+says my real package comes Thursday.
+
+55
+00:02:56,546 --> 00:02:58,846
+Case closed. This is education, not
+
+56
+00:02:58,886 --> 00:03:01,587
+personal advice. I'm the Money Professor.
+
+57
+00:03:01,627 --> 00:03:03,900
+See you tomorrow in the Money Lab.
