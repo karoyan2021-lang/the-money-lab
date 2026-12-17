@@ -1,0 +1,9 @@
+Case File 1219: The Package That Never Existed — The Money Lab, 2026-12-19
+Picture: drawn in code (Canvas 2D) in the Halftone Dossier style grammar of the Lemo-Opuscar library (MIT).
+Host photograph: brand/avatar.png, the channel's own image, used unchanged.
+Fonts (SIL Open Font License 1.1, from github.com/google/fonts, fetched by prepare.sh into fonts/):
+  Alfa Slab One (JM Solé) · Bagel Fat One (Kyungwon Kim, JAMO) · JetBrains Mono (JetBrains) · Archivo Black (Omnibus-Type)
+Voices: Kokoro TTS (kokoro-onnx, Apache 2.0 model), voices am_puck (the Money Professor) and af_heart (the shopper, a fictional character).
+Voice check: faster-whisper small.en (MIT).
+Music and sound effects: original, synthesised in mix.py (numpy); no samples.
+Facts and their sources: FACTS.md. The example text, its address and the $1.99 fee were written for this film.

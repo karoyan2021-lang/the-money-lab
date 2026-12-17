@@ -1,0 +1,334 @@
+[
+ {
+  "id": "s1",
+  "gap": 0.9,
+  "who": "SHOPPER",
+  "voice": "af_heart",
+  "speed": 0.97,
+  "text": "Ugh. Your package is on hold. Pay a dollar ninety-nine to get it redelivered. Fine, it's two bucks.",
+  "sub": "SHOPPER: Ugh. \"Your package is on hold. Pay $1.99 to get it redelivered.\" Fine, it's two bucks.",
+  "hl": [
+   "$1.99"
+  ],
+  "asr": "Ugh. Your package is on hold. Pay $1.99 to get it redelivered. Fine, it's two bucks."
+ },
+ {
+  "id": "h1",
+  "gap": 0.5,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.97,
+  "text": "Hold on. Don't tap that. The two bucks is bait.",
+  "sub": "Hold on. Don't tap that. The two bucks is bait.",
+  "hl": [
+   "bait."
+  ],
+  "asr": "Hold on. Don't tap that. The two bucks is bait."
+ },
+ {
+  "id": "h2",
+  "gap": 1.3,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "I'm the Money Professor. Today we open a case file on the text scam people reported to the FTC more than any other in twenty twenty-four.",
+  "sub": "I'm the Money Professor. Today we open a case file on the text scam people reported to the FTC more than any other in 2024.",
+  "hl": [
+   "case",
+   "file"
+  ],
+  "asr": "I'm the Money Professor. Today we open a case file on the text scam people reported to the FTC more than any other in 2024."
+ },
+ {
+  "id": "a1",
+  "gap": 1.6,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "Exhibit one, the text. I wrote this one for the film, from the pattern the Federal Trade Commission describes.",
+  "sub": "Exhibit one, the text. I wrote this one for the film, from the pattern the Federal Trade Commission describes.",
+  "hl": [
+   "Exhibit",
+   "one,"
+  ],
+  "asr": "Exhibit one, the text. I wrote this one for the film, from the pattern the Federal Trade Commission describes."
+ },
+ {
+  "id": "a2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "It names a carrier you know. It says a delivery has a problem. Then it hands you a link and a deadline.",
+  "sub": "It names a carrier you know. It says a delivery has a problem. Then it hands you a link and a deadline.",
+  "hl": [
+   "link",
+   "deadline."
+  ],
+  "asr": "It names a carrier you know. It says a delivery has a problem. Then it hands you a link and a deadline."
+ },
+ {
+  "id": "s2",
+  "gap": 0.9,
+  "who": "SHOPPER",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "text": "But I really am waiting on a package. Three, actually.",
+  "sub": "SHOPPER: But I really am waiting on a package. Three, actually.",
+  "hl": [
+   "Three,"
+  ],
+  "asr": "But I really am waiting on a package. Three, actually."
+ },
+ {
+  "id": "a3",
+  "gap": 0.7,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "So is almost everybody in December. The sender has no idea what you ordered. It's a guess, and this month it's a good one.",
+  "sub": "So is almost everybody in December. The sender has no idea what you ordered. It's a guess, and this month it's a good one.",
+  "hl": [
+   "guess,"
+  ],
+  "asr": "So is almost everybody in December. The sender has no idea what you ordered. It's a guess, and this month it's a good one."
+ },
+ {
+  "id": "b1",
+  "gap": 1.6,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "Exhibit two, the rules. This is what the real Postal Service says on its inspectors' website.",
+  "sub": "Exhibit two, the rules. This is what the real Postal Service says on its inspectors' website.",
+  "hl": [
+   "Exhibit",
+   "two,"
+  ],
+  "asr": "Exhibit two, the rules. This is what the real Postal Service says on its inspectors' website."
+ },
+ {
+  "id": "b2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.92,
+  "text": "It won't text you unless you asked for tracking first, with a tracking number. Its texts won't contain a link. And it doesn't charge for the service.",
+  "sub": "It won't text you unless you asked for tracking first, with a tracking number. Its texts won't contain a link. And it doesn't charge for the service.",
+  "hl": [
+   "asked",
+   "link.",
+   "charge"
+  ],
+  "asr": "It won't text you unless you asked for tracking first, with a tracking number. Its texts won't contain a link. And it doesn't charge for the service."
+ },
+ {
+  "id": "b3",
+  "gap": 1.1,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "Our text showed up uninvited, with a link, asking for money. That's three rules broken in two sentences.",
+  "sub": "Our text showed up uninvited, with a link, asking for money. That's three rules broken in two sentences.",
+  "hl": [
+   "three",
+   "rules"
+  ],
+  "asr": "Our text showed up uninvited, with a link, asking for money. That's three rules broken in two sentences."
+ },
+ {
+  "id": "c1",
+  "gap": 3.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "Exhibit three, the page behind the link. It's a copy of a carrier's site, at an address that's almost right.",
+  "sub": "Exhibit three, the page behind the link. It's a copy of a carrier's site, at an address that's almost right.",
+  "hl": [
+   "Exhibit",
+   "three,",
+   "almost"
+  ],
+  "asr": "Exhibit three, the page behind the link. It's a copy of a carrier's site, at an address that's almost right."
+ },
+ {
+  "id": "c2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.93,
+  "text": "It asks for your name, your address and a card for the fee. The FTC says pages like this can end with you giving up a credit card number or a Social Security number.",
+  "sub": "It asks for your name, your address and a card for the fee. The FTC says pages like this can end with you giving up a credit card number or a Social Security number.",
+  "hl": [
+   "card",
+   "number"
+  ],
+  "asr": "It asks for your name, your address and a card for the fee. The FTC says pages like this can end with you giving up a credit card number or a Social Security number."
+ },
+ {
+  "id": "s3",
+  "gap": 1.0,
+  "who": "SHOPPER",
+  "voice": "af_heart",
+  "speed": 0.97,
+  "text": "Wait. So the two bucks was never the point?",
+  "sub": "SHOPPER: Wait. So the two bucks was never the point?",
+  "hl": [
+   "never"
+  ],
+  "asr": "Wait. So the two bucks was never the point?"
+ },
+ {
+  "id": "c3",
+  "gap": 1.9,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.9,
+  "text": "It never was. They wanted the sixteen digits you typed in to pay it.",
+  "sub": "It never was. They wanted the 16 digits you typed in to pay it.",
+  "hl": [
+   "16",
+   "digits"
+  ],
+  "asr": "It never was. They wanted the 16 digits you typed in to pay it."
+ },
+ {
+  "id": "d1",
+  "gap": 1.8,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.93,
+  "text": "And it works. People told the FTC they lost four hundred seventy million dollars in twenty twenty-four to scams that started with a text. That's more than five times the total from twenty twenty.",
+  "sub": "And it works. People told the FTC they lost $470 million in 2024 to scams that started with a text. That's more than five times the total from 2020.",
+  "hl": [
+   "$470",
+   "million",
+   "five",
+   "times"
+  ],
+  "asr": "And it works. People told the FTC they lost $470 million in 2024 to scams that started with a text. That's more than 5 times the total from 2020."
+ },
+ {
+  "id": "d2",
+  "gap": 1.2,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "Across every kind of fraud, the reported losses for twenty twenty-five came to fifteen point nine billion dollars, and more people said a scammer reached them by text than any other way.",
+  "sub": "Across every kind of fraud, the reported losses for 2025 came to $15.9 billion, and more people said a scammer reached them by text than any other way.",
+  "hl": [
+   "$15.9",
+   "billion,",
+   "text"
+  ],
+  "asr": "Across every kind of fraud, the reported losses for 2025 came to $15.9 billion, and more people said a scammer reached them by text than any other way."
+ },
+ {
+  "id": "d3",
+  "gap": 0.9,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "The FTC adds that most fraud never gets reported at all.",
+  "sub": "The FTC adds that most fraud never gets reported at all.",
+  "hl": [
+   "never"
+  ],
+  "asr": "The FTC adds that most fraud never gets reported at all."
+ },
+ {
+  "id": "e1",
+  "gap": 1.8,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "So here's how you close this case. First, don't tap the link, and don't reply.",
+  "sub": "So here's how you close this case. First, don't tap the link, and don't reply.",
+  "hl": [
+   "Don't",
+   "tap"
+  ],
+  "asr": "So here's how you close this case. First, don't tap the link, and don't reply."
+ },
+ {
+  "id": "e2",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "text": "Second, check on the package yourself. Open the store's order page, or type the carrier's address in by hand.",
+  "sub": "Second, check on the package yourself. Open the store's order page, or type the carrier's address in by hand.",
+  "hl": [
+   "yourself."
+  ],
+  "asr": "Second, check on the package yourself. Open the store's order page, or type the carrier's address in by hand."
+ },
+ {
+  "id": "e3",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.93,
+  "text": "Third, forward the text to seven seven two six. That spells spam on a keypad, and it helps your phone company block texts like it. Then delete it.",
+  "sub": "Third, forward the text to 7726. That spells SPAM on a keypad, and it helps your phone company block texts like it. Then delete it.",
+  "hl": [
+   "7726.",
+   "SPAM"
+  ],
+  "asr": "Third, forward the text to 7726. That spells spam on a keypad, and it helps your phone company block texts like it. Then delete it."
+ },
+ {
+  "id": "s4",
+  "gap": 1.1,
+  "who": "SHOPPER",
+  "voice": "af_heart",
+  "speed": 0.97,
+  "text": "And if I already typed in my card number?",
+  "sub": "SHOPPER: And if I already typed in my card number?",
+  "hl": [
+   "already"
+  ],
+  "asr": "And if I already typed in my card number?"
+ },
+ {
+  "id": "e4",
+  "gap": 0.8,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.94,
+  "text": "Then call the number on the back of that card right away. Tell them it was fraud and ask for your money back. Federal law protects you from unauthorized charges, and you can report the scam to the FTC.",
+  "sub": "Then call the number on the back of that card right away. Tell them it was fraud and ask for your money back. Federal law protects you from unauthorized charges, and you can report the scam to the FTC.",
+  "hl": [
+   "call",
+   "fraud"
+  ],
+  "asr": "Then call the number on the back of that card right away. Tell them it was fraud and ask for your money back. Federal law protects you from unauthorized charges, and you can report the scam to the FTC."
+ },
+ {
+  "id": "s5",
+  "gap": 1.6,
+  "who": "SHOPPER",
+  "voice": "af_heart",
+  "speed": 0.98,
+  "text": "Okay. Forwarded and deleted. And the store says my real package comes Thursday.",
+  "sub": "SHOPPER: Okay. Forwarded and deleted. And the store says my real package comes Thursday.",
+  "hl": [
+   "deleted."
+  ],
+  "asr": "Okay. Forwarded and deleted. And the store says my real package comes Thursday."
+ },
+ {
+  "id": "f1",
+  "gap": 1.0,
+  "who": "PROF",
+  "voice": "am_puck",
+  "speed": 0.96,
+  "text": "Case closed. This is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab.",
+  "sub": "Case closed. This is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab.",
+  "hl": [
+   "Case",
+   "closed."
+  ],
+  "asr": "Case closed. This is education, not personal advice. I'm the Money Professor. See you tomorrow in the Money Lab."
+ }
+]

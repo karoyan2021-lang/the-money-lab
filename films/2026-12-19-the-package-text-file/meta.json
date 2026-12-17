@@ -1,0 +1,117 @@
+{
+ "publish_date": "2026-12-19",
+ "topic": "The fake package-delivery text: a small 'redelivery fee' is bait for the card number; the Postal Inspection Service's three rules, FTC loss figures ($470 million to text scams in 2024, $15.9 billion to all fraud in 2025) and what to do",
+ "category": "money-mistakes-and-scams",
+ "style": "halftone-dossier",
+ "titles": [
+  "That $1.99 Package Text Isn't After Your $1.99",
+  "Case File: The Package Text That Wants Your Card Number",
+  "The Delivery Text Scam, Taken Apart in 3 Exhibits"
+ ],
+ "recommended_title_index": 0,
+ "title_reason": "It names the exact text most viewers have received this month and the film's turn (the fee is bait for the card number) without promising anything or naming a company.",
+ "description": "A text says your package is on hold and asks for a small fee to redeliver it. In this episode the Money Professor opens a case file on that text before a shopper taps the link. The text in the film is an example written for the episode, built from the pattern the Federal Trade Commission describes: a carrier you know, a delivery problem, a link and a deadline. Then we put it next to what the U.S. Postal Inspection Service says about real tracking messages. They only come if you asked for them with a tracking number, they don't contain a link, and the service is free.\n\nThe page behind the link is where the money goes. It asks for a name, an address and a card for the fee, and the FTC says pages like it can end with people giving up a credit card or Social Security number. People reported losing 470 million dollars to scams that started with a text in 2024, more than five times the 2020 total, and 15.9 billion dollars to fraud of all kinds in 2025. The film ends with three steps (don't tap or reply, check the package yourself, forward the text to 7726) and what to do if you already typed in a card number. The shopper is a fictional character. This is education, not financial or legal advice.",
+ "chapters": [
+  {
+   "t": 0,
+   "title": "A text about a package"
+  },
+  {
+   "t": 21,
+   "title": "Exhibit 1: the text"
+  },
+  {
+   "t": 47,
+   "title": "Exhibit 2: the real carrier's rules"
+  },
+  {
+   "t": 73,
+   "title": "Exhibit 3: the page behind the link"
+  },
+  {
+   "t": 101,
+   "title": "How much this costs people"
+  },
+  {
+   "t": 131,
+   "title": "Three ways to close the case"
+  },
+  {
+   "t": 154,
+   "title": "If you already typed in your card"
+  },
+  {
+   "t": 170,
+   "title": "Case closed"
+  }
+ ],
+ "tags": [
+  "package delivery text scam",
+  "fake delivery text",
+  "smishing",
+  "redelivery fee scam",
+  "text message scam",
+  "holiday scams",
+  "how to spot a scam text",
+  "7726 spam",
+  "FTC scam warning",
+  "credit card fraud",
+  "money mistakes",
+  "personal finance",
+  "The Money Lab",
+  "Money Professor"
+ ],
+ "hashtags": [
+  "#ScamAlert",
+  "#PersonalFinance",
+  "#MoneyTips"
+ ],
+ "sources": [
+  "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024",
+  "https://www.uspis.gov/news/scam-article/smishing",
+  "https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam",
+  "https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-testifies-joint-economic-committee-agencys-efforts-combat-fraud",
+  "https://consumer.ftc.gov/consumer-alerts/2026/05/how-are-scammers-trying-reach-you",
+  "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+ ],
+ "playlist": "money-basics",
+ "thumbnail_concepts": [
+  {
+   "scene": "A young woman in a mustard sweater stares at her glowing phone in shock, mouth open, one hand on her forehead, a small cardboard parcel on the table in front of her. Dark teal room, warm light from the phone on her face, the upper right of the frame is plain dark teal.",
+   "text": "DON'T TAP THIS",
+   "ai_text": false,
+   "photo_query": "shocked woman phone"
+  },
+  {
+   "scene": "A giant steel fishing hook pierces a cardboard shipping box that dangles over an open smartphone lying on a dark green table, dramatic side light, deep shadows. Large bold yellow headline across the top reads \"THE $1.99 TRAP\".",
+   "text": "THE $1.99 TRAP",
+   "ai_text": true,
+   "photo_query": "fishing hook box"
+  },
+  {
+   "scene": "A single plain brown cardboard parcel wrapped in bright red warning tape, centred on a saturated yellow background, hard studio light and a sharp shadow, nothing else in frame.",
+   "text": "FAKE DELIVERY TEXT",
+   "ai_text": false,
+   "photo_query": "cardboard parcel"
+  }
+ ],
+ "review_times": [
+  3.0,
+  6.9,
+  9.7,
+  17.3,
+  33.6,
+  38.1,
+  45.1,
+  61.8,
+  71.7,
+  89.5,
+  99.3,
+  112.5,
+  124.5,
+  152.0,
+  167.6,
+  179.0
+ ],
+ "duration_estimate": 191.5
+}
