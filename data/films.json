@@ -208,9 +208,28 @@
     "mode": "daily"
   },
   "2026-12-19-the-package-text-file:STILLS": {
-    "key": "review stills requested 2026-12-17T03:09:44Z|3024011",
+    "key": "review stills requested 2026-12-17T03:09:44Z|3028814",
     "state": "success",
     "stills": 16,
     "readcheck_ok": true
+  },
+  "2026-12-19-the-package-text-file:READY": {
+    "key": "ready 2026-12-17T03:20:17Z|3028814",
+    "state": "success",
+    "qa": {
+      "file": "the-package-text.mp4",
+      "duration": 191.5,
+      "lufs": -14.1,
+      "black_s": 0,
+      "problems": []
+    },
+    "title": "That $1.99 Package Text Isn't After Your $1.99",
+    "publish": {
+      "post_id": "6b235a0f1a52236781348e04",
+      "status": "scheduled",
+      "visibility": "public",
+      "url": null
+    },
+    "mode": "daily"
   }
 }
